@@ -5,6 +5,7 @@ import { CartLink } from "./CartLink";
 const LINKS = [
   { href: "/search", label: "Search" },
   { href: "/listings", label: "Michigan directory" },
+  { href: "/events", label: "Events" },
   { href: "/ask", label: "Ask Sheetah" },
   { href: "/#membership", label: "Membership" },
   { href: "/library", label: "Library" },

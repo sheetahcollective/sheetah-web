@@ -24,9 +24,11 @@ Built with Next.js (App Router), React and plain CSS. No paid services, no API k
 | `/library`, `/library/[topic]`, `/library/[topic]/[slug]` | The woobeing library: one hub page per topic plus short answer pages, from `content/library` |
 | `/glossary` | Woobeing words, A to Z (`lib/glossary.ts`) |
 | `/llms.txt` | A plain-text guide to Sheetah for AI assistants (live after launch only) |
+| `/events`, `/events/archive`, `/events/[id]` | Michigan woobeing events (sample events for now). Each event moves to the archive at 11:59 PM Michigan time on its end date and is never deleted |
+| `/events/submit` | Organizers add their calendar, Eventbrite page or one event (preview) |
 | `/privacy`, `/terms`, `/accessibility` | Placeholders, need real text before launch |
 
-Events, products, checkout and payments are left out of this version.
+Products for sale, checkout and payments are left out of this version.
 
 ## What is real and what is sample
 
@@ -89,6 +91,23 @@ Each topic is a folder in `content/library` with a `_hub.md` file and one Markdo
 ## Blog posts
 
 Add a Markdown file to `content/blog`. The file name becomes the address. `content/blog/_example.md` shows the layout, including the FAQ section. Posts in The Woo Woo's layout (a `# Title` line, then `**Meta Description:**` and `**Target Keywords:**` lines) work as they are. Put `draft: true` in a post's front matter to hide it on the live site.
+
+## Michigan events
+
+`data/events.json` holds every event the site shows, past and upcoming. A free GitHub Actions job (`.github/workflows/daily-events.yml`) runs `npm run update-events` every night just after midnight Michigan time, adds new events, updates changed ones and commits the file, and Vercel redeploys from that commit.
+
+- **Sources, all with the organizer's OK:** calendar feeds (iCal links from Google, Apple, Outlook, Square, Wix or WordPress), Eventbrite organizer pages through Eventbrite's API, and the submit form. Sites whose terms forbid automated collection are never scraped. Ticketmaster, Meetup (paid API) and Facebook are left out.
+- **Adding a source:** once an organizer agrees in writing, add them to `data/event-sources.json` with `consent.date`. A source with no consent date is skipped.
+- **Eventbrite:** needs a free private token saved as the GitHub Actions secret `EVENTBRITE_TOKEN`. Without it, Eventbrite sources are skipped. Every Eventbrite event links straight to its Eventbrite page, and the site says it isn't run by Eventbrite.
+- **Filter:** only events that match the closed woobeing keyword list, in Michigan or online, within 180 days. Clinical events and organizer summaries that make health claims are left out.
+- **Duplicates:** the same title, Michigan date and city count as one event. The form beats Eventbrite, which beats a calendar feed.
+- **Archive:** worked out from the clock, not by the job, so an event moves to the archive at exactly 11:59 PM Michigan time on its end date. Archived events are never changed or deleted, except when an organizer withdraws consent.
+- **Labels:** sponsored and featured events are labeled, and their ticket links are marked as paid. The Eventbrite affiliate link for organizers lives in `lib/affiliate.ts` and stays empty until the affiliate program approves Sheetah.
+- **Optional:** a `VERCEL_DEPLOY_HOOK` secret makes the job ask Vercel to redeploy, in case the commit alone doesn't.
+
+```
+npm run update-events -- --dry-run
+```
 
 ## Live search
 

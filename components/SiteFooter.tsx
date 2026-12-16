@@ -13,6 +13,7 @@ export function SiteFooter() {
             <ul>
               <li><Link href="/search">Search</Link></li>
               <li><Link href="/listings">Michigan directory</Link></li>
+              <li><Link href="/events">Michigan events</Link></li>
               <li><Link href="/ask">Ask Sheetah</Link></li>
               <li><Link href="/library">Woobeing library</Link></li>
               <li><Link href="/glossary">Glossary</Link></li>
@@ -26,6 +27,7 @@ export function SiteFooter() {
               <li><Link href="/partners">Plans and how it works</Link></li>
               <li><Link href="/partners#apply">Apply to join</Link></li>
               <li><Link href="/listings">Claim your listing</Link></li>
+              <li><Link href="/events/submit">Add your events</Link></li>
               <li><Link href="/partner">Partner dashboard</Link></li>
             </ul>
           </nav>

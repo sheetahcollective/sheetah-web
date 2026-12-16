@@ -1,0 +1,85 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Made up for testing//EN
+BEGIN:VTIMEZONE
+TZID:America/Detroit
+BEGIN:STANDARD
+DTSTART:19701101T020000
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:weekly-sound@example.com
+DTSTART;TZID=America/Detroit:20270105T190000
+DTEND;TZID=America/Detroit:20270105T201500
+RRULE:FREQ=WEEKLY;BYDAY=TU;COUNT=6
+EXDATE;TZID=America/Detroit:20270119T190000
+SUMMARY:Tuesday sound bath
+DESCRIPTION:Bowls and chimes\, 75 minutes. Bring a blanket.
+LOCATION:Sample Studio\, 123 Main St\, Ferndale\, MI 48220
+URL:https://example.com/sample-studio/sound
+END:VEVENT
+BEGIN:VEVENT
+UID:weekly-sound@example.com
+RECURRENCE-ID;TZID=America/Detroit:20270126T190000
+DTSTART;TZID=America/Detroit:20270126T200000
+DTEND;TZID=America/Detroit:20270126T211500
+SUMMARY:Tuesday sound bath (late start)
+LOCATION:Sample Studio\, 123 Main St\, Ferndale\, MI 48220
+URL:https://example.com/sample-studio/sound
+END:VEVENT
+BEGIN:VEVENT
+UID:fair@example.com
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270201
+SUMMARY:Holistic fair
+DESCRIPTION:Readers and makers both days.
+LOCATION:Royal Oak\, MI
+END:VEVENT
+BEGIN:VEVENT
+UID:cancel@example.com
+DTSTART:20270108T000000Z
+DTEND:20270108T010000Z
+SUMMARY:Reiki circle
+STATUS:CANCELLED
+LOCATION:Sample Studio\, Ferndale\, MI
+END:VEVENT
+BEGIN:VEVENT
+UID:ohio@example.com
+DTSTART;TZID=America/New_York:20270110T100000
+DTEND;TZID=America/New_York:20270110T110000
+SUMMARY:Yoga in the park
+LOCATION:Toledo\, OH 43604
+END:VEVENT
+BEGIN:VEVENT
+UID:clinic@example.com
+DTSTART;TZID=America/Detroit:20270111T100000
+DTEND;TZID=America/Detroit:20270111T110000
+SUMMARY:Mindfulness for clinicians (CEU)
+LOCATION:Ferndale\, MI
+END:VEVENT
+BEGIN:VEVENT
+UID:claims@example.com
+DTSTART;TZID=America/Detroit:20270112T180000
+DTEND;TZID=America/Detroit:20270112T190000
+SUMMARY:Crystal healing night
+DESCRIPTION:This crystal grid cures anxiety for good.
+LOCATION:Ferndale\, MI
+URL:https://example.com/sample-studio/crystals
+END:VEVENT
+BEGIN:VEVENT
+UID:holiday@example.com
+DTSTART;TZID=America/Detroit:20270114T180000
+DTEND;TZID=America/Detroit:20270114T190000
+SUMMARY:Holiday gift card sale
+LOCATION:Ferndale\, MI
+END:VEVENT
+BEGIN:VEVENT
+UID:past@example.com
+DTSTART;TZID=America/Detroit:20261201T180000
+DTEND;TZID=America/Detroit:20261201T190000
+SUMMARY:Old meditation night
+LOCATION:Ferndale\, MI
+END:VEVENT
+END:VCALENDAR

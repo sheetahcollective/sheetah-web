@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "import-listings": "node scripts/import-listings.mjs"
+    "import-listings": "node scripts/import-listings.mjs",
+    "update-events": "node --experimental-strip-types --no-warnings scripts/events/update-events.ts"
   },
   "dependencies": {
     "marked": "18.4.2",

@@ -1,0 +1,355 @@
+{
+  "updated": "2026-12-16T19:00:00.000Z",
+  "events": [
+    {
+      "id": "full-moon-sound-bath-2026-11-24-18bca",
+      "title": "Full moon sound bath",
+      "start": "2026-11-24T19:00:00-05:00",
+      "end": "2026-11-24T20:15:00-05:00",
+      "venue": {
+        "name": "The Long Exhale",
+        "city": "Royal Oak"
+      },
+      "organizer": {
+        "name": "The Long Exhale",
+        "url": "https://example.com/the-long-exhale"
+      },
+      "url": "https://example.com/the-long-exhale/events",
+      "source": {
+        "id": "the-long-exhale",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Bowls, gong and chimes for 75 minutes. Bring a mat and a blanket.",
+      "keyword": "sound-bath",
+      "group": "Energy and sound",
+      "price": {
+        "min": 35
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "winter-crystal-show-2026-12-05-1nl27",
+      "title": "Winter crystal show",
+      "start": "2026-12-05T10:00:00-05:00",
+      "end": "2026-12-06T17:00:00-05:00",
+      "venue": {
+        "city": "Grand Rapids"
+      },
+      "organizer": {
+        "name": "The Gilded Eye",
+        "url": "https://example.com/the-gilded-eye"
+      },
+      "url": "https://example.com/the-gilded-eye/events",
+      "source": {
+        "id": "the-gilded-eye",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Two days of local crystal and mineral sellers under one roof.",
+      "keyword": "crystal-shop",
+      "group": "Shops",
+      "price": {
+        "min": 0,
+        "free": true
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "tarot-for-beginners-2026-12-10-1qsj4",
+      "title": "Tarot for beginners",
+      "start": "2026-12-10T18:30:00-05:00",
+      "end": "2026-12-10T20:30:00-05:00",
+      "venue": {
+        "name": "Willow & Stone",
+        "city": "Ann Arbor"
+      },
+      "organizer": {
+        "name": "Willow & Stone",
+        "url": "https://example.com/willow-and-stone"
+      },
+      "url": "https://example.com/willow-and-stone/events",
+      "source": {
+        "id": "willow-and-stone",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Learn the cards and pull your first spread. Decks provided.",
+      "keyword": "tarot-reading",
+      "group": "Spiritual and intuitive",
+      "price": {
+        "min": 40
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "candlelit-yin-yoga-2026-12-16-1g3kn",
+      "title": "Candlelit yin yoga",
+      "start": "2026-12-16T18:00:00-05:00",
+      "end": "2026-12-16T19:15:00-05:00",
+      "venue": {
+        "name": "Still Point Studio",
+        "city": "Ferndale"
+      },
+      "organizer": {
+        "name": "Still Point Studio",
+        "url": "https://example.com/still-point-studio"
+      },
+      "url": "https://example.com/still-point-studio/events",
+      "source": {
+        "id": "still-point-studio",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Slow, floor-based yoga by candlelight. All levels.",
+      "keyword": "yoga",
+      "group": "Movement and mindfulness",
+      "price": {
+        "min": 20
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "winter-solstice-circle-2026-12-21-9irbw",
+      "title": "Winter solstice circle",
+      "start": "2026-12-21T19:30:00-05:00",
+      "end": "2026-12-21T21:00:00-05:00",
+      "venue": {
+        "name": "Still Point Studio",
+        "city": "Ferndale"
+      },
+      "organizer": {
+        "name": "Still Point Studio",
+        "url": "https://example.com/still-point-studio"
+      },
+      "url": "https://example.com/still-point-studio/events",
+      "source": {
+        "id": "still-point-studio",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Mark the longest night with journaling, song and tea.",
+      "keyword": "moon-circle",
+      "group": "Circles and ceremony",
+      "price": {
+        "min": 30
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "womens-circle-setting-intentions-2027-01-06-1konh",
+      "title": "Women's circle: setting intentions",
+      "start": "2027-01-06T19:00:00-05:00",
+      "end": "2027-01-06T21:00:00-05:00",
+      "venue": {
+        "name": "Willow & Stone",
+        "city": "Ann Arbor"
+      },
+      "organizer": {
+        "name": "Willow & Stone",
+        "url": "https://example.com/willow-and-stone"
+      },
+      "url": "https://example.com/willow-and-stone/events",
+      "source": {
+        "id": "willow-and-stone",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "A small circle to share and write down what you want this year to hold.",
+      "keyword": "womens-circle",
+      "group": "Circles and ceremony",
+      "price": {
+        "min": 25
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "community-reiki-share-2027-01-09-fxem7",
+      "title": "Community reiki share",
+      "start": "2027-01-09T11:00:00-05:00",
+      "end": "2027-01-09T13:00:00-05:00",
+      "venue": {
+        "name": "Quiet Hour",
+        "city": "Kalamazoo"
+      },
+      "organizer": {
+        "name": "Quiet Hour",
+        "url": "https://example.com/quiet-hour"
+      },
+      "url": "https://example.com/quiet-hour/events",
+      "source": {
+        "id": "quiet-hour",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Give and receive reiki with others. Open to all levels.",
+      "keyword": "reiki",
+      "group": "Energy and sound",
+      "price": {
+        "min": 0,
+        "free": true
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "breathwork-circle-online-2027-01-13-l1c0o",
+      "title": "Breathwork circle (online)",
+      "start": "2027-01-13T19:00:00-05:00",
+      "end": "2027-01-13T20:00:00-05:00",
+      "online": true,
+      "organizer": {
+        "name": "The Long Exhale",
+        "url": "https://example.com/the-long-exhale"
+      },
+      "url": "https://example.com/the-long-exhale/events",
+      "source": {
+        "id": "the-long-exhale",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "An hour of guided breathing from home.",
+      "keyword": "breathwork",
+      "group": "Movement and mindfulness",
+      "price": {
+        "min": 15
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "sound-bath-and-cacao-ceremony-2027-01-16-vo6ww",
+      "title": "Sound bath and cacao ceremony",
+      "start": "2027-01-16T18:00:00-05:00",
+      "end": "2027-01-16T20:00:00-05:00",
+      "venue": {
+        "name": "Ember & Ash",
+        "city": "Traverse City"
+      },
+      "organizer": {
+        "name": "Ember & Ash",
+        "url": "https://example.com/ember-and-ash"
+      },
+      "url": "https://example.com/ember-and-ash/events",
+      "source": {
+        "id": "ember-and-ash",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "A warm cup of cacao, then a long sound bath.",
+      "keyword": "cacao-ceremony",
+      "group": "Circles and ceremony",
+      "price": {
+        "min": 45
+      },
+      "featured": true,
+      "ticketShare": true,
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "lakeshore-psychic-fair-2027-01-23-je3w0",
+      "title": "Lakeshore psychic fair",
+      "start": "2027-01-23T00:00:00-05:00",
+      "end": "2027-01-25T00:00:00-05:00",
+      "allDay": true,
+      "venue": {
+        "city": "Marquette"
+      },
+      "organizer": {
+        "name": "Lakeshore Intuitives",
+        "url": "https://example.com/lakeshore-intuitives"
+      },
+      "url": "https://example.com/lakeshore-intuitives/events",
+      "source": {
+        "id": "lakeshore-intuitives",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Readers, healers and local makers, both days.",
+      "keyword": "psychic-reading",
+      "group": "Spiritual and intuitive",
+      "price": {
+        "min": 10
+      },
+      "sponsored": true,
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "winter-herbalism-workshop-2027-02-07-198tv",
+      "title": "Winter herbalism workshop",
+      "start": "2027-02-07T13:00:00-05:00",
+      "end": "2027-02-07T15:00:00-05:00",
+      "venue": {
+        "city": "Detroit"
+      },
+      "organizer": {
+        "name": "Ember & Ash",
+        "url": "https://example.com/ember-and-ash"
+      },
+      "url": "https://example.com/ember-and-ash/events",
+      "source": {
+        "id": "ember-and-ash",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Blend your own winter tea and take it home.",
+      "keyword": "herbalist",
+      "group": "Holistic health",
+      "price": {
+        "min": 35
+      },
+      "featured": true,
+      "ticketShare": true,
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    },
+    {
+      "id": "kundalini-yoga-and-gong-2027-02-13-1hwpu",
+      "title": "Kundalini yoga and gong",
+      "start": "2027-02-13T10:00:00-05:00",
+      "end": "2027-02-13T11:30:00-05:00",
+      "venue": {
+        "name": "Still Point Studio",
+        "city": "Ferndale"
+      },
+      "organizer": {
+        "name": "Still Point Studio",
+        "url": "https://example.com/still-point-studio"
+      },
+      "url": "https://example.com/still-point-studio/events",
+      "source": {
+        "id": "still-point-studio",
+        "kind": "form",
+        "name": "Sent in by the organizer"
+      },
+      "summary": "Kundalini practice followed by a gong rest.",
+      "keyword": "kundalini-yoga",
+      "group": "Movement and mindfulness",
+      "price": {
+        "min": 25
+      },
+      "firstSeen": "2026-12-16T19:00:00.000Z",
+      "lastSeen": "2026-12-16T19:00:00.000Z",
+      "sample": true
+    }
+  ]
+}

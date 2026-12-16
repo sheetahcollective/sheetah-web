@@ -12,6 +12,8 @@ import { bundleFor } from "@/lib/sample/catalog";
 import { BundleCard } from "@/components/BundleCard";
 import { JoinPrompt } from "@/components/JoinPrompt";
 import { SaveButton } from "@/components/SaveButton";
+import { eventsFor, placeLabel } from "@/lib/events";
+import { formatWhen } from "@/lib/events/core";
 
 type Props = { searchParams: Promise<{ q?: string; where?: string }> };
 
@@ -40,6 +42,7 @@ export default async function SearchPage({ searchParams }: Props) {
   const response = keyword ? await runSearch(keyword, where.trim()) : null;
   const suggestions = !keyword && q ? suggestKeywords(q) : [];
   const directory = keyword ? listingsForKeyword(keyword).slice(0, 6) : [];
+  const events = keyword ? eventsFor(keyword, 3) : [];
 
   return (
     <>
@@ -92,6 +95,26 @@ export default async function SearchPage({ searchParams }: Props) {
                   intro="One experience and a few things to bring home. Add any one, or add all as a bundle."
                 />
               </div>
+
+              {events.length > 0 && (
+                <aside aria-labelledby="events-h" className="card card-pad" style={{ marginTop: 24 }}>
+                  <div className="row between">
+                    <h2 id="events-h" className="ct">Coming up in Michigan</h2>
+                    {events.some((e) => e.sample) && <span className="badge badge-sample">Sample</span>}
+                  </div>
+                  <ul className="ls" style={{ marginTop: 12 }}>
+                    {events.map((e) => (
+                      <li key={e.id}>
+                        <Link href={`/events/${e.id}`}>
+                          {e.title}
+                          <span className="small">{formatWhen(e)} · {placeLabel(e)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="small" style={{ margin: "12px 0 0" }}><Link href="/events">All Michigan events</Link></p>
+                </aside>
+              )}
 
               <div style={{ marginTop: 24 }}>
                 <JoinPrompt reason="search" />

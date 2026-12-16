@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "id": "sample-studio-ical",
+      "kind": "ical",
+      "name": "Sample Studio",
+      "url": "https://example.com/sample-studio/calendar.ics",
+      "website": "https://example.com/sample-studio",
+      "city": "Ferndale",
+      "consent": { "date": "2026-12-16", "by": "made up for testing", "archive": true }
+    },
+    {
+      "id": "no-consent",
+      "kind": "ical",
+      "name": "No consent on record",
+      "url": "https://example.com/other.ics",
+      "consent": { "date": "", "by": "", "archive": false }
+    }
+  ]
+}
