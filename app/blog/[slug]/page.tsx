@@ -5,8 +5,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { POSTS, postBySlug } from "@/lib/blog";
-import { absolute } from "@/lib/site";
+import { absolute, SITE_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
+import { Byline } from "@/components/Byline";
+import { authorById, personSchema } from "@/lib/authors";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,8 +44,8 @@ export default async function BlogPost({ params }: Props) {
       description: post.description,
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
-      author: { "@type": post.author === "Sheetah" ? "Organization" : "Person", name: post.author },
-      publisher: { "@type": "Organization", name: "Sheetah Collective", logo: { "@type": "ImageObject", url: absolute("/brand/eye.png") } },
+      author: authorById(post.author) ? personSchema(authorById(post.author)!) : { "@type": "Organization", name: post.author },
+      publisher: { "@id": `${SITE_URL}/#organization` },
       mainEntityOfPage: url,
       image: absolute("/opengraph-image"),
       keywords: post.keywords.join(", ") || undefined,
@@ -73,6 +75,7 @@ export default async function BlogPost({ params }: Props) {
         <article>
           <p className="eb">{fmt(post.date)} · {post.minutes} min read</p>
           <h1 className="h2" style={{ marginTop: 12 }}>{post.title}</h1>
+          <Byline author={post.author} reviewedBy={post.reviewedBy} updated={post.updated ?? post.date} />
           <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
         </article>
         <aside className="card card-pad stack" style={{ marginTop: 48 }}>

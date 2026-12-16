@@ -20,7 +20,10 @@ Built with Next.js (App Router), React and plain CSS. No paid services, no API k
 | `/cart`, `/checkout` | Cart kept in the visitor's browser; checkout stops at a placeholder until payments switch on |
 | `/partner`, `/partner/profile`, `/partner/freebies`, `/partner/account` | Partner dashboard with sample data |
 | `/listings/[id]` | One page per Michigan listing, with LocalBusiness data |
-| `/blog`, `/blog/[slug]` | The journal: posts from `content/blog` |
+| `/blog`, `/blog/[slug]` | The journal: posts from `content/blog`, with byline, reviewer and last-updated lines |
+| `/library`, `/library/[topic]`, `/library/[topic]/[slug]` | The woobeing library: one hub page per topic plus short answer pages, from `content/library` |
+| `/glossary` | Woobeing words, A to Z (`lib/glossary.ts`) |
+| `/llms.txt` | A plain-text guide to Sheetah for AI assistants (live after launch only) |
 | `/privacy`, `/terms`, `/accessibility` | Placeholders, need real text before launch |
 
 Events, products, checkout and payments are left out of this version.
@@ -53,15 +56,35 @@ Each one shows on the site as a yellow "[… , to decide]" mark. To settle one, 
 - **Profile that learns:** picks come from searches, saves, bookings, purchases and ratings, with one wildcard labeled as such. Members see and clear all of it on `/member/profile`.
 - **Ratings are crystals, never stars.** Use `components/CrystalRating.tsx` everywhere a rating shows and `components/CrystalInput.tsx` to collect one. The crystal drawing lives in one file, `components/CrystalIcon.tsx`; swap in the exact crystal from the App Designs there. `CrystalRating` carries the numbers as `data-rating-value`, `data-rating-count` and `data-best-rating` for review markup.
 
-## SEO and AI answers
+## SEO, AI answers and voice search
 
 - **Search engines are kept out until launch.** `robots.txt` blocks everything and every page says noindex until `NEXT_PUBLIC_LAUNCHED=true` is set on the live site (see `lib/site.ts`). After launch, dashboards, claim forms and typed-search result pages stay noindex.
-- **Sitemap:** `/sitemap.xml` lists the public pages, every blog post and every listing page.
+- **AI and voice crawlers (after launch):** `app/robots.ts` names each search engine and AI assistant crawler (Google, Bing, Apple/Siri, ChatGPT, Claude, Perplexity, DuckDuckGo) and lets them in, training crawlers included. Remove a name from `ASSISTANTS` to opt one out.
+- **Brand facts in one place:** `BRAND` in `lib/site.ts` holds the name, one-line and longer description and profile links. Use the same words on every outside profile (ChatGPT Business Hub, Apple Business, Instagram, TikTok), because assistants trust a business described the same way everywhere.
+- **Sitemap:** `/sitemap.xml` lists the public pages, every blog post, every approved library page and every listing page.
 - **Titles and descriptions:** each public page sets its own title, description and canonical address (`lib/seo.ts`).
 - **Share cards:** Open Graph and Twitter tags on every page, with a share picture built from the brand photo (`app/opengraph-image.tsx`).
-- **Structured data (JSON-LD):** Organization and WebSite (with site search) on every page, LocalBusiness on each listing page, and Article plus BreadcrumbList on each blog post. A post's "Frequently asked questions" section becomes FAQPage data automatically.
+- **Structured data (JSON-LD), built in `lib/schema.ts`:**
+  - Organization and WebSite (with site search) on every page.
+  - LocalBusiness on each listing page (HealthAndBeautyBusiness for massage and spas). Featured partners can add website, profiles, hours, price range and crystal ratings through `localBusiness(listing, details)`.
+  - Review and AggregateRating from crystal ratings (1 to 5 crystals). Only on partner listings, events and products, never on Sheetah itself.
+  - Event and Product builders for when events and products go on the site.
+  - FAQPage from the visible FAQ blocks (`components/Faq.tsx`, answers in `lib/faqs.ts`) and from a post's "Frequently asked questions" section.
+  - Article, BreadcrumbList and a speakable WebPage on library pages. The short answer has the class `answer`, which marks it as the part to read aloud.
+  - DefinedTermSet on the glossary.
+- **Answer-style pages:** a library page opens with the question as its title and a 40 to 60 word answer that stands alone, then the longer explanation, then sources.
 - **Address:** canonical links use `NEXT_PUBLIC_SITE_URL` if set, then the Vercel project's main address, then https://sheetahcollective.com.
 - **Speed:** every page except search, the directory filter and the claim form is built ahead of time as static HTML; images go through Next's image optimizer.
+
+## The woobeing library
+
+Each topic is a folder in `content/library` with a `_hub.md` file and one Markdown file per question. `lib/library.ts` explains the front matter. Rules for every page:
+
+- **Drafts until approved:** a page is a draft until Mary sets `reviewed: true`. Drafts show a banner and stay out of search engines, the sitemap and `/llms.txt`. The glossary works the same way with `GLOSSARY_REVIEWED` in `lib/glossary.ts`.
+- **Who wrote it:** `author` and `reviewedBy` are ids from `lib/authors.ts`. Add a practitioner reviewer only after they've agreed in writing to be named. Mary's bio comes from her founder bio task.
+- **Health wording:** describe what a practice is and what people say it's like. Never say it cures, treats or prevents anything, and say it can complement medical or mental health care but doesn't replace it.
+- **Sources:** end every page with a "Sources" section. Market figures we can cite are checked in the shared notes (`sheetah/verified-stats.md`).
+- **Refresh:** change `updated` only when the page really changes.
 
 ## Blog posts
 
@@ -104,4 +127,6 @@ Don't add the sheetahcollective.com domain until launch.
 - Connect sign-in and accounts, and Stripe for checkout (after the company's tax ID).
 - Have the privacy notice on `/join` and the privacy policy checked, and run the developer privacy review for the learning profile.
 - Set `NEXT_PUBLIC_LAUNCHED=true` on the live site only, so search engines can index it.
-- Add the social profile links to `ORGANIZATION.sameAs` in `lib/site.ts`.
+- Add the social profile links to `BRAND.profiles` in `lib/site.ts`.
+- Mary approves the library drafts and glossary (`reviewed: true`, `GLOSSARY_REVIEWED = true`).
+- The privacy policy also covers the yearly State of Woobeing report: only grouped, anonymous figures (such as top searches and most-booked practices), never anyone's own searches, and survey answers only from people who opt in.

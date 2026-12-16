@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/listings", label: "Michigan directory" },
   { href: "/ask", label: "Ask Sheetah" },
   { href: "/#membership", label: "Membership" },
+  { href: "/library", label: "Library" },
   { href: "/blog", label: "Journal" },
 ];
 

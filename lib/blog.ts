@@ -14,7 +14,8 @@ import { marked } from "marked";
 //      description: One or two sentences for search results (under 160 characters).
 //      date: 2027-01-05
 //      updated: 2027-01-12        (optional)
-//      author: Mary               (optional)
+//      author: mary               (optional; an id from lib/authors.ts)
+//      reviewedBy: an id from lib/authors.ts, once a consenting practitioner has checked it (optional)
 //      keywords: altar building, sacred space   (optional)
 //      draft: true                (optional; drafts are hidden on the live site)
 //      ---
@@ -33,6 +34,7 @@ export type Post = {
   date: string;
   updated?: string;
   author: string;
+  reviewedBy?: string;
   keywords: string[];
   draft: boolean;
   html: string;
@@ -110,6 +112,7 @@ function parse(file: string): Post {
     date,
     updated: meta.updated || undefined,
     author: meta.author || "Sheetah",
+    reviewedBy: meta.reviewedby || undefined,
     keywords: (meta.keywords || "").split(",").map((k) => k.trim()).filter(Boolean),
     draft: meta.draft === "true",
     html: marked.parse(src, { async: false }) as string,
