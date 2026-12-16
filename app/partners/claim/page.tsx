@@ -5,7 +5,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PreviewForm } from "@/components/PreviewForm";
 import { listingById } from "@/lib/listings";
 
-export const metadata: Metadata = { title: "Claim your listing" };
+// Signed-in and form pages stay out of search, even after launch.
+export const metadata: Metadata = { title: "Claim your listing", robots: { index: false, follow: false } };
 
 type Props = { searchParams: Promise<{ listing?: string }> };
 

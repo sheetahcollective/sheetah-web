@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -6,7 +7,11 @@ import { PreviewForm } from "@/components/PreviewForm";
 import { Tbd } from "@/components/Tbd";
 import { KEYWORDS } from "@/lib/keywords";
 
-export const metadata: Metadata = { title: "For partners" };
+export const metadata: Metadata = pageMeta({
+  title: "For partners",
+  description: "List your practice, studio or shop on Sheetah for free. Get found by people searching for what you offer.",
+  path: "/partners",
+});
 
 const PLANS = [
   { name: "Free listing", price: "$0", who: "Everyone", items: ["Your profile in search and Ask Sheetah", "Every category", "The chance to earn the Vetted badge"] },

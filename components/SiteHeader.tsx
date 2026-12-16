@@ -6,6 +6,7 @@ const LINKS = [
   { href: "/listings", label: "Michigan directory" },
   { href: "/ask", label: "Ask Sheetah" },
   { href: "/#membership", label: "Membership" },
+  { href: "/blog", label: "Journal" },
 ];
 
 export function SiteHeader({ current }: { current?: string }) {

@@ -1,12 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
+import { LAUNCHED, ORGANIZATION, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE } from "@/lib/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Sheetah · Every bit of woo nearby, in one search", template: "%s · Sheetah" },
-  description:
-    "Search sound baths, reiki, tarot, breathwork, moon circles and the people who offer them, anywhere in the U.S. Free for everyone.",
-  robots: { index: false, follow: false },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  // Search engines are kept out until launch. See lib/site.ts.
+  robots: LAUNCHED ? { index: true, follow: true } : { index: false, follow: false },
   icons: { icon: "/brand/eye.png" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    title: "Sheetah · Every bit of woo nearby, in one search",
+    description: SITE_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#1E0E3B" };
@@ -24,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <JsonLd data={[ORGANIZATION, WEBSITE]} />
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
       </body>

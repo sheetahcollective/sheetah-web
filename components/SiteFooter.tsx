@@ -14,6 +14,7 @@ export function SiteFooter() {
               <li><Link href="/search">Search</Link></li>
               <li><Link href="/listings">Michigan directory</Link></li>
               <li><Link href="/ask">Ask Sheetah</Link></li>
+              <li><Link href="/blog">Journal</Link></li>
               <li><Link href="/member">Member dashboard</Link></li>
             </ul>
           </nav>

@@ -5,7 +5,8 @@ import { DashFooter } from "@/components/DashFooter";
 import { Tbd } from "@/components/Tbd";
 import { ADD_ONS, GUIDES, PARTNER } from "@/lib/sample/partner";
 
-export const metadata: Metadata = { title: "Partner dashboard" };
+// Signed-in and form pages stay out of search, even after launch.
+export const metadata: Metadata = { title: "Partner dashboard", robots: { index: false, follow: false } };
 
 const TODOS = [
   { title: "Finish your profile", line: "Two things left. Members can filter for vetted partners.", href: "/partner/profile", cta: "Finish" },

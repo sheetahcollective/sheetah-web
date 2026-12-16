@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -34,6 +35,10 @@ const COLLECTIONS = [
   { count: "9 partners", title: "Never tried any of this", line: "Places that are kind to first-timers and say so." },
   { count: "5 partners", title: "Worth the drive", line: "Out of town, and you'll want the whole Saturday." },
 ];
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

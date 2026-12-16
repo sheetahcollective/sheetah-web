@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AskSheetah } from "./AskSheetah";
 
-export const metadata: Metadata = { title: "Ask Sheetah" };
+export const metadata: Metadata = pageMeta({
+  title: "Ask Sheetah",
+  description: "Tell Sheetah how you feel and when you are free, and get matched with a practitioner, class or circle near you.",
+  path: "/ask",
+});
 
 export default function AskPage() {
   return (

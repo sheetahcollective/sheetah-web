@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-export const metadata: Metadata = { title: "Terms" };
+export const metadata: Metadata = pageMeta({
+  title: "Terms",
+  description: "The terms for using Sheetah as a member or a partner.",
+  path: "/terms",
+});
 
 export default function Page() {
   return (

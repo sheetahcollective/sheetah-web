@@ -16,6 +16,8 @@ Built with Next.js (App Router), React and plain CSS. No paid services, no API k
 | `/partners` | Partner plans (free listing, Pro $39, Practice $99, sponsored $149) and the apply form (preview) |
 | `/member`, `/member/account`, `/member/welcome` | Member dashboard with sample data |
 | `/partner`, `/partner/profile`, `/partner/freebies`, `/partner/account` | Partner dashboard with sample data |
+| `/listings/[id]` | One page per Michigan listing, with LocalBusiness data |
+| `/blog`, `/blog/[slug]` | The journal: posts from `content/blog` |
 | `/privacy`, `/terms`, `/accessibility` | Placeholders, need real text before launch |
 
 Events, products, checkout and payments are left out of this version.
@@ -37,6 +39,20 @@ Each one shows on the site as a yellow "[… , to decide]" mark. To settle one, 
 - Member discount
 - Add-on services menu for partners
 - Which Michigan listings to show: all 341, or only the 45 checked. Switch with `SHOW_LISTINGS` in `lib/listings.ts` (`"all"` or `"verified"`).
+
+## SEO and AI answers
+
+- **Search engines are kept out until launch.** `robots.txt` blocks everything and every page says noindex until `NEXT_PUBLIC_LAUNCHED=true` is set on the live site (see `lib/site.ts`). After launch, dashboards, claim forms and typed-search result pages stay noindex.
+- **Sitemap:** `/sitemap.xml` lists the public pages, every blog post and every listing page.
+- **Titles and descriptions:** each public page sets its own title, description and canonical address (`lib/seo.ts`).
+- **Share cards:** Open Graph and Twitter tags on every page, with a share picture built from the brand photo (`app/opengraph-image.tsx`).
+- **Structured data (JSON-LD):** Organization and WebSite (with site search) on every page, LocalBusiness on each listing page, and Article plus BreadcrumbList on each blog post. A post's "Frequently asked questions" section becomes FAQPage data automatically.
+- **Address:** canonical links use `NEXT_PUBLIC_SITE_URL` if set, then the Vercel project's main address, then https://sheetahcollective.com.
+- **Speed:** every page except search, the directory filter and the claim form is built ahead of time as static HTML; images go through Next's image optimizer.
+
+## Blog posts
+
+Add a Markdown file to `content/blog`. The file name becomes the address. `content/blog/_example.md` shows the layout, including the FAQ section. Posts in The Woo Woo's layout (a `# Title` line, then `**Meta Description:**` and `**Target Keywords:**` lines) work as they are. Put `draft: true` in a post's front matter to hide it on the live site.
 
 ## Live search
 
@@ -62,7 +78,7 @@ Then open http://localhost:3000.
 ## Put up a free preview on Vercel
 
 1. In Vercel, choose **Add New → Project** and import `sheetah-web`.
-2. Keep the Hobby (free) plan and the default settings. No environment variables are needed.
+2. Keep the Hobby (free) plan and the default settings. No environment variables are needed, and leave `NEXT_PUBLIC_LAUNCHED` unset so the preview stays out of search.
 3. Deploy. Vercel gives a `*.vercel.app` address.
 
 Don't add the sheetahcollective.com domain until launch.
@@ -72,4 +88,5 @@ Don't add the sheetahcollective.com domain until launch.
 - Settle the open decisions above.
 - Real text for privacy, terms and accessibility.
 - Connect a search provider (paid) and the forms.
-- Remove `robots: { index: false }` in `app/layout.tsx`.
+- Set `NEXT_PUBLIC_LAUNCHED=true` on the live site only, so search engines can index it.
+- Add the social profile links to `ORGANIZATION.sameAs` in `lib/site.ts`.

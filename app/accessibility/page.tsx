@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
-export const metadata: Metadata = { title: "Accessibility" };
+export const metadata: Metadata = pageMeta({
+  title: "Accessibility",
+  description: "How Sheetah works with screen readers, keyboards and zoom, and how to tell us when something gets in your way.",
+  path: "/accessibility",
+});
 
 export default function Page() {
   return (

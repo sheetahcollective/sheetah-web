@@ -5,7 +5,8 @@ import { DashFooter } from "@/components/DashFooter";
 import { Tbd } from "@/components/Tbd";
 import { PARTNER } from "@/lib/sample/partner";
 
-export const metadata: Metadata = { title: "Plan and billing" };
+// Signed-in and form pages stay out of search, even after launch.
+export const metadata: Metadata = { title: "Plan and billing", robots: { index: false, follow: false } };
 
 const PLANS = [
   { name: "Free listing", price: "$0", items: ["Your profile in search and Ask Sheetah", "One freebie a month", "The chance to earn the Vetted badge"], current: true },

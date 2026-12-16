@@ -5,7 +5,8 @@ import { DashFooter } from "@/components/DashFooter";
 import { Tbd } from "@/components/Tbd";
 import { EARN, FREEBIES, MEMBER, SAVED_SEARCHES, TIERS, WARRIORS, tierFor } from "@/lib/sample/member";
 
-export const metadata: Metadata = { title: "Your dashboard" };
+// Signed-in and form pages stay out of search, even after launch.
+export const metadata: Metadata = { title: "Your dashboard", robots: { index: false, follow: false } };
 
 export default function MemberDashboard() {
   const { current, next } = tierFor(MEMBER.points);

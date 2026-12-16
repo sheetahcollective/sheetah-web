@@ -5,7 +5,8 @@ import { DashFooter } from "@/components/DashFooter";
 import { PreviewForm } from "@/components/PreviewForm";
 import { PARTNER } from "@/lib/sample/partner";
 
-export const metadata: Metadata = { title: "Freebies" };
+// Signed-in and form pages stay out of search, even after launch.
+export const metadata: Metadata = { title: "Freebies", robots: { index: false, follow: false } };
 
 const PAST = [
   { month: "November", title: "Free chakra check-in", claimed: "20 of 20" },

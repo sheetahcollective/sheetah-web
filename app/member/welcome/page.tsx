@@ -3,7 +3,8 @@ import Link from "next/link";
 import { MemberHeader } from "@/components/MemberHeader";
 import { MEMBER } from "@/lib/sample/member";
 
-export const metadata: Metadata = { title: "Welcome" };
+// Signed-in and form pages stay out of search, even after launch.
+export const metadata: Metadata = { title: "Welcome", robots: { index: false, follow: false } };
 
 const STEPS = [
   { n: 1, title: "Search what's near you", line: "Sound baths, reiki, tarot and more. Heart the ones you like.", href: "/search" },

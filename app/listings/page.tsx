@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LISTINGS, LISTING_CATEGORIES, LISTING_CITIES } from "@/lib/listings";
 
-export const metadata: Metadata = { title: "Michigan directory" };
+export const metadata: Metadata = pageMeta({
+  title: "Michigan directory",
+  description: "Sound healers, reiki practitioners, yoga studios, massage, psychics and metaphysical shops across Michigan, in one free directory.",
+  path: "/listings",
+});
 
 type Props = { searchParams: Promise<{ city?: string; category?: string }> };
 
@@ -64,7 +69,7 @@ export default async function ListingsPage({ searchParams }: Props) {
                 {shown.map((l) => (
                   <article key={l.id} className="card card-pad stack" style={{ gap: 8 }}>
                     <p className="eb">{l.category || "Woobeing"}</p>
-                    <h2 className="ct">{l.name}</h2>
+                    <h2 className="ct"><Link href={`/listings/${l.id}`}>{l.name}</Link></h2>
                     <p className="small" style={{ margin: 0 }}>
                       {l.city}
                       {l.phone ? (

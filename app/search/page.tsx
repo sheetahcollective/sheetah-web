@@ -7,9 +7,26 @@ import { KEYWORDS, KEYWORD_GROUPS, matchKeyword, suggestKeywords } from "@/lib/k
 import { runSearch } from "@/lib/search/provider";
 import { listingsForKeyword } from "@/lib/listings";
 
-export const metadata: Metadata = { title: "Search" };
-
 type Props = { searchParams: Promise<{ q?: string; where?: string }> };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { q = "" } = await searchParams;
+  const keyword = matchKeyword(q);
+  if (!q) {
+    return {
+      title: "Search",
+      description: "Search sound baths, reiki, tarot, breathwork, moon circles and more, anywhere in the U.S.",
+      alternates: { canonical: "/search" },
+    };
+  }
+  // Result pages for a typed search stay out of the index; the plain search page is indexed.
+  return {
+    title: keyword ? `${keyword.label} near you` : "Search",
+    description: keyword ? `Find ${keyword.label.toLowerCase()} near you on Sheetah.` : undefined,
+    alternates: { canonical: "/search" },
+    robots: { index: false, follow: true },
+  };
+}
 
 export default async function SearchPage({ searchParams }: Props) {
   const { q = "", where = "" } = await searchParams;
@@ -71,7 +88,7 @@ export default async function SearchPage({ searchParams }: Props) {
                   <ul className="ls">
                     {directory.map((l) => (
                       <li key={l.id}>
-                        <Link href={`/listings?category=${encodeURIComponent(l.category)}`}>{l.name} · {l.city}</Link>
+                        <Link href={`/listings/${l.id}`}>{l.name} · {l.city}</Link>
                       </li>
                     ))}
                   </ul>

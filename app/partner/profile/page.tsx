@@ -6,7 +6,8 @@ import { PreviewForm } from "@/components/PreviewForm";
 import { KEYWORDS } from "@/lib/keywords";
 import { PARTNER } from "@/lib/sample/partner";
 
-export const metadata: Metadata = { title: "Partner profile" };
+// Signed-in and form pages stay out of search, even after launch.
+export const metadata: Metadata = { title: "Partner profile", robots: { index: false, follow: false } };
 
 export default function PartnerProfile() {
   return (
