@@ -1,0 +1,48 @@
+# Loads new Michigan events every day, just after midnight Michigan time
+# (5:10 AM UTC: 12:10 AM in winter, 1:10 AM in summer). GitHub may start it a
+# little late on busy days; that's fine, because the archive doesn't wait for
+# this job (events move to the archive by the clock at 11:59 PM).
+#
+# Free: the repository is public, so GitHub Actions minutes cost nothing.
+# Secrets (Settings → Secrets and variables → Actions):
+#   EVENTBRITE_TOKEN    optional, Eventbrite private token, for organizers who send their Eventbrite page
+#   VERCEL_DEPLOY_HOOK  optional, only if Vercel doesn't rebuild by itself after this job saves
+
+name: Daily Michigan events
+
+on:
+  schedule:
+    - cron: "10 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-events
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EVENTBRITE_TOKEN: ${{ secrets.EVENTBRITE_TOKEN }}
+      VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Find and load events
+        run: npm run update-events
+      - name: Save today's events
+        run: |
+          git config user.name "sheetah-events"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/events.json
+          git commit -m "Michigan events for $(TZ=America/Detroit date +%Y-%m-%d)" || exit 0
+          git push
+      - name: Rebuild the site
+        if: env.VERCEL_DEPLOY_HOOK != ''
+        run: curl -fsS -X POST "$VERCEL_DEPLOY_HOOK" > /dev/null
