@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
+import { CartLink } from "./CartLink";
 
 const LINKS = [
   { href: "/search", label: "Search" },
@@ -25,7 +26,9 @@ export function SiteHeader({ current }: { current?: string }) {
           <Link href="/partners" className="nl" style={{ color: "var(--berry)", fontWeight: 700, fontSize: 13 }}>
             For partners
           </Link>
-          <Link href="/member" className="btn btn-s btn-sm">Sign in</Link>
+          <CartLink />
+          <Link href="/member" className="nl" style={{ fontSize: 13 }}>Sign in</Link>
+          <Link href="/join" className="btn btn-p btn-sm">Join free</Link>
         </div>
       </nav>
     </header>

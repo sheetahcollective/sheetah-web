@@ -9,7 +9,8 @@ export type DecisionKey =
   | "tierNames"
   | "memberDiscount"
   | "addOnMenu"
-  | "listingsShown";
+  | "listingsShown"
+  | "bookingFee";
 
 type Decision = { label: string; value: string | null; options: string };
 
@@ -48,5 +49,10 @@ export const DECISIONS: Record<DecisionKey, Decision> = {
     label: "Which Michigan listings to show",
     value: null,
     options: "all 341, or only the 45 checked. Switch with SHOW_LISTINGS in lib/listings.ts",
+  },
+  bookingFee: {
+    label: "Booking fee at checkout",
+    value: null,
+    options: "none, or a small flat fee per booking (the app screens show it as an amount to set)",
   },
 };

@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { bundleFor } from "@/lib/sample/catalog";
+import { BundleCard } from "@/components/BundleCard";
 
 const DOORS = [
   { id: "know", title: "I know what I want", line: "You've got a thing in mind. I'll find you the right one." },
@@ -92,6 +94,15 @@ export function AskSheetah() {
             Real matches come with the real reason, once Ask Sheetah is live. Meanwhile, <Link href="/search?q=Sound%20bath">search sound baths</Link>.
           </p>
         </div>
+      )}
+
+      {asked && (
+        <BundleCard
+          bundle={bundleFor("Energy and sound")}
+          title="Pair it with"
+          intro="Every match comes with one related experience and a few things to take home. Add one, or add all as a bundle."
+          bundleName="Sample match bundle"
+        />
       )}
     </div>
   );

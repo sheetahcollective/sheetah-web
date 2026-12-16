@@ -8,6 +8,10 @@ import { runSearch } from "@/lib/search/provider";
 import { listingsForKeyword } from "@/lib/listings";
 import { Faq } from "@/components/Faq";
 import { SEARCH_FAQ } from "@/lib/faqs";
+import { bundleFor } from "@/lib/sample/catalog";
+import { BundleCard } from "@/components/BundleCard";
+import { JoinPrompt } from "@/components/JoinPrompt";
+import { SaveButton } from "@/components/SaveButton";
 
 type Props = { searchParams: Promise<{ q?: string; where?: string }> };
 
@@ -72,11 +76,26 @@ export default async function SearchPage({ searchParams }: Props) {
                         <h2 className="ct">{r.name}</h2>
                         <p className="small" style={{ margin: 0 }}>{r.blurb} {r.distance ? `· ${r.distance}` : ""}</p>
                       </div>
-                      {response.mode === "sample" ? <span className="badge badge-sample">Sample</span> : null}
+                      <div className="stack" style={{ gap: 8, alignItems: "end" }}>
+                        {response.mode === "sample" ? <span className="badge badge-sample">Sample</span> : null}
+                        <SaveButton name={r.name} />
+                      </div>
                     </div>
                   </li>
                 ))}
               </ol>
+
+              <div style={{ marginTop: 32 }}>
+                <BundleCard
+                  bundle={bundleFor(keyword!.group)}
+                  title={`Goes with ${keyword!.label.toLowerCase()}`}
+                  intro="One experience and a few things to bring home. Add any one, or add all as a bundle."
+                />
+              </div>
+
+              <div style={{ marginTop: 24 }}>
+                <JoinPrompt reason="search" />
+              </div>
 
               <aside aria-labelledby="featured-h" className="card card-pad" style={{ marginTop: 40 }}>
                 <div className="row between">
