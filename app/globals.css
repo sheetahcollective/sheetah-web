@@ -15,8 +15,8 @@
   --muted: #6F6570;
   --line: rgba(11, 8, 38, .14);
   --line-strong: rgba(11, 8, 38, .20);
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: var(--font-serif), 'Playfair Display', Georgia, serif;
+  --sans: var(--font-sans), 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --radius: 14px;
 }
 
