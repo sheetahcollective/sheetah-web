@@ -5,8 +5,11 @@
 // Rules worth keeping:
 // - Review and rating markup goes only on partner listings, events and
 //   products, never on Sheetah itself (Google ignores self-serving reviews).
-// - Ratings are shown as crystals on the site, but the data says 1 to 5.
-// - Only mark up what the page visibly shows.
+// - Ratings are shown as crystals on the site (components/CrystalRating.tsx),
+//   but the data says 1 to 5. Pass the same numbers the component shows:
+//   <CrystalRating value={v} count={n} /> pairs with aggregateRating({ average: v, count: n }).
+// - Only mark up what the page visibly shows, and only real ratings from real
+//   members. Sample data (lib/sample) never gets review markup.
 
 import { absolute, SITE_URL } from "@/lib/site";
 
