@@ -1,0 +1,2730 @@
+[
+  {
+    "id": "alexander-technique-with-julie-ann-arbor",
+    "name": "Alexander Technique with Julie",
+    "city": "Ann Arbor",
+    "phone": "(734) 660-9143",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "ann-arbor-massage-and-wellness-ann-arbor",
+    "name": "Ann Arbor Massage and Wellness",
+    "city": "Ann Arbor",
+    "phone": "(734) 677-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "bloom-day-spa-ann-arbor",
+    "name": "Bloom Day Spa",
+    "city": "Ann Arbor",
+    "phone": "(734) 332-8088",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "elements-massage-ann-arbor",
+    "name": "Elements Massage",
+    "city": "Ann Arbor",
+    "phone": "(734) 971-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "healing-hands-physical-therapy-ann-arbor",
+    "name": "Healing Hands Physical Therapy",
+    "city": "Ann Arbor",
+    "phone": "(734) 222-8515",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "intrinsic-bodywork-ann-arbor",
+    "name": "Intrinsic Bodywork",
+    "city": "Ann Arbor",
+    "phone": "(937) 907-0141",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "jim-arkison-rolf-structural-integration-ann-arbor",
+    "name": "Jim Arkison - Rolf Structural Integration",
+    "city": "Ann Arbor",
+    "phone": "(734) 272-9943",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "kima-margareta-kraimer-ma-ann-arbor",
+    "name": "Kima Margareta Kraimer, MA",
+    "city": "Ann Arbor",
+    "phone": "(734) 657-3210",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "neurofitness-wellness-center-ann-arbor",
+    "name": "NeuroFitness Wellness Center",
+    "city": "Ann Arbor",
+    "phone": "(734) 206-2012",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "sarah-michael-rolfing-ann-arbor",
+    "name": "Sarah Michael Rolfing",
+    "city": "Ann Arbor",
+    "phone": "(734) 355-6015",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "transcend-company-auburn-hills",
+    "name": "Transcend Company",
+    "city": "Auburn Hills",
+    "phone": "(248) 520-5407",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "krystynas-european-spa-beverly-hills",
+    "name": "Krystynas European Spa",
+    "city": "Beverly Hills",
+    "phone": "(248) 540-0600",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "pelvic-abdominal-physical-therapy-stacey-lash-pt-mpt-wcs-birmingham",
+    "name": "Pelvic Abdominal Physical Therapy (Stacey Lash, PT, MPT, WCS)",
+    "city": "Birmingham",
+    "phone": "(248) 878-5175",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "skinphorea-facial-bar-birmingham",
+    "name": "Skinphorea Facial Bar",
+    "city": "Birmingham",
+    "phone": "(248) 885-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "spa-mariana-jennifer-birmingham",
+    "name": "Spa Mariana (Jennifer)",
+    "city": "Birmingham",
+    "phone": "(248) 792-2050",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "tamara-spa-birmingham",
+    "name": "Tamara Spa",
+    "city": "Birmingham",
+    "phone": "(248) 792-8000",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "contour-centers-bloomfield-hills",
+    "name": "Contour Centers",
+    "city": "Bloomfield Hills",
+    "phone": "(248) 642-3777",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "craniosacral-institute-of-michigan-vanessa-howe-brighton",
+    "name": "CranioSacral Institute of Michigan (Vanessa Howe)",
+    "city": "Brighton",
+    "phone": "(586) 991-0801",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "kathleen-hodges-reflexology-hypnotherapy-brighton",
+    "name": "Kathleen Hodges - Reflexology & Hypnotherapy",
+    "city": "Brighton",
+    "phone": "(810) 844-1476",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "pure-root-wellness-clawson",
+    "name": "Pure Root Wellness",
+    "city": "Clawson",
+    "phone": "(248) 915-4766",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "center-for-the-healing-arts-massage-clinton-township",
+    "name": "Center for the Healing Arts & Massage",
+    "city": "Clinton Township",
+    "phone": "(586) 268-5444",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "om-day-spa-dearborn",
+    "name": "Om Day Spa",
+    "city": "Dearborn",
+    "phone": "(313) 563-6000",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "paradise-city-salon-spa-dearborn",
+    "name": "Paradise City Salon & Spa",
+    "city": "Dearborn",
+    "phone": "(313) 722-4443",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "relax-station-massage-dearborn",
+    "name": "Relax Station Massage",
+    "city": "Dearborn",
+    "phone": "(313) 562-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "annie-masaoka-lac-detroit",
+    "name": "Annie Masaoka, LAc",
+    "city": "Detroit",
+    "phone": "",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "detroit-massage-and-wellness-detroit",
+    "name": "Detroit Massage and Wellness",
+    "city": "Detroit",
+    "phone": "(313) 469-6400",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "duo-head-spa-and-nails-detroit",
+    "name": "DUO Head Spa and Nails",
+    "city": "Detroit",
+    "phone": "(313) 980-2012",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "integrated-wellness-natasha-wilson-detroit",
+    "name": "Integrated Wellness (Natasha Wilson)",
+    "city": "Detroit",
+    "phone": "(313) 638-1053",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "mable-b-sharp-ms-pt-lmt-cst-d-healthcare-alternatives-detroit",
+    "name": "Mable B Sharp, MS, PT, LMT, CST-D (Healthcare Alternatives)",
+    "city": "Detroit",
+    "phone": "(248) 395-0275",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "meta-physica-massage-detroit",
+    "name": "Meta Physica Massage",
+    "city": "Detroit",
+    "phone": "",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "oakland-avenue-urban-farm-detroit",
+    "name": "Oakland Avenue Urban Farm",
+    "city": "Detroit",
+    "phone": "(313) 649-7756",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "skinbarvii-detroit",
+    "name": "SkinBarVII",
+    "city": "Detroit",
+    "phone": "(313) 397-9919",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "healing-arts-center-for-massage-wellness-dexter",
+    "name": "Healing Arts Center for Massage & Wellness",
+    "city": "Dexter",
+    "phone": "(734) 424-3009",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "dundee-therapeutic-massage-dundee",
+    "name": "Dundee Therapeutic Massage",
+    "city": "Dundee",
+    "phone": "(734) 529-5138",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "rebecca-s-wigs-farmington",
+    "name": "Rebecca's Wigs",
+    "city": "Farmington",
+    "phone": "(248) 477-3033",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "binaifer-physical-therapy-beyond-at-michigan-ear-institute-farmington-hills",
+    "name": "Binaifer (Physical Therapy & Beyond at Michigan Ear Institute)",
+    "city": "Farmington Hills",
+    "phone": "(248) 865-4444",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "stillpoint-massage-therapy-farmington-hills",
+    "name": "Stillpoint Massage Therapy",
+    "city": "Farmington Hills",
+    "phone": "(248) 855-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "true-rest-float-spa-farmington-hills-farmington-hills",
+    "name": "True REST Float Spa - Farmington Hills",
+    "city": "Farmington Hills",
+    "phone": "(248) 702-6805",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "mint-hair-crafting-melt-head-spa-ferndale",
+    "name": "Mint Hair Crafting - Melt Head Spa",
+    "city": "Ferndale",
+    "phone": "(248) 547-4247",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "power-of-touch-alternative-therapy-clinic-stephanie-flint",
+    "name": "Power of Touch Alternative Therapy Clinic (Stephanie)",
+    "city": "Flint",
+    "phone": "(810) 720-1620",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "soul-oasis-spa-grand-blanc",
+    "name": "Soul Oasis Spa",
+    "city": "Grand Blanc",
+    "phone": "(810) 487-9521",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "elevate-health-medspa-grosse-pointe",
+    "name": "Elevate Health & Medspa",
+    "city": "Grosse Pointe",
+    "phone": "(734) 489-9226",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "arete-e-therapeutic-wellness-spa-grosse-pointe-woods",
+    "name": "Aretée Therapeutic Wellness Spa",
+    "city": "Grosse Pointe Woods",
+    "phone": "(313) 423-0087",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "buddhayahn-monastery-hazel-park",
+    "name": "Buddhayahn Monastery",
+    "city": "Hazel Park",
+    "phone": "(248) 544-9026",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "ruth-ellis-center-highland-park",
+    "name": "Ruth Ellis Center",
+    "city": "Highland Park",
+    "phone": "(313) 252-1950",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "corner-studio-spa-head-spa-howell",
+    "name": "Corner Studio Spa - Head Spa",
+    "city": "Howell",
+    "phone": "(517) 376-6199",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "lorlilly-spa-lori-klebba-lmt-howell",
+    "name": "Lorlilly SPA (Lori Klebba, LMT)",
+    "city": "Howell",
+    "phone": "(248) 417-8785",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "massage-livingston-howell",
+    "name": "Massage Livingston",
+    "city": "Howell",
+    "phone": "(517) 862-6147",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "moxie-studio-head-spa-howell",
+    "name": "Moxie Studio - Head Spa",
+    "city": "Howell",
+    "phone": "(517) 618-7711",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "dustin-palmer-bodywork-massage-huntington-woods",
+    "name": "Dustin Palmer Bodywork & Massage",
+    "city": "Huntington Woods",
+    "phone": "(248) 631-4728",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "serenity-massage-therapy-and-spa-huntington-woods",
+    "name": "Serenity Massage Therapy and Spa",
+    "city": "Huntington Woods",
+    "phone": "(248) 629-9257",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "calming-effects-spa-salon-kimball",
+    "name": "Calming Effects Spa & Salon",
+    "city": "Kimball",
+    "phone": "(810) 982-6050",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "dermal-solutions-livonia",
+    "name": "Dermal Solutions",
+    "city": "Livonia",
+    "phone": "(734) 462-1234",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "lightrx-livonia",
+    "name": "LightRx",
+    "city": "Livonia",
+    "phone": "(734) 744-5000",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "m-e-l-t-myotherapy-massage-livonia",
+    "name": "M.E.L.T Myotherapy & Massage",
+    "city": "Livonia",
+    "phone": "(313) 818-8847",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "massageluxe-livonia",
+    "name": "MassageLuXe",
+    "city": "Livonia",
+    "phone": "(734) 855-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "michigan-behavioral-medicine-livonia",
+    "name": "Michigan Behavioral Medicine",
+    "city": "Livonia",
+    "phone": "(734) 953-9100",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "grace-spa-macomb-township",
+    "name": "Grace Spa",
+    "city": "Macomb Township",
+    "phone": "(248) 241-8386",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "tranquility-spa-boutique-marine-city",
+    "name": "Tranquility Spa & Boutique",
+    "city": "Marine City",
+    "phone": "(810) 765-9076",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "the-waxing-pot-spa-marysville",
+    "name": "The Waxing Pot & Spa",
+    "city": "Marysville",
+    "phone": "(810) 294-5190",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "tranquil-palms-massage-spa-marysville",
+    "name": "Tranquil Palms Massage & Spa",
+    "city": "Marysville",
+    "phone": "(810) 420-2081",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "keisha-escoe-metro-detroit",
+    "name": "Keisha Escoe",
+    "city": "Metro Detroit",
+    "phone": "(248) 938-0226",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "key-massage-therapy-milan",
+    "name": "Key Massage Therapy",
+    "city": "Milan",
+    "phone": "(734) 444-8386",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "blu-water-medi-spa-salon-monroe",
+    "name": "BLU WATER Medi Spa Salon",
+    "city": "Monroe",
+    "phone": "(734) 242-4460",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "holistic-harmony-massage-monroe",
+    "name": "Holistic Harmony Massage",
+    "city": "Monroe",
+    "phone": "(734) 265-0459",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "julie-costello-reflexology-monroe",
+    "name": "Julie Costello - Reflexology",
+    "city": "Monroe",
+    "phone": "(734) 735-8939",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "therapeutic-resolution-center-llc-holly-cramner-monroe",
+    "name": "Therapeutic Resolution Center LLC (Holly Cramner)",
+    "city": "Monroe",
+    "phone": "(734) 735-0547",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "tropical-touch-spa-monroe",
+    "name": "Tropical Touch Spa",
+    "city": "Monroe",
+    "phone": "(734) 597-2008",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "advanced-wound-care-hyperbaric-medicine-of-michigan-novi",
+    "name": "Advanced Wound Care & Hyperbaric Medicine of Michigan",
+    "city": "Novi",
+    "phone": "(248) 927-1757",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "lightrx-novi",
+    "name": "LightRx",
+    "city": "Novi",
+    "phone": "(248) 449-1200",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "massageluxe-novi",
+    "name": "MassageLuXe",
+    "city": "Novi",
+    "phone": "(248) 305-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "southfield-therapeutic-massage-novi",
+    "name": "Southfield Therapeutic Massage",
+    "city": "Novi",
+    "phone": "(248) 380-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "detroitreflexology-com-pleasant-ridge",
+    "name": "DetroitReflexology.com",
+    "city": "Pleasant Ridge",
+    "phone": "(321) 945-3416",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "r3-reflexology-kristi-holmes-plymouth",
+    "name": "R3 Reflexology (Kristi Holmes)",
+    "city": "Plymouth",
+    "phone": "(248) 872-3042",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "essential-elements-therapeutic-massage-port-huron",
+    "name": "Essential Elements Therapeutic Massage",
+    "city": "Port Huron",
+    "phone": "(810) 488-5833",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "massage-and-therapy-by-design-port-huron",
+    "name": "Massage and Therapy by Design",
+    "city": "Port Huron",
+    "phone": "(810) 966-0869",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "spa-blu-port-huron",
+    "name": "Spa Blu",
+    "city": "Port Huron",
+    "phone": "(810) 294-5090",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "stride-body-work-port-huron",
+    "name": "Stride Body Work",
+    "city": "Port Huron",
+    "phone": "(810) 858-5747",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "nourish-the-mind-body-soul-rochester",
+    "name": "NOURISH The Mind Body Soul",
+    "city": "Rochester",
+    "phone": "(248) 648-1849",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "oro-spa-scalp-spa-rochester",
+    "name": "ORO Spa - Scalp Spa",
+    "city": "Rochester",
+    "phone": "(313) 587-7999",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "elements-massage-rochester-hills",
+    "name": "Elements Massage",
+    "city": "Rochester Hills",
+    "phone": "(248) 844-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "novi-massage-therapy-rochester-hills",
+    "name": "Novi Massage Therapy",
+    "city": "Rochester Hills",
+    "phone": "",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "renewal-by-red-light-rochester-hills",
+    "name": "Renewal By Red Light",
+    "city": "Rochester Hills",
+    "phone": "(248) 821-7087",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "heav-massage-studios-romulus",
+    "name": "HEAV Massage Studios",
+    "city": "Romulus",
+    "phone": "(248) 660-9803",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "spring-well-healing-massage-romulus",
+    "name": "Spring Well Healing Massage",
+    "city": "Romulus",
+    "phone": "(734) 728-6453",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "sidetrack-bookshop-royal-oak",
+    "name": "Sidetrack Bookshop",
+    "city": "Royal Oak",
+    "phone": "(248) 341-0777",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "saline-massage-saline",
+    "name": "Saline Massage",
+    "city": "Saline",
+    "phone": "(734) 619-6990",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "tranquil-wellness-laser-aesthetics-saline",
+    "name": "Tranquil Wellness Laser & Aesthetics",
+    "city": "Saline",
+    "phone": "(734) 818-5588",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "revive-massage-and-meditation-center-shelby-township",
+    "name": "Revive Massage and Meditation Center",
+    "city": "Shelby Township",
+    "phone": "(586) 291-2280",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "revive-wellness-spa-shelby-township",
+    "name": "Revive Wellness Spa",
+    "city": "Shelby Township",
+    "phone": "",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "shelby-spa-shelby-township",
+    "name": "Shelby Spa",
+    "city": "Shelby Township",
+    "phone": "",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "tranquil-touch-massage-shelby-township",
+    "name": "Tranquil Touch Massage",
+    "city": "Shelby Township",
+    "phone": "",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "alive-health-and-wellness-med-spa-southfield",
+    "name": "Alive Health and Wellness - Med Spa",
+    "city": "Southfield",
+    "phone": "(248) 846-0033",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "face-skincare-medical-wellness-southfield",
+    "name": "FACE Skincare-Medical-Wellness",
+    "city": "Southfield",
+    "phone": "(248) 663-0161",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "gameday-men-s-health-southfield-southfield",
+    "name": "Gameday Men's Health - Southfield",
+    "city": "Southfield",
+    "phone": "(248) 266-4822",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "royal-oak-massage-therapy-southfield",
+    "name": "Royal Oak Massage Therapy",
+    "city": "Southfield",
+    "phone": "",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "yoni-flower-v-steam-bar-southfield",
+    "name": "Yoni Flower V-Steam Bar",
+    "city": "Southfield",
+    "phone": "(248) 910-7127",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "house-of-blush-day-spa-st-clair",
+    "name": "House of Blush Day Spa",
+    "city": "St. Clair",
+    "phone": "(810) 637-8671",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "une-nouvelle-toi-st-clair",
+    "name": "Une Nouvelle Toi",
+    "city": "St. Clair",
+    "phone": "(810) 637-8736",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "flourishing-lives-pediatric-craniosacral-therapy-st-clair-shores",
+    "name": "Flourishing Lives (Pediatric Craniosacral Therapy)",
+    "city": "St. Clair Shores",
+    "phone": "(586) 293-1234",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "the-float-institute-sterling-heights",
+    "name": "The Float Institute",
+    "city": "Sterling Heights",
+    "phone": "(586) 488-1716",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "therapeutic-massage-center-sterling-heights",
+    "name": "Therapeutic Massage Center",
+    "city": "Sterling Heights",
+    "phone": "(586) 726-9642",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "tranquil-touch-spa-sterling-heights",
+    "name": "Tranquil Touch Spa",
+    "city": "Sterling Heights",
+    "phone": "",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "lilac-spa-temperance",
+    "name": "Lilac Spa",
+    "city": "Temperance",
+    "phone": "(734) 224-2230",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "orient-massage-bedford-orient-elements-massage-temperance",
+    "name": "Orient Massage Bedford (Orient Elements Massage)",
+    "city": "Temperance",
+    "phone": "(734) 234-4060",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "lightrx-troy",
+    "name": "LightRx",
+    "city": "Troy",
+    "phone": "(248) 519-9000",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "transformation-wellness-center-llc-craniosacral-therapy-troy",
+    "name": "Transformation Wellness Center LLC - Craniosacral Therapy",
+    "city": "Troy",
+    "phone": "(248) 918-4898",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "accelerated-innovative-recovery-utica",
+    "name": "Accelerated Innovative Recovery",
+    "city": "Utica",
+    "phone": "(586) 799-7658",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "serenity-massage-studio-walled-lake",
+    "name": "Serenity Massage Studio",
+    "city": "Walled Lake",
+    "phone": "(248) 896-2799",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "tropical-touch-spa-walled-lake",
+    "name": "Tropical Touch Spa",
+    "city": "Walled Lake",
+    "phone": "(248) 438-6757",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "because-her-hands-care-warren",
+    "name": "Because Her Hands Care",
+    "city": "Warren",
+    "phone": "(313) 598-0330",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "cheryl-beshada-reflexology-warren",
+    "name": "Cheryl Beshada - Reflexology",
+    "city": "Warren",
+    "phone": "(586) 899-9009",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "rachel-s-therapeutic-massage-waterford",
+    "name": "Rachel's Therapeutic Massage",
+    "city": "Waterford",
+    "phone": "(810) 691-6005",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "zen-flow-massage-and-wellness-waterford",
+    "name": "Zen Flow Massage and Wellness",
+    "city": "Waterford",
+    "phone": "(248) 222-1762",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "ageless-health-institute-west-bloomfield",
+    "name": "Ageless Health Institute",
+    "city": "West Bloomfield",
+    "phone": "(248) 851-2222",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "inner-connections-women-craniosacral-therapy-west-bloomfield",
+    "name": "Inner Connections Women - Craniosacral Therapy",
+    "city": "West Bloomfield",
+    "phone": "(248) 270-5198",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "ramona-trifon-lmt-pro-chiropractic-west-bloomfield",
+    "name": "Ramona Trifon LMT (Pro Chiropractic)",
+    "city": "West Bloomfield",
+    "phone": "(248) 865-2990",
+    "category": "Massage and spa",
+    "verified": true
+  },
+  {
+    "id": "element-float-spa-westland",
+    "name": "Element Float Spa",
+    "city": "Westland",
+    "phone": "(734) 751-4014",
+    "category": "Massage and spa",
+    "verified": false
+  },
+  {
+    "id": "amy-feger-sound-healing-teacher-irene-s-myomassology-institute-ann-arbor",
+    "name": "Amy Feger (Sound Healing Teacher, Irene's Myomassology Institute)",
+    "city": "Ann Arbor",
+    "phone": "(734) 345-1923",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "ann-arbor-reiki-dona-duke-ann-arbor",
+    "name": "Ann Arbor Reiki (Dona Duke)",
+    "city": "Ann Arbor",
+    "phone": "(734) 276-9287",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "cancer-support-community-of-greater-ann-arbor-ann-arbor",
+    "name": "Cancer Support Community of Greater Ann Arbor",
+    "city": "Ann Arbor",
+    "phone": "(734) 975-2500",
+    "category": "Metaphysical, psychic and energy",
+    "verified": true
+  },
+  {
+    "id": "clear-path-psychic-readings-wendy-piepenburg-ann-arbor",
+    "name": "Clear Path Psychic Readings (Wendy Piepenburg)",
+    "city": "Ann Arbor",
+    "phone": "(734) 330-4709",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "leslie-blackburn-mystery-school-of-the-temple-arts-ann-arbor",
+    "name": "Leslie Blackburn / Mystery School of the Temple Arts",
+    "city": "Ann Arbor",
+    "phone": "(313) 269-6719",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "maria-sylvester-life-empowerment-coaching-ann-arbor",
+    "name": "Maria Sylvester / Life Empowerment Coaching",
+    "city": "Ann Arbor",
+    "phone": "(734) 717-7532",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "shining-lakes-grove-adf-ann-arbor",
+    "name": "Shining Lakes Grove, ADF",
+    "city": "Ann Arbor",
+    "phone": "(734) 277-1897",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "tapping-with-sara-ann-arbor",
+    "name": "Tapping with Sara",
+    "city": "Ann Arbor",
+    "phone": "(419) 540-8365",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "spiritspeaker-net-berkley",
+    "name": "spiritspeaker.net",
+    "city": "Berkley",
+    "phone": "(248) 396-7972",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "birmingham-clinical-hypnotherapy-birmingham",
+    "name": "Birmingham Clinical Hypnotherapy",
+    "city": "Birmingham",
+    "phone": "(248) 842-7783",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "detroit-tarot-company-bloomfield-township",
+    "name": "Detroit Tarot Company",
+    "city": "Bloomfield Township",
+    "phone": "(248) 322-1400",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "beyond-a-dream-brighton",
+    "name": "Beyond A Dream",
+    "city": "Brighton",
+    "phone": "(810) 588-6756",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "reiki-healing-hands-michelle-brighton",
+    "name": "Reiki Healing Hands (Michelle)",
+    "city": "Brighton",
+    "phone": "(517) 404-4011",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "ms-margo-the-bone-reader-bruce-township",
+    "name": "Ms. Margo - The Bone Reader",
+    "city": "Bruce Township",
+    "phone": "(877) 296-2746",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-reader-advisor-clinton-township",
+    "name": "Psychic Reader & Advisor",
+    "city": "Clinton Township",
+    "phone": "(313) 886-7800",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "sherrie-ellens-psychic-reading-room-commerce-township",
+    "name": "Sherrie Ellens Psychic Reading Room",
+    "city": "Commerce Township",
+    "phone": "(248) 505-9227",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "readings-by-terri-shannon-davison",
+    "name": "Readings by Terri Shannon",
+    "city": "Davison",
+    "phone": "(810) 658-3693",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-reiki-healing-nina-dearborn",
+    "name": "Psychic & Reiki Healing (Nina)",
+    "city": "Dearborn",
+    "phone": "(313) 443-8837",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "mama-tracy-s-metaphysical-boutique-dearborn-heights",
+    "name": "Mama Tracy's Metaphysical Boutique",
+    "city": "Dearborn Heights",
+    "phone": "",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "ak-healing-arts-detroit",
+    "name": "AK Healing Arts",
+    "city": "Detroit",
+    "phone": "(770) 376-7045",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "antojai-shamanic-wellness-shaman-axe-l-detroit",
+    "name": "ANTOJAI Shamanic Wellness (Shaman Axél)",
+    "city": "Detroit",
+    "phone": "(734) 252-9425",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "discount-candles-and-blessings-detroit",
+    "name": "Discount Candles And Blessings",
+    "city": "Detroit",
+    "phone": "(313) 566-0092",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "gladden-vibes-leslie-detroit",
+    "name": "Gladden Vibes (Leslie)",
+    "city": "Detroit",
+    "phone": "(313) 549-7469",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "miss-tiffany-detroit",
+    "name": "Miss Tiffany",
+    "city": "Detroit",
+    "phone": "(313) 731-8658",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "notorious-pink-reg-flowers-detroit",
+    "name": "Notorious Pink / Reg Flowers",
+    "city": "Detroit",
+    "phone": "(978) 842-1739",
+    "category": "Metaphysical, psychic and energy",
+    "verified": true
+  },
+  {
+    "id": "spiritually-speaking-detroit",
+    "name": "Spiritually Speaking",
+    "city": "Detroit",
+    "phone": "(313) 397-2593",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "will-lestrange-feng-shui-services-detroit",
+    "name": "Will LeStrange / Feng Shui Services",
+    "city": "Detroit",
+    "phone": "(313) 241-3766",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "zenith-wellness-studio-detroit",
+    "name": "Zenith Wellness Studio",
+    "city": "Detroit",
+    "phone": "(313) 422-3925",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "i-am-well-reiki-dexter",
+    "name": "I Am Well Reiki",
+    "city": "Dexter",
+    "phone": "(734) 604-6938",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "katherine-workman-farmington-hills",
+    "name": "Katherine Workman",
+    "city": "Farmington Hills",
+    "phone": "(877) 702-6224",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "nirvana-institute-farmington-hills",
+    "name": "Nirvana Institute",
+    "city": "Farmington Hills",
+    "phone": "(248) 471-9724",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "candle-wick-shoppe-ferndale",
+    "name": "Candle Wick Shoppe",
+    "city": "Ferndale",
+    "phone": "(248) 547-2987",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "all-natural-healing-associates-flint",
+    "name": "All Natural Healing Associates",
+    "city": "Flint",
+    "phone": "(810) 336-4435",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "hypnotic-haven-hypnotherapy-debbie-gregory",
+    "name": "Hypnotic Haven Hypnotherapy (Debbie)",
+    "city": "Gregory",
+    "phone": "(734) 498-3433",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-reader-highland-park",
+    "name": "Psychic Reader",
+    "city": "Highland Park",
+    "phone": "(313) 892-4763",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "kokopelli-s-korner-howell",
+    "name": "Kokopelli's Korner",
+    "city": "Howell",
+    "phone": "(586) 630-9323",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "crystal-cauldron-lake-orion",
+    "name": "Crystal Cauldron",
+    "city": "Lake Orion",
+    "phone": "(248) 298-6461",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "change-your-life-rock-shop-lakeport",
+    "name": "Change Your Life Rock Shop",
+    "city": "Lakeport",
+    "phone": "(810) 300-9804",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "myra-walton-the-oracle-s-glass-lathrup-village",
+    "name": "Myra Walton / The Oracle's Glass",
+    "city": "Lathrup Village",
+    "phone": "(248) 557-1006",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-and-angel-readings-lincoln-park",
+    "name": "Psychic and Angel Readings",
+    "city": "Lincoln Park",
+    "phone": "(888) 991-8780",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-love-specialist-of-michigan-livonia",
+    "name": "Psychic Love Specialist of Michigan",
+    "city": "Livonia",
+    "phone": "(248) 426-4000",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "spirit-connecxions-jeanne-nicholson-livonia",
+    "name": "Spirit ConnecXions (Jeanne Nicholson)",
+    "city": "Livonia",
+    "phone": "(248) 478-8492",
+    "category": "Metaphysical, psychic and energy",
+    "verified": true
+  },
+  {
+    "id": "spiritual-reader-advisor-by-nina-livonia",
+    "name": "Spiritual Reader & Advisor By Nina",
+    "city": "Livonia",
+    "phone": "(734) 772-7640",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "tranquility-313-livonia",
+    "name": "Tranquility 313",
+    "city": "Livonia",
+    "phone": "(734) 744-5099",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "linda-s-tarot-madison-heights",
+    "name": "Linda's Tarot",
+    "city": "Madison Heights",
+    "phone": "(248) 542-8055",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "whispy-gypsy-llc-madison-heights",
+    "name": "Whispy Gypsy LLC",
+    "city": "Madison Heights",
+    "phone": "(269) 350-6744",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "earthstar-wisdom-marine-city",
+    "name": "EarthStar Wisdom",
+    "city": "Marine City",
+    "phone": "(810) 278-4442",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "catherine-hilker-feng-shui-human-design-metro-detroit",
+    "name": "Catherine Hilker - Feng Shui & Human Design",
+    "city": "Metro Detroit",
+    "phone": "(248) 547-4965",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "pure-energy-3d-aura-tarot-metro-detroit",
+    "name": "Pure Energy 3D Aura & Tarot",
+    "city": "Metro Detroit",
+    "phone": "(248) 534-5953",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "mistress-mehmuna-jambalaya-for-the-journey-mobile-no-fixed-city",
+    "name": "Mistress Mehmuna / Jambalaya for the Journey",
+    "city": "Mobile (no fixed city)",
+    "phone": "(313) 452-0981",
+    "category": "Metaphysical, psychic and energy",
+    "verified": true
+  },
+  {
+    "id": "explore-and-heal-amal-butler-monroe",
+    "name": "Explore and Heal (Amal Butler)",
+    "city": "Monroe",
+    "phone": "(734) 240-1760",
+    "category": "Metaphysical, psychic and energy",
+    "verified": true
+  },
+  {
+    "id": "hidden-intuition-metaphysical-shop-monroe",
+    "name": "Hidden Intuition Metaphysical Shop",
+    "city": "Monroe",
+    "phone": "(734) 244-4808",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "magick-in-the-work-monroe",
+    "name": "Magick In The Work",
+    "city": "Monroe",
+    "phone": "(734) 384-3635",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "alleycat-junktiques-mount-clemens",
+    "name": "Alleycat Junktiques",
+    "city": "Mount Clemens",
+    "phone": "(586) 209-6835",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "interfaith-center-for-racial-justice-icrj-mount-clemens",
+    "name": "Interfaith Center for Racial Justice (ICRJ)",
+    "city": "Mount Clemens",
+    "phone": "(586) 463-3675",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "new-moon-22-mount-clemens",
+    "name": "New Moon 22",
+    "city": "Mount Clemens",
+    "phone": "(810) 276-8854",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "physic-readings-by-sandra-mount-clemens",
+    "name": "Physic Readings By Sandra",
+    "city": "Mount Clemens",
+    "phone": "(313) 938-7790",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-bohemian-goat-mount-clemens",
+    "name": "The Bohemian Goat",
+    "city": "Mount Clemens",
+    "phone": "(586) 307-4821",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "rev-marilyn-morgan-spiritual-psychic-medium-new-hudson",
+    "name": "Rev Marilyn Morgan Spiritual Psychic Medium",
+    "city": "New Hudson",
+    "phone": "(810) 923-3772",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "soulology-novi",
+    "name": "Soulology",
+    "city": "Novi",
+    "phone": "(248) 254-6409",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-best-psychic-readings-novi",
+    "name": "The Best Psychic Readings",
+    "city": "Novi",
+    "phone": "(616) 294-3475",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "knight-light-candle-oak-park",
+    "name": "Knight Light Candle",
+    "city": "Oak Park",
+    "phone": "(248) 291-5483",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-mystical-owl-otisville",
+    "name": "The Mystical Owl",
+    "city": "Otisville",
+    "phone": "(810) 614-6622",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-blue-crystal-oxford",
+    "name": "The Blue Crystal",
+    "city": "Oxford",
+    "phone": "(248) 800-4248",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "myndset-therapeutics-reiki-life-coaching-port-huron",
+    "name": "Myndset Therapeutics (Reiki/Life Coaching)",
+    "city": "Port Huron",
+    "phone": "(810) 334-8895",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "spiritual-advisor-anna-redford",
+    "name": "Spiritual Advisor (Anna)",
+    "city": "Redford",
+    "phone": "(313) 748-8536",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-emporium-riverview-riverview",
+    "name": "Psychic Emporium (Riverview)",
+    "city": "Riverview",
+    "phone": "(734) 785-8839",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-center-rochester",
+    "name": "Psychic Center",
+    "city": "Rochester",
+    "phone": "(248) 977-7227",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "reiki-euphoria-rochester",
+    "name": "Reiki Euphoria",
+    "city": "Rochester",
+    "phone": "(586) 930-6222",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-reiki-loft-rochester",
+    "name": "The Reiki Loft",
+    "city": "Rochester",
+    "phone": "(248) 878-8000",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-crystal-cauldron-llc-rochester-hills",
+    "name": "The Crystal Cauldron LLC",
+    "city": "Rochester Hills",
+    "phone": "",
+    "category": "Metaphysical, psychic and energy",
+    "verified": true
+  },
+  {
+    "id": "reliance-james-lmsw-romulus",
+    "name": "Reliance (James, LMSW)",
+    "city": "Romulus",
+    "phone": "(734) 292-4945",
+    "category": "Metaphysical, psychic and energy",
+    "verified": true
+  },
+  {
+    "id": "julia-s-treasures-from-the-earth-roseville",
+    "name": "Julia’s Treasures from the Earth",
+    "city": "Roseville",
+    "phone": "(586) 524-2410",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "motors-city-candles-more-roseville",
+    "name": "Motors City Candles & More",
+    "city": "Roseville",
+    "phone": "(586) 859-7922",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "silleena-psychic-gallery-roseville",
+    "name": "Silleena Psychic Gallery",
+    "city": "Roseville",
+    "phone": "(586) 489-4207",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-road-show-roseville",
+    "name": "The Road Show",
+    "city": "Roseville",
+    "phone": "(586) 779-7623",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "fairchild-dennis-royal-oak",
+    "name": "Fairchild Dennis",
+    "city": "Royal Oak",
+    "phone": "(248) 546-6912",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "grimalkin-metaphysical-royal-oak",
+    "name": "Grimalkin Metaphysical",
+    "city": "Royal Oak",
+    "phone": "(586) 335-5679",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "isle-of-avalon-books-and-goods-royal-oak",
+    "name": "Isle of Avalon Books and Goods",
+    "city": "Royal Oak",
+    "phone": "(248) 336-8228",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "michigan-psychic-royal-oak",
+    "name": "Michigan Psychic",
+    "city": "Royal Oak",
+    "phone": "(248) 360-7111",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "ravenwood-apothecary-royal-oak",
+    "name": "Ravenwood Apothecary",
+    "city": "Royal Oak",
+    "phone": "",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-mystic-curio-madic-royal-oak",
+    "name": "The Mystic Curio (Madic)",
+    "city": "Royal Oak",
+    "phone": "(248) 825-0333",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-tina-shelby-township",
+    "name": "Psychic Tina",
+    "city": "Shelby Township",
+    "phone": "",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "readings-by-melissa-smiths-creek",
+    "name": "Readings By Melissa",
+    "city": "Smiths Creek",
+    "phone": "(810) 300-7307",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "detroit-paranormal-expeditions-dpx-southfield",
+    "name": "Detroit Paranormal Expeditions (DPX)",
+    "city": "Southfield",
+    "phone": "(734) 407-9280",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "phenomenal-gift-of-visions-southfield",
+    "name": "Phenomenal Gift Of Visions",
+    "city": "Southfield",
+    "phone": "(877) 647-8948",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-readings-by-cookie-southfield",
+    "name": "Psychic Readings by Cookie",
+    "city": "Southfield",
+    "phone": "(248) 539-9065",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-therapy-spa-southfield",
+    "name": "Psychic Therapy Spa",
+    "city": "Southfield",
+    "phone": "(248) 443-7008",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "lorrie-the-pet-psychic-southgate",
+    "name": "Lorrie The Pet Psychic",
+    "city": "Southgate",
+    "phone": "(734) 493-3190",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-emporium-southgate-southgate",
+    "name": "Psychic Emporium (Southgate)",
+    "city": "Southgate",
+    "phone": "(734) 658-1310",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "third-eye-magic-southgate",
+    "name": "Third Eye Magic",
+    "city": "Southgate",
+    "phone": "(313) 410-3903",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "becky-stevens-holistic-alternatives-st-clair-shores",
+    "name": "Becky Stevens Holistic Alternatives",
+    "city": "St. Clair Shores",
+    "phone": "(586) 294-6540",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "crystal-gail-miller-quantum-physics-healing-program-aim-sterling-heights",
+    "name": "Crystal Gail Miller - Quantum Physics Healing Program (AIM)",
+    "city": "Sterling Heights",
+    "phone": "(586) 264-5457",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "kristin-joy-life-sterling-heights",
+    "name": "Kristin Joy - LIFE",
+    "city": "Sterling Heights",
+    "phone": "(586) 291-6039",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "maria-lester-psychic-readings-sterling-heights",
+    "name": "Maria Lester Psychic Readings",
+    "city": "Sterling Heights",
+    "phone": "(248) 980-6090",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "selena-the-psychic-sterling-heights",
+    "name": "Selena The Psychic",
+    "city": "Sterling Heights",
+    "phone": "(817) 846-4835",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "the-wellness-training-center-swartz-creek",
+    "name": "The Wellness Training Center",
+    "city": "Swartz Creek",
+    "phone": "(810) 720-2355",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-and-angel-readings-trenton-trenton",
+    "name": "Psychic and Angel Readings (Trenton)",
+    "city": "Trenton",
+    "phone": "(734) 231-6120",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "healing-methods-llc-susan-decaussin-cht-troy",
+    "name": "Healing Methods LLC (Susan deCaussin, CHt)",
+    "city": "Troy",
+    "phone": "(248) 759-6486",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "psychic-chakra-visions-angela-troy",
+    "name": "Psychic Chakra Visions (Angela)",
+    "city": "Troy",
+    "phone": "(248) 689-9200",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "synergetic-healing-troy",
+    "name": "Synergetic Healing",
+    "city": "Troy",
+    "phone": "(248) 264-3338",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "best-us-psychic-warren",
+    "name": "Best US Psychic",
+    "city": "Warren",
+    "phone": "(586) 806-1511",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "yenna-s-healing-home-apothecary-waterford-township",
+    "name": "Yenna's Healing Home Apothecary",
+    "city": "Waterford Township",
+    "phone": "(248) 618-3684",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "in-lightened-path-by-sharon-westland",
+    "name": "In-Lightened Path by Sharon",
+    "city": "Westland",
+    "phone": "(734) 331-7772",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "mystiques-west-westland",
+    "name": "Mystiques West",
+    "city": "Westland",
+    "phone": "(734) 729-8019",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "quartz-metaphysical-wyandotte",
+    "name": "Quartz Metaphysical",
+    "city": "Wyandotte",
+    "phone": "(734) 444-5148",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "luna-sol-metaphysical-boutique-ypsilanti",
+    "name": "Luna & Sol Metaphysical Boutique",
+    "city": "Ypsilanti",
+    "phone": "(734) 740-9717",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "twisted-things-organic-apothecary-and-curious-goods-ypsilanti",
+    "name": "Twisted Things Organic Apothecary and Curious Goods",
+    "city": "Ypsilanti",
+    "phone": "(734) 961-7881",
+    "category": "Metaphysical, psychic and energy",
+    "verified": false
+  },
+  {
+    "id": "ann-arbor-float-center-ann-arbor",
+    "name": "Ann Arbor Float Center",
+    "city": "Ann Arbor",
+    "phone": "(734) 222-0455",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "ann-arbor-healing-arts-center-ann-arbor",
+    "name": "Ann Arbor Healing Arts Center",
+    "city": "Ann Arbor",
+    "phone": "(734) 255-8647",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "ann-arbor-zen-center-ann-arbor",
+    "name": "Ann Arbor Zen Center",
+    "city": "Ann Arbor",
+    "phone": "(734) 761-3770",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "arogyaveda-pradeepa-rayasam-ann-arbor",
+    "name": "ArogyaVeda (Pradeepa Rayasam)",
+    "city": "Ann Arbor",
+    "phone": "(248) 736-4633",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "authentic-healing-touch-ann-arbor",
+    "name": "Authentic Healing Touch",
+    "city": "Ann Arbor",
+    "phone": "(734) 822-6008",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "breathe-ann-arbor-julie-wolcott-marcia-bailey-ann-arbor",
+    "name": "Breathe Ann Arbor (Julie Wolcott & Marcia Bailey)",
+    "city": "Ann Arbor",
+    "phone": "(734) 355-1671",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "detroit-ann-arbor-ecstatic-dance-charity-loring-lmsw-ann-arbor",
+    "name": "Detroit & Ann Arbor Ecstatic Dance (Charity Loring, LMSW)",
+    "city": "Ann Arbor",
+    "phone": "(313) 415-7622",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "kouyate-healing-arts-ann-arbor",
+    "name": "Kouyate Healing Arts",
+    "city": "Ann Arbor",
+    "phone": "(734) 330-7903",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "matthaei-botanical-gardens-nichols-arboretum-labyrinth-ann-arbor",
+    "name": "Matthaei Botanical Gardens & Nichols Arboretum Labyrinth",
+    "city": "Ann Arbor",
+    "phone": "(734) 647-7600",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "natural-balance-wellness-medical-center-dr-boggess-ann-arbor",
+    "name": "Natural Balance Wellness Medical Center (Dr. Boggess)",
+    "city": "Ann Arbor",
+    "phone": "(734) 929-2696",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "restore-hyper-wellness-ann-arbor",
+    "name": "Restore Hyper Wellness",
+    "city": "Ann Arbor",
+    "phone": "(734) 780-7433",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "the-yoga-space-ann-arbor",
+    "name": "The Yoga Space",
+    "city": "Ann Arbor",
+    "phone": "(734) 622-9600",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "this-breath-jackie-miller-ann-arbor",
+    "name": "This Breath (Jackie Miller)",
+    "city": "Ann Arbor",
+    "phone": "(734) 883-7130",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "yoga-focus-ann-arbor",
+    "name": "Yoga Focus",
+    "city": "Ann Arbor",
+    "phone": "(734) 668-7730",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "yoga-shala-ann-arbor",
+    "name": "Yoga Shala",
+    "city": "Ann Arbor",
+    "phone": "(734) 222-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "mayflower-bookshop-berkley",
+    "name": "Mayflower Bookshop",
+    "city": "Berkley",
+    "phone": "(248) 547-8227",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "metta-moxie-metta-moxie-therapeutics-llc-birmingham",
+    "name": "Metta+Moxie (Metta & Moxie Therapeutics, LLC)",
+    "city": "Birmingham",
+    "phone": "(248) 840-8726",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "restore-hyper-wellness-birmingham-birmingham",
+    "name": "Restore Hyper Wellness (Birmingham)",
+    "city": "Birmingham",
+    "phone": "(248) 598-4975",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "the-goddess-network-birmingham",
+    "name": "The Goddess Network",
+    "city": "Birmingham",
+    "phone": "(248) 593-9146",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "yoga-for-life-center-yvette-cobb-birmingham",
+    "name": "Yoga for Life Center (Yvette Cobb)",
+    "city": "Birmingham",
+    "phone": "(248) 593-5583",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "yoga-therapy-for-body-image-group-birmingham-birmingham",
+    "name": "Yoga therapy for body image group (Birmingham)",
+    "city": "Birmingham",
+    "phone": "(248) 721-9887",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "karma-yoga-katherine-austin-e-ryt-bloomfield-hills",
+    "name": "Karma Yoga (Katherine Austin, E-RYT)",
+    "city": "Bloomfield Hills",
+    "phone": "(248) 723-9168",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "hands-on-mind-body-wellness-brighton",
+    "name": "Hands On Mind & Body Wellness",
+    "city": "Brighton",
+    "phone": "(810) 227-4432",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "revitalize-wellness-center-brighton",
+    "name": "ReVitalize Wellness Center",
+    "city": "Brighton",
+    "phone": "(586) 459-0077",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "spirit-rising-yoga-meditation-brighton",
+    "name": "Spirit Rising Yoga & Meditation",
+    "city": "Brighton",
+    "phone": "(810) 220-8571",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "yoga-center-for-healthy-living-llc-brighton",
+    "name": "Yoga Center for Healthy Living, LLC",
+    "city": "Brighton",
+    "phone": "(810) 225-1288",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "taiji-fit-at-central-city-dance-and-fitness-center-canton",
+    "name": "Taiji Fit at Central City Dance and Fitness Center",
+    "city": "Canton",
+    "phone": "(734) 748-4436",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "chelsea-wellness-center-chelsea",
+    "name": "Chelsea Wellness Center",
+    "city": "Chelsea",
+    "phone": "(734) 214-0220",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "evexia-wellness-spa-clarkston",
+    "name": "Evexia Wellness Spa",
+    "city": "Clarkston",
+    "phone": "(248) 297-5265",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "float-clarkston-clarkston",
+    "name": "Float Clarkston",
+    "city": "Clarkston",
+    "phone": "(248) 241-6989",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "motor-city-float-clawson",
+    "name": "Motor City Float",
+    "city": "Clawson",
+    "phone": "(248) 951-2634",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "tai-chi-chuan-with-kim-cary-clinton-township",
+    "name": "Tai Chi Chuan with Kim Cary",
+    "city": "Clinton Township",
+    "phone": "(586) 463-2664",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "balance-yoga-dearborn",
+    "name": "Balance Yoga",
+    "city": "Dearborn",
+    "phone": "(313) 565-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "planet-fitness-red-light-dearborn",
+    "name": "Planet Fitness (Red Light)",
+    "city": "Dearborn",
+    "phone": "(313) 278-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "sattva-yoga-center-dearborn",
+    "name": "Sattva Yoga Center",
+    "city": "Dearborn",
+    "phone": "(313) 274-3995",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "yoga-shala-and-wellness-center-dearborn-dearborn",
+    "name": "Yoga Shala and Wellness Center (Dearborn)",
+    "city": "Dearborn",
+    "phone": "(313) 982-7700",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "yoga-shala-and-wellness-center-dearborn-heights-dearborn-heights",
+    "name": "Yoga Shala and Wellness Center (Dearborn Heights)",
+    "city": "Dearborn Heights",
+    "phone": "(313) 278-4308",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "amanda-dumouchelle-detroit",
+    "name": "Amanda Dumouchelle",
+    "city": "Detroit",
+    "phone": "(734) 985-8060",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "d-tour-spa-detroit",
+    "name": "D.TOUR Spa",
+    "city": "Detroit",
+    "phone": "(313) 309-4595",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "detroit-body-garage-detroit",
+    "name": "Detroit Body Garage",
+    "city": "Detroit",
+    "phone": "(210) 875-7688",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "detroit-body-mechanics-detroit",
+    "name": "Detroit Body Mechanics",
+    "city": "Detroit",
+    "phone": "(313) 964-1380",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "detroit-flyhouse-detroit",
+    "name": "Detroit Flyhouse",
+    "city": "Detroit",
+    "phone": "(313) 674-6424",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "detroit-sound-healing-detroit",
+    "name": "Detroit Sound Healing",
+    "city": "Detroit",
+    "phone": "",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "detroit-yoga-lab-detroit",
+    "name": "Detroit Yoga Lab",
+    "city": "Detroit",
+    "phone": "(313) 831-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "h3-wellness-detroit",
+    "name": "H3 Wellness",
+    "city": "Detroit",
+    "phone": "(586) 335-2006",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "immerse-spa-mgm-grand-detroit-detroit",
+    "name": "IMMERSE Spa (MGM Grand Detroit)",
+    "city": "Detroit",
+    "phone": "(313) 465-1656",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "in-the-center-of-her-power-detroit",
+    "name": "In The Center of Her Power",
+    "city": "Detroit",
+    "phone": "(313) 478-3920",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "kundalini-yoga-in-detroit-llc-detroit",
+    "name": "Kundalini Yoga in Detroit, LLC",
+    "city": "Detroit",
+    "phone": "(313) 516-6115",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "liv-wellness-spa-detroit",
+    "name": "LIV Wellness Spa",
+    "city": "Detroit",
+    "phone": "(313) 279-8414",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "live-cycle-delight-detroit",
+    "name": "Live Cycle Delight",
+    "city": "Detroit",
+    "phone": "(313) 423-6969",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "meta-physica-wellness-center-detroit",
+    "name": "Meta Physica Wellness Center",
+    "city": "Detroit",
+    "phone": "(313) 433-9897",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "nataraja-detroit-allison-detroit",
+    "name": "Nataraja Detroit (Allison)",
+    "city": "Detroit",
+    "phone": "(313) 980-1408",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "schvitz-health-club-detroit",
+    "name": "Schvitz Health Club",
+    "city": "Detroit",
+    "phone": "(313) 724-8489",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "lumination-eastpointe",
+    "name": "Lumination",
+    "city": "Eastpointe",
+    "phone": "(586) 773-8778",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "the-healing-nest-farmington-hills",
+    "name": "The Healing Nest",
+    "city": "Farmington Hills",
+    "phone": "(248) 762-2883",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "thrive-hot-yoga-bikram-yoga-farmington-hills-farmington-hills",
+    "name": "Thrive Hot Yoga / Bikram Yoga Farmington Hills",
+    "city": "Farmington Hills",
+    "phone": "(248) 488-9788",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "trubody-wellness-farmington-hills",
+    "name": "TruBody Wellness",
+    "city": "Farmington Hills",
+    "phone": "(248) 987-7777",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "divine-yoga-studio-fenton",
+    "name": "Divine Yoga Studio",
+    "city": "Fenton",
+    "phone": "(810) 569-2189",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "ascension-school-of-healing-arts-ferndale",
+    "name": "Ascension School of Healing Arts",
+    "city": "Ferndale",
+    "phone": "(248) 270-2815",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "boston-tea-room-ferndale",
+    "name": "Boston Tea Room",
+    "city": "Ferndale",
+    "phone": "(248) 548-1415",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "nature-s-playhouse-ferndale",
+    "name": "Nature’s Playhouse",
+    "city": "Ferndale",
+    "phone": "(248) 439-1700",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "stir-the-imagination-flint",
+    "name": "Stir the Imagination",
+    "city": "Flint",
+    "phone": "(810) 820-8294",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "the-local-grocer-flint-wellness-market-flint",
+    "name": "The Local Grocer (Flint Wellness Market)",
+    "city": "Flint",
+    "phone": "(810) 285-9900",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "wendy-brown-lmsw-ryt-200-chhc-total-health-and-wellness-associates-flint",
+    "name": "Wendy Brown LMSW, RYT 200, CHHC (Total Health And Wellness Associates)",
+    "city": "Flint",
+    "phone": "(678) 921-3854",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "revive-wellness-spa-flushing",
+    "name": "Revive Wellness Spa",
+    "city": "Flushing",
+    "phone": "(810) 867-4472",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "destination-health-healing-grand-blanc",
+    "name": "Destination Health & Healing",
+    "city": "Grand Blanc",
+    "phone": "(810) 476-2261",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "van-elslander-cancer-center-labyrinth-ascension-st-john-hospital-grosse-pointe-woods",
+    "name": "Van Elslander Cancer Center Labyrinth (Ascension St. John Hospital)",
+    "city": "Grosse Pointe Woods",
+    "phone": "",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "iyengar-yoga-detroit-hamtramck",
+    "name": "Iyengar Yoga Detroit",
+    "city": "Hamtramck",
+    "phone": "(313) 528-9493",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "americana-buddhist-association-howell",
+    "name": "Americana Buddhist Association",
+    "city": "Howell",
+    "phone": "(517) 545-7559",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "beyond-mindful-counseling-and-wellness-lake-orion",
+    "name": "Beyond Mindful Counseling and Wellness",
+    "city": "Lake Orion",
+    "phone": "(248) 978-5625",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "breath-ambassadors-amy-davenport-lake-orion",
+    "name": "Breath Ambassadors (Amy Davenport)",
+    "city": "Lake Orion",
+    "phone": "(248) 977-3869",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "the-meditation-self-healing-center-lapeer",
+    "name": "The Meditation Self Healing Center",
+    "city": "Lapeer",
+    "phone": "(810) 356-5021",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "angela-hospice-labyrinth-livonia",
+    "name": "Angela Hospice Labyrinth",
+    "city": "Livonia",
+    "phone": "",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "michigan-tai-chi-association-livonia",
+    "name": "Michigan Tai Chi Association",
+    "city": "Livonia",
+    "phone": "(734) 591-3530",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "nwc-martial-arts-academy-michigan-llc-livonia",
+    "name": "NWC Martial Arts Academy Michigan LLC",
+    "city": "Livonia",
+    "phone": "(734) 502-5399",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "beverly-price-rd-ma-nutrition-exercise-wellness-counseling-metro-detroit",
+    "name": "Beverly Price, RD, MA - Nutrition, Exercise & Wellness Counseling",
+    "city": "Metro Detroit",
+    "phone": "(248) 539-9424",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "far-therapeutic-arts-metro-detroit",
+    "name": "FAR Therapeutic Arts",
+    "city": "Metro Detroit",
+    "phone": "(248) 646-3347",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "in-harmony-yoga-and-wellness-milford",
+    "name": "In Harmony Yoga and Wellness",
+    "city": "Milford",
+    "phone": "(248) 770-6929",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "bodhi-seed-yoga-wellness-mount-clemens",
+    "name": "Bodhi Seed Yoga & Wellness",
+    "city": "Mount Clemens",
+    "phone": "(586) 469-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "zen-jen-s-wellness-essentials-mount-clemens",
+    "name": "Zen Jen's Wellness Essentials",
+    "city": "Mount Clemens",
+    "phone": "(248) 906-8018",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "corcova-salt-spa-and-wellness-center-mundy-township",
+    "name": "Corcova Salt Spa and Wellness Center",
+    "city": "Mundy Township",
+    "phone": "(810) 407-7140",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "asana-yoga-new-baltimore",
+    "name": "Asana Yoga",
+    "city": "New Baltimore",
+    "phone": "(586) 946-1600",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "icryo-northville",
+    "name": "iCRYO",
+    "city": "Northville",
+    "phone": "(734) 779-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "restore-hyper-wellness-northville",
+    "name": "Restore Hyper Wellness",
+    "city": "Northville",
+    "phone": "(734) 519-5789",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "thrive-yoga-novi",
+    "name": "Thrive Yoga",
+    "city": "Novi",
+    "phone": "(248) 277-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "earth-lore-plymouth",
+    "name": "Earth Lore",
+    "city": "Plymouth",
+    "phone": "(734) 354-1877",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "morphos-haven-plymouth",
+    "name": "Morphos Haven",
+    "city": "Plymouth",
+    "phone": "(313) 790-3979",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "km5-llc-krista-port-huron",
+    "name": "KM5 LLC (Krista)",
+    "city": "Port Huron",
+    "phone": "(810) 276-2058",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "parasol-mysticale-rochester-hills",
+    "name": "Parasol Mysticale",
+    "city": "Rochester Hills",
+    "phone": "(248) 590-1897",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "akashic-corner-jody-s-temptations-roseville",
+    "name": "AKASHIC CORNER / Jody’s Temptations",
+    "city": "Roseville",
+    "phone": "(586) 522-9136",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "michigan-recovery-studio-royal-oak",
+    "name": "Michigan Recovery Studio",
+    "city": "Royal Oak",
+    "phone": "",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "niyama-center-royal-oak",
+    "name": "Niyama Center",
+    "city": "Royal Oak",
+    "phone": "(248) 962-3329",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "yoga-for-athletes-royal-oak",
+    "name": "Yoga for Athletes",
+    "city": "Royal Oak",
+    "phone": "(248) 545-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "custom-wellness-southfield",
+    "name": "Custom Wellness",
+    "city": "Southfield",
+    "phone": "(616) 294-7427",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "franklin-athletic-club-southfield",
+    "name": "Franklin Athletic Club",
+    "city": "Southfield",
+    "phone": "(248) 352-8000",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "great-lakes-buddhist-vihara-glbv-southfield",
+    "name": "Great Lakes Buddhist Vihara (GLBV)",
+    "city": "Southfield",
+    "phone": "(248) 353-8155",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "planet-fitness-red-light-southfield",
+    "name": "Planet Fitness (Red Light)",
+    "city": "Southfield",
+    "phone": "",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "southfield-sauna-southfield-family-sauna-tub-southfield",
+    "name": "Southfield Sauna (Southfield Family Sauna & Tub)",
+    "city": "Southfield",
+    "phone": "(248) 350-9351",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "eastside-yoga-st-clair-shores",
+    "name": "Eastside Yoga",
+    "city": "St. Clair Shores",
+    "phone": "(586) 777-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "infinite-potential-healing-st-clair-shores",
+    "name": "Infinite Potential Healing",
+    "city": "St. Clair Shores",
+    "phone": "(586) 298-2114",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "great-lakes-recovery-sterling-heights",
+    "name": "Great Lakes Recovery",
+    "city": "Sterling Heights",
+    "phone": "(906) 228-9696",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "planet-fitness-red-light-sterling-heights",
+    "name": "Planet Fitness (Red Light)",
+    "city": "Sterling Heights",
+    "phone": "",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "readings-by-may-sterling-heights",
+    "name": "Readings by May",
+    "city": "Sterling Heights",
+    "phone": "(586) 884-6556",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "zen-yoga-studio-sterling-heights",
+    "name": "Zen Yoga Studio",
+    "city": "Sterling Heights",
+    "phone": "",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "detroit-tm-center-troy",
+    "name": "Detroit TM Center",
+    "city": "Troy",
+    "phone": "(248) 522-7935",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "flow-yoga-studio-troy",
+    "name": "Flow Yoga Studio",
+    "city": "Troy",
+    "phone": "(248) 689-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "icryo-troy",
+    "name": "iCRYO",
+    "city": "Troy",
+    "phone": "(248) 688-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "maeve-healing-arts-troy",
+    "name": "Maeve Healing Arts",
+    "city": "Troy",
+    "phone": "(248) 274-6193",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "harmony-yoga-center-warren",
+    "name": "Harmony Yoga Center",
+    "city": "Warren",
+    "phone": "(586) 684-9380",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "moonlit-mystic-llc-wayne",
+    "name": "Moonlit Mystic LLC",
+    "city": "Wayne",
+    "phone": "(734) 725-3055",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "jewish-community-center-jcc-kahn-and-jpm-buildings-west-bloomfield",
+    "name": "Jewish Community Center (JCC) - Kahn and JPM Buildings",
+    "city": "West Bloomfield",
+    "phone": "(248) 661-5214",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "vita-wellness-center-henry-ford-west-bloomfield-hospital-west-bloomfield",
+    "name": "Vita Wellness Center (Henry Ford West Bloomfield Hospital)",
+    "city": "West Bloomfield",
+    "phone": "(248) 325-3870",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  },
+  {
+    "id": "luminous-life-yoga-wixom",
+    "name": "Luminous Life Yoga",
+    "city": "Wixom",
+    "phone": "(248) 574-8464",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "downriver-yoga-wyandotte",
+    "name": "Downriver Yoga",
+    "city": "Wyandotte",
+    "phone": "(734) 407-9642",
+    "category": "Yoga, meditation and wellness",
+    "verified": false
+  },
+  {
+    "id": "holistic-therapy-wellness-lakeisha-thomas-ypsilanti",
+    "name": "Holistic Therapy & Wellness (LaKeisha Thomas)",
+    "city": "Ypsilanti",
+    "phone": "(734) 725-2403",
+    "category": "Yoga, meditation and wellness",
+    "verified": true
+  }
+]

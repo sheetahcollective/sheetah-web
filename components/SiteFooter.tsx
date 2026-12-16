@@ -1,0 +1,44 @@
+import Link from "next/link";
+
+export function SiteFooter() {
+  return (
+    <footer className="site-footer dark">
+      <div className="wrap section-tight" style={{ paddingTop: 64 }}>
+        <div className="foot-cols">
+          <div>
+            <p className="h3" style={{ fontStyle: "italic", fontWeight: 400, maxWidth: 280 }}>The friend who actually went to the shop.</p>
+          </div>
+          <nav aria-label="Look around">
+            <p className="eb">Look around</p>
+            <ul>
+              <li><Link href="/search">Search</Link></li>
+              <li><Link href="/listings">Michigan directory</Link></li>
+              <li><Link href="/ask">Ask Sheetah</Link></li>
+              <li><Link href="/member">Member dashboard</Link></li>
+            </ul>
+          </nav>
+          <nav aria-label="Partners">
+            <p className="eb">Partners</p>
+            <ul>
+              <li><Link href="/partners">Plans and how it works</Link></li>
+              <li><Link href="/partners#apply">Apply to join</Link></li>
+              <li><Link href="/listings">Claim your listing</Link></li>
+              <li><Link href="/partner">Partner dashboard</Link></li>
+            </ul>
+          </nav>
+          <nav aria-label="Small print">
+            <p className="eb">Small print</p>
+            <ul>
+              <li><Link href="/privacy">Privacy</Link></li>
+              <li><Link href="/terms">Terms</Link></li>
+              <li><Link href="/accessibility">Accessibility</Link></li>
+            </ul>
+          </nav>
+        </div>
+        <p className="small" style={{ marginTop: 48, color: "var(--lilac)" }}>
+          Sheetah suggests people, places and products. It is not a medical, mental health or crisis service. © 2026 Sheetah Collective.
+        </p>
+      </div>
+    </footer>
+  );
+}

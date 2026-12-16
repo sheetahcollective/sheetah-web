@@ -1,0 +1,134 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SearchForm } from "@/components/SearchForm";
+import { KEYWORDS, KEYWORD_GROUPS, matchKeyword, suggestKeywords } from "@/lib/keywords";
+import { runSearch } from "@/lib/search/provider";
+import { listingsForKeyword } from "@/lib/listings";
+
+export const metadata: Metadata = { title: "Search" };
+
+type Props = { searchParams: Promise<{ q?: string; where?: string }> };
+
+export default async function SearchPage({ searchParams }: Props) {
+  const { q = "", where = "" } = await searchParams;
+  const keyword = matchKeyword(q);
+  const response = keyword ? await runSearch(keyword, where.trim()) : null;
+  const suggestions = !keyword && q ? suggestKeywords(q) : [];
+  const directory = keyword ? listingsForKeyword(keyword).slice(0, 6) : [];
+
+  return (
+    <>
+      <SiteHeader current="/search" />
+      <main id="main">
+        <section className="sand">
+          <div className="wrap section-tight">
+            <h1 className="h2" style={{ marginBottom: 24 }}>
+              {keyword ? <>{keyword.label}{where ? <> near {where}</> : null}</> : "Search woobeing anywhere in the U.S."}
+            </h1>
+            <SearchForm q={keyword ? keyword.label : q} where={where} compact />
+          </div>
+        </section>
+
+        <div className="wrap section-tight">
+          {response && (
+            <>
+              {response.mode === "sample" && (
+                <div className="card card-pad" role="note" style={{ background: "#FFF8DC", borderColor: "#E8D48A", marginBottom: 24 }}>
+                  <strong>These are sample results.</strong> Live, real-time results switch on once the search provider is connected. Nothing below
+                  is a real business.
+                </div>
+              )}
+              <div className="row between" style={{ marginBottom: 16 }}>
+                <p className="eb">{response.results.length} results · ranked by fit, not by who paid</p>
+              </div>
+              <ol className="ls" style={{ listStyle: "none" }} aria-label="Results">
+                {response.results.map((r, i) => (
+                  <li key={r.id} style={{ borderTop: "1px solid var(--line)" }}>
+                    <div className="result" style={{ paddingLeft: 0, paddingRight: 0 }}>
+                      <div className={`photo tint-${(i % 3) + 1}`} style={{ borderRadius: 8 }} aria-hidden="true">Photo</div>
+                      <div style={{ minWidth: 0 }}>
+                        <p className="eb" style={{ fontSize: 9.5 }}>{r.kind} · {r.keyword}</p>
+                        <h2 className="ct">{r.name}</h2>
+                        <p className="small" style={{ margin: 0 }}>{r.blurb} {r.distance ? `· ${r.distance}` : ""}</p>
+                      </div>
+                      {response.mode === "sample" ? <span className="badge badge-sample">Sample</span> : null}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <aside aria-labelledby="featured-h" className="card card-pad" style={{ marginTop: 40 }}>
+                <div className="row between">
+                  <h2 id="featured-h" className="ct">Featured in Michigan</h2>
+                  <span className="badge badge-pink">Kept apart from results</span>
+                </div>
+                <p className="small" style={{ margin: "8px 0 16px" }}>
+                  Featured businesses and sponsored spots never mix into the ranked results above. Sponsored spots are always labeled as an ad.
+                </p>
+                {directory.length ? (
+                  <ul className="ls">
+                    {directory.map((l) => (
+                      <li key={l.id}>
+                        <Link href={`/listings?category=${encodeURIComponent(l.category)}`}>{l.name} · {l.city}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="small" style={{ margin: 0 }}>No featured businesses for {keyword?.label.toLowerCase()} yet.</p>
+                )}
+              </aside>
+
+              <p className="small" style={{ marginTop: 24 }}>
+                Can&apos;t find the right one? <Link href="/ask">Tell Sheetah what you need</Link>.
+              </p>
+            </>
+          )}
+
+          {!response && q && (
+            <div className="stack" style={{ gap: 16 }}>
+              <h2 className="h3">Sheetah searches a set list of woobeing words, and “{q}” isn&apos;t on it yet.</h2>
+              {suggestions.length > 0 && (
+                <>
+                  <p style={{ margin: 0 }}>Did you mean one of these?</p>
+                  <div className="chips">
+                    {suggestions.map((k) => (
+                      <Link key={k.slug} className="chip" href={`/search?q=${encodeURIComponent(k.label)}${where ? `&where=${encodeURIComponent(where)}` : ""}`}>
+                        {k.label}
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              )}
+              <p className="small">Or <Link href="/ask">tell Sheetah how you feel</Link> and she&apos;ll pick for you.</p>
+            </div>
+          )}
+
+          <section aria-labelledby="all-h" style={{ marginTop: 56 }}>
+            <h2 id="all-h" className="h3">Everything you can search</h2>
+            <div className="grid g3" style={{ marginTop: 24 }}>
+              {KEYWORD_GROUPS.map((g) => (
+                <div key={g}>
+                  <p className="eb" style={{ marginBottom: 8 }}>{g}</p>
+                  <div className="chips">
+                    {KEYWORDS.filter((k) => k.group === g).map((k) => (
+                      <Link
+                        key={k.slug}
+                        className={`chip${keyword?.slug === k.slug ? " on" : ""}`}
+                        href={`/search?q=${encodeURIComponent(k.label)}${where ? `&where=${encodeURIComponent(where)}` : ""}`}
+                      >
+                        {k.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
