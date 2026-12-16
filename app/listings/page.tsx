@@ -4,6 +4,8 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { LISTINGS, LISTING_CATEGORIES, LISTING_CITIES } from "@/lib/listings";
+import { Faq } from "@/components/Faq";
+import { LISTINGS_FAQ } from "@/lib/faqs";
 
 export const metadata: Metadata = pageMeta({
   title: "Michigan directory",
@@ -91,6 +93,7 @@ export default async function ListingsPage({ searchParams }: Props) {
             </>
           )}
         </div>
+        <Faq items={LISTINGS_FAQ} />
       </main>
       <SiteFooter />
     </>

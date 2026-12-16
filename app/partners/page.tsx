@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { PreviewForm } from "@/components/PreviewForm";
 import { Tbd } from "@/components/Tbd";
 import { KEYWORDS } from "@/lib/keywords";
+import { Faq } from "@/components/Faq";
+import { PARTNERS_FAQ } from "@/lib/faqs";
 
 export const metadata: Metadata = pageMeta({
   title: "For partners",
@@ -85,6 +87,7 @@ export default function PartnersPage() {
             </PreviewForm>
           </div>
         </section>
+        <Faq items={PARTNERS_FAQ} />
       </main>
       <SiteFooter />
     </>

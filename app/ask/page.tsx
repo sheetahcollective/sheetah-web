@@ -4,6 +4,8 @@ import Image from "next/image";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AskSheetah } from "./AskSheetah";
+import { Faq } from "@/components/Faq";
+import { ASK_FAQ } from "@/lib/faqs";
 
 export const metadata: Metadata = pageMeta({
   title: "Ask Sheetah",
@@ -44,6 +46,7 @@ export default function AskPage() {
           </div>
         </div>
       </main>
+      <Faq items={ASK_FAQ} title="About Ask Sheetah" />
       <SiteFooter />
     </>
   );

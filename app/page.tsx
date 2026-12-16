@@ -8,6 +8,8 @@ import { SearchForm } from "@/components/SearchForm";
 import { PreviewForm } from "@/components/PreviewForm";
 import { Tbd } from "@/components/Tbd";
 import { keywordBySlug, POPULAR } from "@/lib/keywords";
+import { Faq } from "@/components/Faq";
+import { HOME_FAQ } from "@/lib/faqs";
 
 const WANDER = [
   {
@@ -286,6 +288,7 @@ export default function Home() {
             <p className="form-note">Preview: this form doesn&apos;t send anything yet.</p>
           </PreviewForm>
         </section>
+        <Faq items={HOME_FAQ} />
       </main>
       <SiteFooter />
     </>

@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { LISTINGS, listingById } from "@/lib/listings";
-import { absolute } from "@/lib/site";
+import { breadcrumbs, localBusiness } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
@@ -29,25 +29,14 @@ export default async function ListingPage({ params }: Props) {
   const l = listingById((await params).id);
   if (!l) notFound();
   const nearby = LISTINGS.filter((o) => o.id !== l.id && o.city === l.city).slice(0, 6);
+  // Featured partners will pass their extra details (website, profiles, hours,
+  // crystal ratings) as the second argument once claimed listings are stored.
   const schema = [
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": absolute(`/listings/${l.id}`),
-      name: l.name,
-      url: absolute(`/listings/${l.id}`),
-      telephone: l.phone || undefined,
-      address: { "@type": "PostalAddress", addressLocality: l.city || undefined, addressRegion: "MI", addressCountry: "US" },
-      description: l.category,
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Michigan directory", item: absolute("/listings") },
-        { "@type": "ListItem", position: 2, name: l.name, item: absolute(`/listings/${l.id}`) },
-      ],
-    },
+    localBusiness(l),
+    breadcrumbs([
+      ["Michigan directory", "/listings"],
+      [l.name, `/listings/${l.id}`],
+    ]),
   ];
   return (
     <>

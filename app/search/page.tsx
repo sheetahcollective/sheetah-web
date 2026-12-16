@@ -6,6 +6,8 @@ import { SearchForm } from "@/components/SearchForm";
 import { KEYWORDS, KEYWORD_GROUPS, matchKeyword, suggestKeywords } from "@/lib/keywords";
 import { runSearch } from "@/lib/search/provider";
 import { listingsForKeyword } from "@/lib/listings";
+import { Faq } from "@/components/Faq";
+import { SEARCH_FAQ } from "@/lib/faqs";
 
 type Props = { searchParams: Promise<{ q?: string; where?: string }> };
 
@@ -144,6 +146,7 @@ export default async function SearchPage({ searchParams }: Props) {
             </div>
           </section>
         </div>
+        {!q && <Faq items={SEARCH_FAQ} />}
       </main>
       <SiteFooter />
     </>
