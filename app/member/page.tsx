@@ -3,6 +3,11 @@ import Link from "next/link";
 import { MemberHeader } from "@/components/MemberHeader";
 import { DashFooter } from "@/components/DashFooter";
 import { Tbd } from "@/components/Tbd";
+import { BundleCard } from "@/components/BundleCard";
+import { CrystalRating } from "@/components/CrystalRating";
+import { ReviewPrompt } from "@/components/ReviewPrompt";
+import { money } from "@/lib/sample/catalog";
+import { SAMPLE_SIGNALS, recommend, reviewsDue } from "@/lib/sample/recommend";
 import { EARN, FREEBIES, MEMBER, SAVED_SEARCHES, TIERS, WARRIORS, tierFor } from "@/lib/sample/member";
 
 // Signed-in and form pages stay out of search, even after launch.
@@ -11,6 +16,8 @@ export const metadata: Metadata = { title: "Your dashboard", robots: { index: fa
 export default function MemberDashboard() {
   const { current, next } = tierFor(MEMBER.points);
   const toNext = next ? next.pts - MEMBER.points : 0;
+  const picks = recommend(SAMPLE_SIGNALS);
+  const due = reviewsDue(SAMPLE_SIGNALS);
   const pct = next ? Math.round(((MEMBER.points - current.pts) / (next.pts - current.pts)) * 100) : 100;
 
   return (
@@ -31,6 +38,81 @@ export default function MemberDashboard() {
             </div>
           </div>
         </section>
+
+        <section aria-labelledby="picks-h" className="wrap section-tight">
+          <div className="row between">
+            <h2 id="picks-h" className="h3" style={{ margin: 0 }}>Picked for you, {MEMBER.first}</h2>
+            <Link href="/member/profile" className="small">Why these? See what Sheetah knows</Link>
+          </div>
+          <p className="small" style={{ margin: "8px 0 24px" }}>
+            Based on what you&apos;ve searched, saved, booked and rated. The more you use Sheetah, the better these get.
+          </p>
+          <div className="grid g2" style={{ alignItems: "start", gap: 24 }}>
+            {picks.bundle && (
+              <BundleCard
+                bundle={picks.bundle}
+                title="A bundle for you"
+                intro={`Because you keep coming back to ${picks.topGroup?.toLowerCase()}.`}
+                bundleName="Your picked bundle"
+                signedIn
+              />
+            )}
+            <div className="stack" style={{ gap: 16 }}>
+              <section aria-labelledby="like-h" className="card card-pad">
+                <h3 id="like-h" className="ct" style={{ margin: 0 }}>You might like</h3>
+                <ul className="ls">
+                  {picks.mightLike.map((p) => (
+                    <li key={p.item.id} style={{ padding: "12px 0", borderTop: "1px solid var(--line)" }}>
+                      <div className="row between" style={{ flexWrap: "nowrap", alignItems: "start" }}>
+                        <div style={{ minWidth: 0 }}>
+                          <strong>{p.item.name}</strong>
+                          <span className="small"> · {p.item.seller}</span>
+                          <div><CrystalRating value={p.item.rating} count={p.item.ratingCount} /></div>
+                          <p className="why">{p.why}</p>
+                        </div>
+                        <strong>{money(p.item.price)}</strong>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+              {picks.wildcard && (
+                <section aria-labelledby="wild-h" className="card card-pad wildcard">
+                  <div className="row between">
+                    <h3 id="wild-h" className="ct" style={{ margin: 0 }}>Wildcard</h3>
+                    <span className="badge badge-pink">Something new</span>
+                  </div>
+                  <p style={{ margin: "8px 0 0" }}>
+                    <strong>{picks.wildcard.item.name}</strong>
+                    <span className="small"> · {picks.wildcard.item.seller} · {money(picks.wildcard.item.price)}</span>
+                  </p>
+                  <CrystalRating value={picks.wildcard.item.rating} count={picks.wildcard.item.ratingCount} />
+                  <p className="why">{picks.wildcard.why}</p>
+                </section>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {due.length > 0 && (
+          <section aria-labelledby="rev-h" className="wrap section-tight" style={{ paddingTop: 0 }}>
+            <div className="card card-pad stack" style={{ gap: 16 }}>
+              <h2 id="rev-h" className="ct" style={{ margin: 0 }}>How was it?</h2>
+              <p className="small" style={{ margin: 0 }}>Rate what you&apos;ve booked and bought in crystals. It helps other members and sharpens your picks.</p>
+              <div className="grid g2" style={{ gap: 24 }}>
+                {due.map((d) => (
+                  <ReviewPrompt
+                    key={d.signal.id}
+                    id={d.signal.id}
+                    name={d.item.name}
+                    when={d.signal.date}
+                    kind={d.signal.kind === "booking" ? "booking" : "purchase"}
+                  />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <div className="wrap section-tight grid g3" style={{ alignItems: "start" }}>
           <section aria-labelledby="mem-h" className="card card-pad stack">
