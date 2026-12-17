@@ -261,7 +261,7 @@ legend { font-weight: 700; font-size: 14px; margin-bottom: 8px; padding: 0; }
 .dark .why-quote { color: var(--blush); }
 
 /* Collection tiles */
-.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .tile { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 168px; padding: 20px; border-radius: var(--radius); color: var(--ink); text-decoration: none; position: relative; overflow: hidden; }
 .tile:hover { color: var(--ink); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(28, 15, 57, .12); }
 .tile strong { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.15; }
