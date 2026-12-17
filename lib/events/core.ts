@@ -282,6 +282,9 @@ export function classify(title: string, description = "", fallback?: string): { 
   if (isClinical(all)) return null;
   const phrases: [string, string][] = [];
   for (const k of KEYWORDS) {
+    // Things to buy and places to stay aren't events, so everyday words like
+    // "tea" or "cabin" never pull an event in or change its group.
+    if (k.group === "Products" || k.group === "Lodging") continue;
     phrases.push([norm(k.label), k.slug]);
     for (const a of k.aliases ?? []) phrases.push([norm(a), k.slug]);
   }

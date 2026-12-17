@@ -3,7 +3,8 @@
 // bundles use). Real partners replace these once they've been checked.
 //
 // Dec 17, 2026 (Mary): partners who offer online sessions match anyone in the
-// U.S.; in-person sessions match people in Michigan.
+// U.S.; in-person sessions match people in Michigan. Retreats and stays are
+// trips, so they're shown to anyone in the U.S. Shops that ship match anyone.
 
 import type { KeywordGroup } from "@/lib/keywords";
 
@@ -12,7 +13,7 @@ export type Partner = {
   name: string;
   /** Michigan city the partner works from. */
   city: string;
-  kind: "Practitioner" | "Studio" | "Shop";
+  kind: "Practitioner" | "Studio" | "Shop" | "Retreat" | "Lodging";
   groups: KeywordGroup[];
   /** Practices they offer (keyword slugs). An exact practice match ranks first. */
   practices: string[];
@@ -20,6 +21,8 @@ export type Partner = {
   inPerson?: string;
   /** Catalog experience booked online, if they offer one. */
   online?: string;
+  /** Catalog products they ship anywhere in the U.S. */
+  ships?: string[];
   rating: number;
   ratingCount: number;
   /** One line on why they're a good fit, in Sheetah's voice. */
@@ -86,8 +89,46 @@ export const PARTNERS: Partner[] = [
     groups: ["Holistic health", "Shops"],
     practices: ["herbalist"],
     inPerson: "exp-herb-walk",
+    ships: ["prd-tea", "prd-candle-lav", "prd-oil", "prd-cacao"],
     rating: 4.5,
     ratingCount: 12,
     why: "A shop with a proper tea bench and people who know their herbs.",
+  },
+  {
+    id: "lantern-moth",
+    name: "Lantern & Moth",
+    city: "Detroit",
+    kind: "Shop",
+    groups: ["Products", "Shops"],
+    practices: ["crystals-and-stones", "tarot-decks", "candles", "incense", "singing-bowl", "journals", "meditation-cushion", "crystal-shop", "metaphysical-shop"],
+    ships: ["prd-crystal-set", "prd-amethyst", "prd-deck", "prd-journal", "prd-bowl", "prd-incense", "prd-cushion", "prd-eye-mask"],
+    rating: 4.8,
+    ratingCount: 140,
+    why: "They pack every order like a gift, and the crystals are the ones in the photos.",
+  },
+  {
+    id: "lakelight",
+    name: "Lakelight Retreats",
+    city: "Saugatuck",
+    kind: "Retreat",
+    groups: ["Retreats", "Movement and mindfulness"],
+    practices: ["wellness-retreat", "yoga-retreat", "womens-retreat", "meditation-retreat", "day-retreat"],
+    inPerson: "ret-weekend-lake",
+    online: "ret-online-day",
+    rating: 4.9,
+    ratingCount: 36,
+    why: "Small groups, real food, and nobody makes you share in a circle if you'd rather not.",
+  },
+  {
+    id: "cedar-hollow",
+    name: "Cedar Hollow Retreat House",
+    city: "Glen Arbor",
+    kind: "Lodging",
+    groups: ["Lodging", "Retreats"],
+    practices: ["retreat-center", "wellness-stay", "eco-lodge", "wellness-resort"],
+    inPerson: "stay-cedar-2night",
+    rating: 4.8,
+    ratingCount: 58,
+    why: "Quiet cabins in the trees, no TV, and a sauna a short walk from the lake.",
   },
 ];

@@ -8,7 +8,7 @@ import type { QA } from "@/lib/schema";
 export const HOME_FAQ: QA[] = [
   {
     q: "What is Sheetah?",
-    a: "Sheetah is a free search for woobeing anywhere in the U.S. You can find sound baths, reiki, tarot readings, breathwork, moon circles, crystal shops and the people who offer them in one place. Ask Sheetah matches anyone in the U.S. In Michigan, matches are Sheetah Verified partners you can book on the site.",
+    a: "Sheetah is a free search for woobeing anywhere in the U.S. You can find sound baths, reiki, tarot readings, breathwork, moon circles, retreats, places to stay, crystal shops and the people who offer them in one place. Ask Sheetah matches anyone in the U.S. In Michigan, matches are Sheetah Verified partners you can book on the site.",
   },
   {
     q: "Is Sheetah free to use?",
@@ -72,7 +72,7 @@ export const LISTINGS_FAQ: QA[] = [
 export const SEARCH_FAQ: QA[] = [
   {
     q: "What can I search for on Sheetah?",
-    a: "You can search for woobeing practices, people and places anywhere in the U.S., such as sound baths, reiki, tarot, astrology, breathwork, moon circles, crystal shops and herbalists. Sheetah suggests the closest match if a word isn't on its list.",
+    a: "You can search for woobeing practices, people and places anywhere in the U.S., such as sound baths, reiki, tarot, astrology, breathwork, moon circles, retreats, places to stay, crystal shops, herbalists and things to buy like crystals, tarot decks and candles. Sheetah suggests the closest match if a word isn't on its list.",
   },
   {
     q: "Does Sheetah search the whole country?",

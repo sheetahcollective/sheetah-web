@@ -1,7 +1,7 @@
 export type SearchResult = {
   id: string;
   name: string;
-  kind: "Practitioner" | "Studio" | "Shop" | "Event";
+  kind: "Practitioner" | "Studio" | "Shop" | "Event" | "Retreat" | "Lodging";
   keyword: string;
   place: string;
   distance?: string;
