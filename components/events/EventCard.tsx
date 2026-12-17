@@ -30,7 +30,7 @@ export function EventCard({ e, archived = false }: { e: SheetahEvent; archived?:
   return (
     <li className={`offer-card${archived ? " is-past" : ""}`}>
       <div className="offer-media">
-        <Pic hints={[e.keyword, e.title, e.group]} className="offer-pic" sizes="(max-width: 700px) 100vw, 300px" />
+        <Pic hints={[e.title, e.keyword, e.group]} className="offer-pic" sizes="(max-width: 700px) 100vw, 300px" />
         <div className="offer-date" aria-hidden="true">
           <strong>{dayFmt.format(start)}</strong>
           <span>{monFmt.format(start)}</span>
