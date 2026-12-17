@@ -509,9 +509,12 @@ a.offer-link:hover { color: var(--plum); text-decoration: underline; }
 
 /* Collection tiles with a photo */
 .tile.tile-pic { padding: 0; gap: 0; justify-content: start; }
-.tile.tile-pic img.pic { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.tile.tile-pic img.pic { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: linear-gradient(135deg, var(--lilac), var(--blush)); }
 .tile.tile-pic .tile-text { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px; }
-.tile.tile-pic .glyph { top: auto; bottom: 18px; }
+/* Dec 17 icon rule (her yes): the line icon is a small corner mark on top of the photo */
+.tile.tile-pic .glyph { top: 12px; right: 12px; bottom: auto; opacity: 1; width: 34px; height: 34px; padding: 8px; border-radius: 999px; background: rgba(250, 248, 242, .92); color: var(--ink); box-shadow: 0 2px 8px rgba(28, 15, 57, .18); }
+.tile.tile-pic strong { padding-right: 0; }
+.tile-sand { border: 1px solid var(--line); background: #EADFD0; }
 
 /* Blog cards with a photo on top */
 .post-card { padding: 0; overflow: hidden; }
