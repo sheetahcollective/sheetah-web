@@ -12,40 +12,56 @@ const PHRASES = [
   "I don't know, surprise me",
 ];
 
-const TYPE_MS = 70;
-const DELETE_MS = 35;
-const HOLD_MS = 1800;
-const GAP_MS = 400;
+const TYPE_MS = 45;
+const DELETE_MS = 22;
+const HOLD_MS = 1500;
+const GAP_MS = 300;
+const BLINK_MS = 530;
+const CARET = "|";
 
 /**
- * The home page Ask box. Its placeholder types a phrase, backspaces it and
- * types the next one. It stops and goes blank as soon as someone taps in or
- * types, and stays still for anyone with reduced motion turned on. The label
- * stays fixed, so screen readers never hear the letters change.
+ * The home page Ask box. Its placeholder types a phrase with a blinking
+ * cursor, backspaces it and types the next one. It stops and goes blank as
+ * soon as someone taps in or types, and stays still (no cursor) for anyone
+ * with reduced motion turned on. The label stays fixed, so screen readers
+ * never hear the letters change.
  */
 export function TypingAskInput({ name = "say" }: { name?: string }) {
-  const [placeholder, setPlaceholder] = useState(PHRASES[0]);
+  const [text, setText] = useState(PHRASES[0]);
+  const [caret, setCaret] = useState(false);
   const [paused, setPaused] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const blink = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     if (paused) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) {
-      setPlaceholder(PHRASES[0]);
+      setText(PHRASES[0]);
+      setCaret(false);
       return;
     }
 
     let phrase = 0;
     let shown = PHRASES[0].length;
     let deleting = true;
-    setPlaceholder(PHRASES[0]);
+    let lastKey = 0;
+    setText(PHRASES[0]);
+    setCaret(true);
+
+    // Solid while letters are moving, blinking while it rests.
+    blink.current = setInterval(() => {
+      if (Date.now() - lastKey < BLINK_MS) setCaret(true);
+      else setCaret((c) => !c);
+    }, BLINK_MS);
 
     const tick = () => {
       const full = PHRASES[phrase];
+      lastKey = Date.now();
+      setCaret(true);
       if (deleting) {
         shown -= 1;
-        setPlaceholder(full.slice(0, Math.max(shown, 0)));
+        setText(full.slice(0, Math.max(shown, 0)));
         if (shown <= 0) {
           deleting = false;
           phrase = (phrase + 1) % PHRASES.length;
@@ -55,7 +71,7 @@ export function TypingAskInput({ name = "say" }: { name?: string }) {
         timer.current = setTimeout(tick, DELETE_MS);
       } else {
         shown += 1;
-        setPlaceholder(full.slice(0, shown));
+        setText(full.slice(0, shown));
         if (shown >= full.length) {
           deleting = true;
           timer.current = setTimeout(tick, HOLD_MS);
@@ -67,11 +83,16 @@ export function TypingAskInput({ name = "say" }: { name?: string }) {
 
     timer.current = setTimeout(tick, HOLD_MS);
     const stopOnChange = () => {
-      if (reduce.matches && timer.current) clearTimeout(timer.current);
+      if (!reduce.matches) return;
+      if (timer.current) clearTimeout(timer.current);
+      if (blink.current) clearInterval(blink.current);
+      setText(PHRASES[0]);
+      setCaret(false);
     };
     reduce.addEventListener?.("change", stopOnChange);
     return () => {
       if (timer.current) clearTimeout(timer.current);
+      if (blink.current) clearInterval(blink.current);
       reduce.removeEventListener?.("change", stopOnChange);
     };
   }, [paused]);
@@ -80,7 +101,7 @@ export function TypingAskInput({ name = "say" }: { name?: string }) {
     <input
       type="text"
       name={name}
-      placeholder={paused ? "" : placeholder}
+      placeholder={paused ? "" : text + (caret ? CARET : "")}
       autoComplete="off"
       onFocus={() => setPaused(true)}
       onBlur={(e) => {
