@@ -104,10 +104,12 @@ export default async function ListingsPage({ searchParams }: Props) {
                 <button type="submit" className="btn btn-p">Filter</button>
                 {(city || category) && <Link href="/listings" className="btn btn-s">Clear</Link>}
               </form>
-              <p className="eb" style={{ marginBottom: 12 }}>{shown.length} listings</p>
+              <p className="eb" style={{ marginBottom: 4 }}>{shown.length} listings</p>
+              <p className="photo-note" style={{ marginBottom: 12 }}>Stock photos, picked by kind of place, until each business adds its own.</p>
               <div className="grid g3">
                 {shown.map((l) => (
                   <article key={l.id} className="card card-pad stack" style={{ gap: 8 }}>
+                    <Pic hints={[l.name, l.category]} alt="" sizes="(max-width: 700px) 100vw, 400px" className="photo" style={{ borderRadius: 10, marginBottom: 4 }} />
                     <p className="eb">{l.category || "Woobeing"}</p>
                     <h2 className="ct"><Link href={`/listings/${l.id}`}>{l.name}</Link></h2>
                     <p className="small" style={{ margin: 0 }}>
