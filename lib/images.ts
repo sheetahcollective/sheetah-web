@@ -108,6 +108,7 @@ const BY_WORD: [RegExp, Pic][] = [
   [/cacao|chocolate/i, "cacao"],
   [/book|journal|library/i, "books"],
   [/breath/i, "breathwork"],
+  [/intention|manifest/i, "candle"],
   [/moon|women'?s circle|circle|ceremony/i, "moon-circle"],
   [/candle/i, "candle"],
   [/\btea\b|teas|blend/i, "tea"],

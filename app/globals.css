@@ -518,3 +518,4 @@ a.offer-link:hover { color: var(--plum); text-decoration: underline; }
 .post-card img.pic { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--lilac); }
 .post-card .post-text { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; }
 .photo-note { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); }
+@media (max-width: 560px) { img.pic.offer-pic { aspect-ratio: 16 / 9; } }
