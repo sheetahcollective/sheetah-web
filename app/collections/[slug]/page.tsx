@@ -41,7 +41,7 @@ export default async function CollectionPage({ params }: Props) {
           {c.partners.map((p) => (
             <li key={p.name}>
               <Link href={`/search?q=${encodeURIComponent(p.q)}`} className="row-item">
-                <Art g={p.glyph} tint={p.tint} className="thumb" />
+                <Art g={p.glyph} tint={p.tint} className="thumb" hints={[p.q, p.line, p.kind]} />
                 <div style={{ minWidth: 0 }}>
                   <p className="t">{p.name}</p>
                   <p className="s">{p.kind} · {p.line} · {p.mi} mi</p>

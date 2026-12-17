@@ -1,5 +1,8 @@
-// Stand-in pictures: a celestial mark on a soft tint, in place of grey "Photo"
-// boxes, until real photos arrive. Purely decorative.
+// Picture boxes: an illustration (components/Pic) when hints are given, otherwise
+// a celestial mark on a soft tint.
+
+import { Pic } from "./Pic";
+import type { Pic as PicName } from "@/lib/images";
 
 export type Glyph = "moon" | "star" | "sun" | "eye" | "wave" | "leaf";
 
@@ -30,7 +33,33 @@ export function GlyphIcon({ g, size = 48, className }: { g: Glyph; size?: number
   );
 }
 
-export function Art({ g = "moon", tint = "tint-1", className = "", style }: { g?: Glyph; tint?: string; className?: string; style?: React.CSSProperties }) {
+export function Art({
+  g = "moon",
+  tint = "tint-1",
+  className = "",
+  style,
+  pic,
+  hints,
+  alt,
+  eager,
+}: {
+  g?: Glyph;
+  tint?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  /** Dec 17: a real picture fills the box when a picture name or hints are given */
+  pic?: PicName;
+  hints?: (string | undefined | null)[];
+  alt?: string;
+  eager?: boolean;
+}) {
+  if (pic || (hints && hints.some(Boolean))) {
+    return (
+      <div className={`art art-pic ${tint} ${className}`} style={style}>
+        <Pic pic={pic} hints={hints} alt={alt} eager={eager} />
+      </div>
+    );
+  }
   return (
     <div className={`art ${tint} ${className}`} style={style} aria-hidden="true">
       <GlyphIcon g={g} />

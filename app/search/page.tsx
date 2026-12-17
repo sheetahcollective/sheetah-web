@@ -1,3 +1,4 @@
+import { Pic } from "@/components/Pic";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -87,7 +88,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 {response.results.map((r, i) => (
                   <li key={r.id} style={{ borderTop: "1px solid var(--line)" }}>
                     <div className="result" style={{ paddingLeft: 0, paddingRight: 0 }}>
-                      <div className={`photo tint-${(i % 3) + 1}`} style={{ borderRadius: 8 }} aria-hidden="true">Photo</div>
+                      <Pic hints={[r.name, r.kind, r.blurb, r.keyword]} className="photo" style={{ borderRadius: 8 }} />
                       <div style={{ minWidth: 0 }}>
                         <p className="eb" style={{ fontSize: 9.5 }}>{r.kind} · {r.keyword}</p>
                         <h2 className="ct">{r.name}</h2>

@@ -12,6 +12,7 @@ import { keywordBySlug } from "@/lib/keywords";
 import { Faq } from "@/components/Faq";
 import { HOME_FAQ } from "@/lib/faqs";
 import { Art, GlyphIcon, type Glyph } from "@/components/Art";
+import type { Pic as PicName } from "@/lib/images";
 import { EventCard } from "@/components/events/EventCard";
 import { upcomingEvents } from "@/lib/events";
 import { COLLECTIONS as ALL_COLLECTIONS } from "@/lib/sample/collections";
@@ -23,6 +24,7 @@ const WANDER = [
     links: ["reiki", "sound-healing", "tarot-reading", "massage", "breathwork"],
     tint: "tint-1",
     g: "sun" as Glyph,
+    pic: "energy" as PicName,
   },
   {
     title: "Places",
@@ -30,6 +32,7 @@ const WANDER = [
     links: ["sound-bath", "moon-circle", "yoga", "wellness-retreat", "retreat-center", "eco-lodge"],
     tint: "tint-2",
     g: "moon" as Glyph,
+    pic: "moon-circle" as PicName,
   },
   {
     title: "Shops",
@@ -37,6 +40,7 @@ const WANDER = [
     links: ["crystal-shop", "metaphysical-shop", "crystals-and-stones", "tarot-decks", "candles", "herbal-tea"],
     tint: "tint-3",
     g: "star" as Glyph,
+    pic: "crystals" as PicName,
   },
 ];
 
@@ -136,7 +140,7 @@ export default function Home() {
             <div className="grid g3" style={{ marginTop: 48 }}>
               {WANDER.map((w) => (
                 <div key={w.title} className="card card-pad stack" style={{ gap: 16 }}>
-                  <Art g={w.g} tint={w.tint} style={{ borderRadius: 12, aspectRatio: "16 / 7" }} />
+                  <Art g={w.g} tint={w.tint} pic={w.pic} style={{ borderRadius: 12, aspectRatio: "16 / 7" }} />
                   <h3 className="h3">{w.title}</h3>
                   <p className="small" style={{ margin: 0 }}>{w.line}</p>
                   <ul className="ls">

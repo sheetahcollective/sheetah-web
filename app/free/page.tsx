@@ -53,7 +53,7 @@ export default function FreePage() {
           {OFFERS.map((o) => (
             <li key={o.title}>
               <div className="row-item">
-                <Art g={o.g} tint={o.tint} className="thumb" />
+                <Art g={o.g} tint={o.tint} className="thumb" hints={[o.title]} />
                 <div style={{ minWidth: 0 }}>
                   <p className="t" style={o.gone ? { color: "var(--muted)" } : undefined}>{o.title}</p>
                   <p className="s">{o.from} · {o.left}</p>

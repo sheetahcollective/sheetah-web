@@ -1,3 +1,4 @@
+import { Pic } from "@/components/Pic";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MemberHeader } from "@/components/MemberHeader";
@@ -204,7 +205,7 @@ export default function MemberDashboard() {
           <div className="grid g3" style={{ marginTop: 24 }}>
             {FREEBIES.map((f, i) => (
               <article key={f.title} className="card" style={{ overflow: "hidden" }}>
-                <div className={`photo tint-${(i % 3) + 1}`} aria-hidden="true">Freebie photo</div>
+                <Pic hints={[f.title]} className="photo" />
                 <div className="card-pad stack" style={{ gap: 8 }}>
                   <p className="eb">Option {i + 1}</p>
                   <h3 className="ct">{f.title}</h3>

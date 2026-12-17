@@ -1,3 +1,4 @@
+import { Pic } from "@/components/Pic";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PartnerHeader } from "@/components/PartnerHeader";
@@ -130,7 +131,7 @@ export default function PartnerDashboard() {
           <div className="grid g3" style={{ marginTop: 24 }}>
             {GUIDES.map((g, i) => (
               <article key={g.title} className="card" style={{ overflow: "hidden" }}>
-                <div className={`photo tint-${(i % 3) + 1}`} aria-hidden="true">Guide photo</div>
+                <Pic pic={(["guide", "studio", "books"] as const)[i % 3]} className="photo" />
                 <div className="card-pad stack" style={{ gap: 8 }}>
                   <p className="eb">{g.tag}</p>
                   <h3 className="ct">{g.title}</h3>
