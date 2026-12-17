@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { EventStatus } from "@/components/events/EventStatus";
 import { EventBundle } from "@/components/events/EventBundle";
-import { shortTime } from "@/components/events/EventCard";
+import { EventCard, shortTime } from "@/components/events/EventCard";
 import { SaveButton } from "@/components/SaveButton";
 import { Art, type Glyph } from "@/components/Art";
 import { EVENTS, eventById, eventsFor, keywordLabel, placeLabel, priceLabel } from "@/lib/events";
@@ -145,14 +145,9 @@ export default async function EventPage({ params }: Props) {
         {more.length > 0 && (
           <section aria-labelledby="more-h" style={{ marginTop: 56 }}>
             <h2 id="more-h" className="h3">If you like this, <em>try these.</em></h2>
-            <ul className="ls" style={{ marginTop: 16 }}>
+            <ul className="ls event-grid" style={{ marginTop: 16 }}>
               {more.map((o) => (
-                <li key={o.id}>
-                  <Link href={`/events/${o.id}`}>
-                    {o.title}
-                    <span className="small">{formatWhen(o)} · {placeLabel(o)}</span>
-                  </Link>
-                </li>
+                <EventCard key={o.id} e={o} />
               ))}
             </ul>
           </section>

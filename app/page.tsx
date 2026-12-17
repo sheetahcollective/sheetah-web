@@ -130,7 +130,7 @@ export default function Home() {
                   <h3 className="h3">This week</h3>
                   <Link href="/events" className="btn btn-t">Everything that&apos;s on</Link>
                 </div>
-                <ul className="ls event-list" style={{ marginTop: 8 }}>
+                <ul className="ls event-grid" style={{ marginTop: 16 }}>
                   {thisWeek.map((e) => (
                     <EventCard key={e.id} e={e} />
                   ))}

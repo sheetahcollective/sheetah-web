@@ -57,7 +57,7 @@ export function EventsBrowser({ events, view, builtAt }: { events: SheetahEvent[
         </div>
       )}
       {shown.length ? (
-        <ul className="ls event-list" aria-label={view === "archive" ? "Past events" : "Upcoming events"}>
+        <ul className="ls event-grid" aria-label={view === "archive" ? "Past events" : "Upcoming events"}>
           {shown.map((e) => (
             <EventCard key={e.id} e={e} archived={view === "archive"} />
           ))}
