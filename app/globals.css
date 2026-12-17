@@ -419,3 +419,35 @@ a.row-item:hover { color: var(--plum); }
   .hero-figure { display: block; }
   .hero-figure img { width: 100%; height: auto; max-height: 560px; object-fit: cover; object-position: top; border-radius: 22px; }
 }
+
+/* Dec 17: nationwide matching, Michigan spotlighted.
+   - "Sheetah Verified" marks Michigan partners Sheetah has checked; web picks never get it. */
+.badge-verified { background: var(--ink); color: var(--cream); border: 1px solid var(--lumen); }
+.badge-verified::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lumen); }
+.dark .badge-verified { border-color: var(--lumen); }
+
+/* Where you are: "Near Detroit, MI · Change" */
+.locbar { font-size: 14px; }
+.locbar-line { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.locbar-pin { width: 9px; height: 9px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--pink); display: inline-block; flex: none; }
+.locbar-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: inherit; }
+.locbar-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.locbar-form input { width: 100%; font: 500 15px var(--sans); padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--cream); color: var(--ink); }
+.locbar-note { flex-basis: 100%; margin: 0; font-size: 12.5px; color: var(--muted); }
+.locbar-dark { color: var(--cream); }
+.locbar-dark .locbar-note { color: var(--lilac); }
+.locbar-dark .locbar-pin { background: var(--lime); }
+.hero-loc { margin: 14px 0 4px; }
+
+/* Found on the web: plain, no ratings, no booking */
+.web-picks { background: var(--sand); border-style: dashed; }
+.web-pick { padding: 12px 0; border-top: 1px solid var(--line); }
+.web-pick:first-child { border-top: 0; padding-top: 0; }
+
+/* Bring Sheetah to your city */
+.waitlist-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.waitlist-form label { display: flex; flex-direction: column; gap: 4px; }
+.waitlist-form input { font: 500 15px var(--sans); padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--line-strong); background: var(--cream); color: var(--ink); }
+/* Light cards that sit inside a dark section keep dark text. */
+.dark .card .eb, .dark .web-picks .eb { color: var(--muted); }
+.dark .card .form-note { color: var(--muted); }

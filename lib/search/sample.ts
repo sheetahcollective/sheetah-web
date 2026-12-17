@@ -30,3 +30,24 @@ export function sampleResults(keyword: Keyword, place: string): SearchResult[] {
     blurb: `${keyword.label}. ${BLURBS[kind]}`,
   }));
 }
+
+// Made-up "Found on the web" picks for Ask Sheetah, kept apart from the
+// partner names above so a sample web pick never looks like a partner.
+const WEB_NAMES = [
+  ["Juniper Hollow Wellness", "Studio"],
+  ["Blue Heron Healing Arts", "Practitioner"],
+  ["The Quiet Fern", "Studio"],
+  ["Driftwood Moon Collective", "Practitioner"],
+] as const;
+
+export function sampleWebPicks(keyword: Keyword, place: string): SearchResult[] {
+  const where = place || "near you";
+  return WEB_NAMES.map(([name, kind], i) => ({
+    id: `web-${keyword.slug}-${i}`,
+    name,
+    kind,
+    keyword: keyword.label,
+    place: where,
+    blurb: `${keyword.label} in ${where}. ${BLURBS[kind]}`,
+  }));
+}

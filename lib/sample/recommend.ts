@@ -66,7 +66,7 @@ export function recommend(signals: Signal[]): { bundle: Bundle | null; topGroup:
   };
 
   const bundle = topGroup ? bundleFor(topGroup) : null;
-  const inBundle = new Set(bundle ? [bundle.experience.id, ...bundle.products.map((p) => p.id)] : []);
+  const inBundle = new Set(bundle ? [...(bundle.experience ? [bundle.experience.id] : []), ...bundle.products.map((p) => p.id)] : []);
 
   const mightLike: Pick[] = [];
   for (const [g] of ranked) {

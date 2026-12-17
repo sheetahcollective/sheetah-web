@@ -1,4 +1,5 @@
 import { KEYWORDS } from "@/lib/keywords";
+import { WhereInput } from "./WhereInput";
 
 export function SearchForm({ q = "", where = "", compact = false }: { q?: string; where?: string; compact?: boolean }) {
   return (
@@ -17,7 +18,7 @@ export function SearchForm({ q = "", where = "", compact = false }: { q?: string
       </label>
       <label style={{ flex: "1 1 180px" }}>
         <span className="eb">Where</span>
-        <input type="text" name="where" defaultValue={where} placeholder="City, state or ZIP" autoComplete="postal-code" />
+        <WhereInput where={where} />
       </label>
       <button type="submit" className="btn btn-p">Search</button>
       <datalist id="woobeing-keywords">

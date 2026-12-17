@@ -8,7 +8,7 @@ import type { QA } from "@/lib/schema";
 export const HOME_FAQ: QA[] = [
   {
     q: "What is Sheetah?",
-    a: "Sheetah is a free search for woobeing anywhere in the U.S. You can find sound baths, reiki, tarot readings, breathwork, moon circles, crystal shops and the people who offer them in one place. Featured businesses and Ask Sheetah matching start in Michigan.",
+    a: "Sheetah is a free search for woobeing anywhere in the U.S. You can find sound baths, reiki, tarot readings, breathwork, moon circles, crystal shops and the people who offer them in one place. Ask Sheetah matches anyone in the U.S. In Michigan, matches are Sheetah Verified partners you can book on the site.",
   },
   {
     q: "Is Sheetah free to use?",
@@ -27,7 +27,11 @@ export const HOME_FAQ: QA[] = [
 export const ASK_FAQ: QA[] = [
   {
     q: "What is Ask Sheetah?",
-    a: "Ask Sheetah is a free matching tool. You say how you feel and when you're free, and Sheetah suggests a practitioner, class or circle nearby, with the reason it picked each one. It starts in Michigan.",
+    a: "Ask Sheetah is a free matching tool. You say how you feel and when you're free, and Sheetah suggests a practitioner, class or circle, with the reason it picked each one. It works anywhere in the U.S.: Michigan partners Sheetah has checked come first, including ones who meet online, and a few picks found on the web are added and labeled as such.",
+  },
+  {
+    q: "How does Ask Sheetah know where I am?",
+    a: "Sheetah makes a rough guess at your city from your internet connection, without asking for your exact location, and shows it as \"Near\" your city. Choose Change to type a different city or ZIP code. What you type is kept in your own browser on that device.",
   },
   {
     q: "Do I need to know what a practice is called?",
@@ -72,6 +76,6 @@ export const SEARCH_FAQ: QA[] = [
   },
   {
     q: "Does Sheetah search the whole country?",
-    a: "Yes. Search covers the whole U.S. Featured businesses and Ask Sheetah matching start in Michigan and will grow from there.",
+    a: "Yes. Search and Ask Sheetah matching cover the whole U.S. Sheetah Verified partners, booking and local events start in Michigan and will grow from there.",
   },
 ];

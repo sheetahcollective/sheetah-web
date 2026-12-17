@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SampleNotice } from "@/components/SampleNotice";
 import { SearchForm } from "@/components/SearchForm";
+import { LocationBar } from "@/components/LocationBar";
 import { PreviewForm } from "@/components/PreviewForm";
 import { Tbd } from "@/components/Tbd";
 import { keywordBySlug } from "@/lib/keywords";
@@ -58,7 +59,7 @@ export default function Home() {
           <div className="wrap hero-ask-grid">
             <div style={{ minWidth: 0 }}>
               <Image src="/brand/sheetah.jpg" alt="" width={64} height={64} className="ask-avatar" priority />
-              <p className="eb hero-eb">Ask Sheetah · matching starts in Michigan</p>
+              <p className="eb hero-eb">Ask Sheetah · anywhere in the U.S.</p>
               <h1 id="hero-h" className="h1 hero-h">
                 I&apos;m here for you, babe. <em>How can I help?</em>
               </h1>
@@ -70,6 +71,7 @@ export default function Home() {
                 </label>
                 <button type="submit" className="btn btn-c">Match me</button>
               </form>
+              <LocationBar tone="dark" className="hero-loc" />
               <div className="chips hero-chips">
                 <Link href="/ask" className="chip">I have no idea</Link>
                 <Link href="/ask?say=For%20the%20stress" className="chip">For the stress</Link>

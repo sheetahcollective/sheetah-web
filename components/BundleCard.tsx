@@ -56,11 +56,11 @@ export function BundleCard({
 }) {
   const lines = useCart();
   const [added, setAdded] = useState(false);
-  const items = [bundle.experience, ...bundle.products];
+  const items = [bundle.experience, ...bundle.products].filter((i): i is CatalogItem => Boolean(i));
   const inCart = (id: string) => lines.some((l) => l.id === id);
   const allIn = items.every((i) => inCart(i.id));
   const total = items.reduce((n, i) => n + i.price, 0);
-  const name = bundleName ?? `${bundle.experience.name} bundle`;
+  const name = bundleName ?? `${(bundle.experience ?? bundle.products[0]).name} bundle`;
 
   return (
     <section className="card card-pad bundle" aria-label={title} style={{ color: "var(--ink)" }}>
