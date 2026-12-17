@@ -162,7 +162,7 @@ export default async function SearchPage({ searchParams }: Props) {
                   </div>
                 </>
               )}
-              <p className="small">Or <Link href="/ask">tell Sheetah how you feel</Link> and she&apos;ll pick for you.</p>
+              <p className="small">Or <Link href="/ask">tell me how you feel</Link> and I&apos;ll pick for you.</p>
             </div>
           )}
 

@@ -26,9 +26,9 @@ export function tierFor(points: number) {
 }
 
 export const WARRIORS = [
-  { initials: "WS", name: "Willow & Stone", line: "Sound healing · 4 mi" },
-  { initials: "GE", name: "The Gilded Eye", line: "Tarot and astrology · 6 mi" },
-  { initials: "EA", name: "Ember & Ash", line: "Candles and herbs · 3 mi" },
+  { initials: "HO", name: "Hollow Oak Studio", line: "Sound healing · 4 mi" },
+  { initials: "LM", name: "Lantern & Moth", line: "Tarot and astrology · 6 mi" },
+  { initials: "TS", name: "Thistle & Smoke", line: "Candles and herbs · 3 mi" },
 ];
 
 export const EARN = [
@@ -40,8 +40,8 @@ export const EARN = [
 ];
 
 export const FREEBIES = [
-  { title: "Selenite charging wand", from: "The Gilded Eye · 6 mi", left: "18 of 20 left" },
-  { title: "Palo santo, three sticks", from: "Ember & Ash · 3 mi", left: "11 of 15 left" },
+  { title: "Selenite charging wand", from: "Lantern & Moth · 6 mi", left: "18 of 20 left" },
+  { title: "Palo santo, three sticks", from: "Thistle & Smoke · 3 mi", left: "11 of 15 left" },
   { title: "New moon journal guide", from: "Sheetah · download", left: "Unlimited" },
 ];
 

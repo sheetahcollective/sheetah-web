@@ -24,7 +24,7 @@ export function CrystalRating({
         {[0, 1, 2, 3, 4].map((i) => {
           const fill = Math.max(0, Math.min(1, v - i));
           return (
-            <span key={i} className="crystal" style={{ width: size * 0.84, height: size }}>
+            <span key={i} className="crystal" style={{ width: size, height: size }}>
               <CrystalIcon size={size} filled={false} />
               {fill > 0 && (
                 <span className="crystal-fill" style={{ width: `${fill * 100}%` }}>

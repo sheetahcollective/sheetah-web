@@ -42,7 +42,7 @@ export default function MemberDashboard() {
         <section aria-labelledby="picks-h" className="wrap section-tight">
           <div className="row between">
             <h2 id="picks-h" className="h3" style={{ margin: 0 }}>Picked for you, {MEMBER.first}</h2>
-            <Link href="/member/profile" className="small">Why these? See what Sheetah knows</Link>
+            <Link href="/member/profile" className="small">Why these? See what I know about you</Link>
           </div>
           <p className="small" style={{ margin: "8px 0 24px" }}>
             Based on what you&apos;ve searched, saved, booked and rated. The more you use Sheetah, the better these get.

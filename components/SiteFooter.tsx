@@ -6,14 +6,16 @@ export function SiteFooter() {
       <div className="wrap section-tight" style={{ paddingTop: 64 }}>
         <div className="foot-cols">
           <div>
-            <p className="h3" style={{ fontStyle: "italic", fontWeight: 400, maxWidth: 280 }}>The friend who actually went to the shop.</p>
+            <p className="h3" style={{ maxWidth: 300 }}>I&apos;m the friend <em style={{ color: "var(--blush)" }}>who actually went to the shop.</em></p>
           </div>
           <nav aria-label="Look around">
             <p className="eb">Look around</p>
             <ul>
               <li><Link href="/search">Search</Link></li>
               <li><Link href="/listings">Michigan directory</Link></li>
+              <li><Link href="/collections">Collections</Link></li>
               <li><Link href="/events">Michigan events</Link></li>
+              <li><Link href="/saved">Saved</Link></li>
               <li><Link href="/ask">Ask Sheetah</Link></li>
               <li><Link href="/library">Woobeing library</Link></li>
               <li><Link href="/glossary">Glossary</Link></li>
@@ -40,8 +42,8 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
-        <p className="small" style={{ marginTop: 48, color: "var(--lilac)" }}>
-          Sheetah suggests people, places and products. It is not a medical, mental health or crisis service. © 2026 Sheetah Collective.
+        <p className="small" style={{ marginTop: 48, color: "rgba(250,248,242,.7)" }}>
+          I suggest people, places and products. I&apos;m not a medical, mental health or crisis service. © 2026 Sheetah Collective.
         </p>
       </div>
     </footer>

@@ -1,34 +1,52 @@
 import Link from "next/link";
-import { formatWhen, type SheetahEvent } from "@/lib/events/core";
-import { keywordLabel, placeLabel, priceLabel } from "@/lib/events";
+import { type SheetahEvent } from "@/lib/events/core";
+import { placeLabel, priceLabel } from "@/lib/events";
 
-const monthFmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Detroit", month: "short" });
-const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/Detroit", day: "numeric" });
+const TZ = "America/Detroit";
+const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, day: "numeric" });
+const wdFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short" });
+const monFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short" });
+const timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
 
-/** One event in a list. Paid spots are always labeled; the organizer's name is always shown. */
+/** "7pm" or "7:30pm", in Michigan time. */
+export function shortTime(iso: string) {
+  return timeFmt.format(new Date(iso)).replace(":00", "").replace(" ", "").toLowerCase();
+}
+
+export const isFree = (e: SheetahEvent) => Boolean(e.price && (e.price.free || e.price.min === 0));
+
+/**
+ * One event in a list, date first, as in the app designs: the day in big
+ * serif, the weekday in pink, then the title and "7pm · place · price".
+ * Paid spots are always labeled; the organizer's name is always shown.
+ */
 export function EventCard({ e, archived = false }: { e: SheetahEvent; archived?: boolean }) {
   const start = new Date(e.start);
+  const time = e.allDay ? "All day" : shortTime(e.start);
   return (
     <li className="event-card">
-      <div className={`event-date tint-${e.featured || e.sponsored ? 2 : 1}`} aria-hidden="true">
-        <span>{monthFmt.format(start)}</span>
+      <div className="event-day" aria-hidden="true">
         <strong>{dayFmt.format(start)}</strong>
+        <span>{wdFmt.format(start)}</span>
+        <small>{monFmt.format(start)}</small>
       </div>
       <div style={{ minWidth: 0 }}>
-        <p className="eb" style={{ fontSize: 9.5 }}>{keywordLabel(e.keyword)} · {e.organizer.name}</p>
-        <h3 className="ct" style={{ marginTop: 2 }}>
+        <p className="t">
           <Link href={`/events/${e.id}`} className="event-link">{e.title}</Link>
-        </h3>
-        <p className="small" style={{ margin: "4px 0 0" }}>
-          {formatWhen(e, archived)} · {placeLabel(e)} · {priceLabel(e)}
         </p>
+        <p className="s">
+          <span className="sr-only">{wdFmt.format(start)} {monFmt.format(start)} {dayFmt.format(start)}, </span>
+          {time} · {placeLabel(e)} · {isFree(e) ? <span className="free-tag">{priceLabel(e)}</span> : priceLabel(e)}
+        </p>
+        <p className="s" style={{ marginTop: 2 }}>Hosted by {e.organizer.name}</p>
       </div>
-      <div className="row" style={{ gap: 6, justifyContent: "end" }}>
-        {e.cancelled && <span className="badge badge-pink">Cancelled</span>}
+      <div className="badges">
+        {e.cancelled && <span className="badge badge-pink keep">Cancelled</span>}
         {archived && <span className="badge badge-sample">Past event</span>}
-        {e.sponsored && <span className="badge badge-gold">Sponsored</span>}
-        {e.featured && !e.sponsored && <span className="badge badge-gold">Featured partner</span>}
+        {e.sponsored && <span className="badge badge-gold keep">Sponsored</span>}
+        {e.featured && !e.sponsored && <span className="badge badge-gold keep">Featured partner</span>}
         {e.sample && <span className="badge badge-sample">Sample</span>}
+        <span className="arrow" aria-hidden="true">→</span>
       </div>
     </li>
   );

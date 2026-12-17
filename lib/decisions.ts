@@ -10,7 +10,9 @@ export type DecisionKey =
   | "memberDiscount"
   | "addOnMenu"
   | "listingsShown"
-  | "bookingFee";
+  | "bookingFee"
+  | "giveaways"
+  | "reviewPoints";
 
 type Decision = { label: string; value: string | null; options: string };
 
@@ -54,5 +56,15 @@ export const DECISIONS: Record<DecisionKey, Decision> = {
     label: "Booking fee at checkout",
     value: null,
     options: "none, or a small flat fee per booking (the app screens show it as an amount to set)",
+  },
+  giveaways: {
+    label: "Monthly free things and claim codes",
+    value: null,
+    options: "the app designs show shops giving something away each month, claimed with a code shown at the counter; keep, change or drop",
+  },
+  reviewPoints: {
+    label: "Points for visits and reviews",
+    value: null,
+    options: "the app designs give +25 for a review and tiers like Moonstone; keep, change or drop",
   },
 };

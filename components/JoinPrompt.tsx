@@ -5,8 +5,8 @@ import Link from "next/link";
 
 const COPY = {
   search: {
-    title: "Want Sheetah to remember what you're into?",
-    line: "Make a free account and she learns from what you search, save and book, then picks bundles and a wildcard just for you.",
+    title: "Want me to remember what you're into?",
+    line: "Make a free account and I'll learn from what you search, save and book, then pick bundles and a wildcard just for you.",
   },
   save: {
     title: "Saved on this device. Keep it everywhere?",

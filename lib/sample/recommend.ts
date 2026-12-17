@@ -37,10 +37,10 @@ export const SAMPLE_SIGNALS: Signal[] = [
   { id: "s1", kind: "search", label: "Sound bath near Royal Oak, MI", group: "Energy and sound", date: "Dec 12" },
   { id: "s2", kind: "search", label: "Reiki near Ferndale, MI", group: "Energy and sound", date: "Dec 9" },
   { id: "s3", kind: "search", label: "Moon circle near Detroit, MI", group: "Circles and ceremony", date: "Dec 2" },
-  { id: "s4", kind: "save", label: "Willow & Stone", group: "Spiritual and intuitive", date: "Nov 30" },
-  { id: "s5", kind: "booking", label: "Evening sound bath at The Long Exhale", group: "Energy and sound", date: "Nov 21", itemId: "exp-sound-evening" },
+  { id: "s4", kind: "save", label: "Hollow Oak Studio", group: "Spiritual and intuitive", date: "Nov 30" },
+  { id: "s5", kind: "booking", label: "Evening sound bath at Slow Tide Sound Room", group: "Energy and sound", date: "Nov 21", itemId: "exp-sound-evening" },
   { id: "s6", kind: "booking", label: "New moon circle at Still Point Studio", group: "Circles and ceremony", date: "Dec 1", itemId: "exp-new-moon" },
-  { id: "s7", kind: "purchase", label: "Amethyst palm stone from The Gilded Eye", group: "Shops", date: "Nov 21", itemId: "prd-amethyst" },
+  { id: "s7", kind: "purchase", label: "Amethyst palm stone from Lantern & Moth", group: "Shops", date: "Nov 21", itemId: "prd-amethyst" },
   { id: "s8", kind: "rating", label: "Evening sound bath", group: "Energy and sound", date: "Nov 22", itemId: "exp-sound-evening", crystals: 5 },
 ];
 

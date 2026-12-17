@@ -17,9 +17,9 @@ export default function AskPage() {
   return (
     <>
       <SiteHeader current="/ask" />
-      <main id="main" className="dark">
+      <main id="main" className="dark starfield">
         <div className="wrap section grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: 56, alignItems: "start" }}>
-          <figure style={{ margin: 0, position: "sticky", top: 24 }}>
+          <figure className="ask-figure">
             <Image
               src="/brand/sheetah.jpg"
               alt="Sheetah, a cheetah in a jewelled turban, looking straight at you"
@@ -30,19 +30,19 @@ export default function AskPage() {
             />
           </figure>
           <div style={{ minWidth: 0 }}>
-            <p className="eb" style={{ marginBottom: 16 }}>Ask Sheetah · free, always · starting in Michigan</p>
+            <div className="row" style={{ marginBottom: 16, gap: 12 }}>
+              <Image src="/brand/sheetah.jpg" alt="" width={56} height={56} className="ask-avatar" />
+              <p className="eb">Ask Sheetah · free, always · starting in Michigan</p>
+            </div>
             <h1 className="h2">
               Alright, babe. <em>What do you need?</em>
             </h1>
             <p className="lede" style={{ marginBottom: 40 }}>
               You don&apos;t have to know what it&apos;s called. Pick a door, answer two questions, and I&apos;ll match you with somebody
-              nearby, with the reason, every time.
+              nearby, and tell you why. Every time.
             </p>
             <AskSheetah />
-            <p className="form-note" style={{ marginTop: 40 }}>
-              I&apos;m not a crisis service or a doctor. If you&apos;re in danger or thinking about ending your life, call or text 988 in the U.S.,
-              or 911 in an emergency.
-            </p>
+            <p className="form-note" style={{ marginTop: 40 }}>I&apos;m not a crisis service or a doctor.</p>
           </div>
         </div>
       </main>

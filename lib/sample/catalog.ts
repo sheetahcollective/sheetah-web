@@ -24,22 +24,22 @@ export type CatalogItem = {
 
 export const CATALOG: CatalogItem[] = [
   // Experiences
-  { id: "exp-sound-evening", kind: "experience", name: "Evening sound bath", seller: "The Long Exhale", price: 35, detail: "Thu 7:00 PM · 75 min · 6 mi", rating: 4.8, ratingCount: 42, groups: ["Energy and sound"] },
-  { id: "exp-reiki-intro", kind: "experience", name: "Reiki session, first visit", seller: "Quiet Hour", price: 60, detail: "Sat 11:00 AM · 50 min · 4 mi", rating: 4.9, ratingCount: 18, groups: ["Energy and sound", "Body therapies"] },
-  { id: "exp-tarot-30", kind: "experience", name: "30-minute tarot reading", seller: "Willow & Stone", price: 40, detail: "Any evening · online or in person", rating: 4.7, ratingCount: 63, groups: ["Spiritual and intuitive"] },
+  { id: "exp-sound-evening", kind: "experience", name: "Evening sound bath", seller: "Slow Tide Sound Room", price: 35, detail: "Thu 7:00 PM · 75 min · 6 mi", rating: 4.8, ratingCount: 42, groups: ["Energy and sound"] },
+  { id: "exp-reiki-intro", kind: "experience", name: "Reiki session, first visit", seller: "Still Water Reiki", price: 60, detail: "Sat 11:00 AM · 50 min · 4 mi", rating: 4.9, ratingCount: 18, groups: ["Energy and sound", "Body therapies"] },
+  { id: "exp-tarot-30", kind: "experience", name: "30-minute tarot reading", seller: "Hollow Oak Studio", price: 40, detail: "Any evening · online or in person", rating: 4.7, ratingCount: 63, groups: ["Spiritual and intuitive"] },
   { id: "exp-breath-sunday", kind: "experience", name: "Sunday breathwork circle", seller: "Still Point Studio", price: 25, detail: "Sun 10:00 AM · 60 min · 3 mi", rating: 4.6, ratingCount: 27, groups: ["Movement and mindfulness"] },
   { id: "exp-new-moon", kind: "experience", name: "New moon circle", seller: "Still Point Studio", price: 30, detail: "Next new moon · 7:30 PM · 3 mi", rating: 4.9, ratingCount: 51, groups: ["Circles and ceremony"] },
-  { id: "exp-herb-walk", kind: "experience", name: "Herbal tea blending class", seller: "Ember & Ash", price: 45, detail: "Sat 2:00 PM · 90 min · 8 mi", rating: 4.5, ratingCount: 12, groups: ["Holistic health", "Shops"] },
+  { id: "exp-herb-walk", kind: "experience", name: "Herbal tea blending class", seller: "Thistle & Smoke", price: 45, detail: "Sat 2:00 PM · 90 min · 8 mi", rating: 4.5, ratingCount: 12, groups: ["Holistic health", "Shops"] },
 
   // Products
-  { id: "prd-candle-lav", kind: "product", name: "Lavender and cedar candle", seller: "Ember & Ash", price: 24, detail: "Hand-poured soy, 8 oz", rating: 4.7, ratingCount: 88, groups: ["Energy and sound", "Circles and ceremony", "Movement and mindfulness"] },
-  { id: "prd-eye-mask", kind: "product", name: "Weighted silk eye pillow", seller: "The Gilded Eye", price: 28, detail: "Flax and lavender fill", rating: 4.6, ratingCount: 34, groups: ["Energy and sound", "Movement and mindfulness", "Body therapies"] },
-  { id: "prd-amethyst", kind: "product", name: "Amethyst palm stone", seller: "The Gilded Eye", price: 18, detail: "About 2 inches, polished", rating: 4.8, ratingCount: 120, groups: ["Energy and sound", "Spiritual and intuitive", "Shops"] },
-  { id: "prd-journal", kind: "product", name: "Moon cycle journal", seller: "The Gilded Eye", price: 22, detail: "Undated, 13 moons", rating: 4.5, ratingCount: 47, groups: ["Spiritual and intuitive", "Circles and ceremony", "Movement and mindfulness"] },
-  { id: "prd-deck", kind: "product", name: "Beginner tarot deck", seller: "Willow & Stone", price: 32, detail: "78 cards and guidebook", rating: 4.4, ratingCount: 29, groups: ["Spiritual and intuitive"] },
-  { id: "prd-tea", kind: "product", name: "Calm evening herbal tea", seller: "Ember & Ash", price: 14, detail: "Chamomile, lemon balm, 20 bags", rating: 4.7, ratingCount: 76, groups: ["Holistic health", "Body therapies", "Shops"] },
-  { id: "prd-oil", kind: "product", name: "Roll-on calming oil", seller: "Ember & Ash", price: 16, detail: "Lavender and frankincense, 10 ml", rating: 4.3, ratingCount: 21, groups: ["Holistic health", "Body therapies", "Circles and ceremony"] },
-  { id: "prd-cacao", kind: "product", name: "Ceremonial cacao", seller: "Ember & Ash", price: 26, detail: "8 oz, unsweetened", rating: 4.8, ratingCount: 39, groups: ["Circles and ceremony"] },
+  { id: "prd-candle-lav", kind: "product", name: "Lavender and cedar candle", seller: "Thistle & Smoke", price: 24, detail: "Hand-poured soy, 8 oz", rating: 4.7, ratingCount: 88, groups: ["Energy and sound", "Circles and ceremony", "Movement and mindfulness"] },
+  { id: "prd-eye-mask", kind: "product", name: "Weighted silk eye pillow", seller: "Lantern & Moth", price: 28, detail: "Flax and lavender fill", rating: 4.6, ratingCount: 34, groups: ["Energy and sound", "Movement and mindfulness", "Body therapies"] },
+  { id: "prd-amethyst", kind: "product", name: "Amethyst palm stone", seller: "Lantern & Moth", price: 18, detail: "About 2 inches, polished", rating: 4.8, ratingCount: 120, groups: ["Energy and sound", "Spiritual and intuitive", "Shops"] },
+  { id: "prd-journal", kind: "product", name: "Moon cycle journal", seller: "Lantern & Moth", price: 22, detail: "Undated, 13 moons", rating: 4.5, ratingCount: 47, groups: ["Spiritual and intuitive", "Circles and ceremony", "Movement and mindfulness"] },
+  { id: "prd-deck", kind: "product", name: "Beginner tarot deck", seller: "Hollow Oak Studio", price: 32, detail: "78 cards and guidebook", rating: 4.4, ratingCount: 29, groups: ["Spiritual and intuitive"] },
+  { id: "prd-tea", kind: "product", name: "Calm evening herbal tea", seller: "Thistle & Smoke", price: 14, detail: "Chamomile, lemon balm, 20 bags", rating: 4.7, ratingCount: 76, groups: ["Holistic health", "Body therapies", "Shops"] },
+  { id: "prd-oil", kind: "product", name: "Roll-on calming oil", seller: "Thistle & Smoke", price: 16, detail: "Lavender and frankincense, 10 ml", rating: 4.3, ratingCount: 21, groups: ["Holistic health", "Body therapies", "Circles and ceremony"] },
+  { id: "prd-cacao", kind: "product", name: "Ceremonial cacao", seller: "Thistle & Smoke", price: 26, detail: "8 oz, unsweetened", rating: 4.8, ratingCount: 39, groups: ["Circles and ceremony"] },
 ];
 
 export function itemById(id: string): CatalogItem | undefined {

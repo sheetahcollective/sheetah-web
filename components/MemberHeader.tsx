@@ -8,7 +8,7 @@ export function MemberHeader({ current }: { current: string }) {
   const links = [
     { href: "/member", label: "Your dashboard" },
     { href: "/member/account", label: "Account and points" },
-    { href: "/member/profile", label: "What Sheetah knows" },
+    { href: "/member/profile", label: "What I know about you" },
     { href: "/search", label: "Search" },
     { href: "/ask", label: "Ask Sheetah" },
   ];
