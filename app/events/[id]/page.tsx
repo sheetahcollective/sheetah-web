@@ -6,6 +6,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
 import { EventStatus } from "@/components/events/EventStatus";
 import { EventBundle } from "@/components/events/EventBundle";
+import { shortTime } from "@/components/events/EventCard";
+import { SaveButton } from "@/components/SaveButton";
+import { Art, type Glyph } from "@/components/Art";
 import { EVENTS, eventById, eventsFor, keywordLabel, placeLabel, priceLabel } from "@/lib/events";
 import { formatWhen } from "@/lib/events/core";
 import { bundleFor } from "@/lib/sample/catalog";
@@ -13,6 +16,20 @@ import { breadcrumbs, eventSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
+
+const longDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/Detroit", weekday: "long" });
+const dayNum = new Intl.DateTimeFormat("en-US", { timeZone: "America/Detroit", day: "numeric" });
+const monthName = new Intl.DateTimeFormat("en-US", { timeZone: "America/Detroit", month: "long" });
+const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+const GLYPH: Record<string, Glyph> = {
+  "Energy and sound": "wave",
+  "Spiritual and intuitive": "eye",
+  "Movement and mindfulness": "sun",
+  "Body therapies": "leaf",
+  "Holistic health": "leaf",
+  "Circles and ceremony": "moon",
+  Shops: "star",
+};
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -73,42 +90,50 @@ export default async function EventPage({ params }: Props) {
       <SiteHeader current="/events" />
       <JsonLd data={schema} />
       <main id="main" className="wrap section-tight">
-        <p className="small"><Link href="/events">← Michigan events</Link></p>
+        <p className="small"><Link href="/events">← Happening this month</Link></p>
         <div className="grid g2" style={{ alignItems: "start", marginTop: 16 }}>
-          <div className="stack">
+          <div className="stack" style={{ gap: 16 }}>
+            <Art g={GLYPH[e.group] ?? "moon"} tint={e.group === "Circles and ceremony" ? "tint-1" : "tint-2"} style={{ borderRadius: 16, aspectRatio: "16 / 7" }} />
             <div className="row" style={{ gap: 8 }}>
               <EventStatus start={e.start} end={e.end} cancelled={e.cancelled} builtAt={builtAt} />
               {e.sponsored && <span className="badge badge-gold">Sponsored</span>}
               {e.featured && !e.sponsored && <span className="badge badge-gold">Featured partner</span>}
               {e.sample && <span className="badge badge-sample">Sample event</span>}
             </div>
-            <p className="eb">{keywordLabel(e.keyword)}</p>
+            <p className="when-eb">
+              {longDay.format(new Date(e.start))} {ordinal(Number(dayNum.format(new Date(e.start))))} {monthName.format(new Date(e.start))}
+              {e.allDay ? " · all day" : ` · ${shortTime(e.start)}`}
+            </p>
             <h1 className="h2">{e.title}</h1>
-            <p className="lede" style={{ marginTop: 8 }}>{formatWhen(e, true)}</p>
-            <dl className="event-facts">
+            <p className="eb">{keywordLabel(e.keyword)}</p>
+            <dl className="facts">
+              <dt>When</dt>
+              <dd>{formatWhen(e, true)}</dd>
+              <dt>Cost</dt>
+              <dd>{priceLabel(e)}</dd>
               <dt>Where</dt>
               <dd>{placeLabel(e)}{e.venue?.street ? `, ${e.venue.street}` : ""}</dd>
-              <dt>Hosted by</dt>
+              <dt>Who</dt>
               <dd>
                 {e.organizer.listingId ? <Link href={`/listings/${e.organizer.listingId}`}>{e.organizer.name}</Link> : e.organizer.name}
               </dd>
-              <dt>Price</dt>
-              <dd>{priceLabel(e)}</dd>
             </dl>
+            <div className="row" style={{ alignItems: "start" }}>
+              <a className="btn btn-p" href={e.url} rel={rel} target="_blank">
+                {e.source.kind === "eventbrite" ? "Book on Eventbrite" : "Book on their page"}
+              </a>
+              <SaveButton name={e.title} />
+            </div>
             {e.summary && (
               <blockquote className="event-quote">
-                <p className="eb" style={{ fontSize: 9.5 }}>From the organizer</p>
-                <p style={{ margin: "6px 0 0" }}>{e.summary}</p>
+                <p className="eb" style={{ fontSize: 9.5, fontStyle: "normal", fontFamily: "var(--sans)" }}>In the organizer&apos;s words</p>
+                <p style={{ margin: "6px 0 0" }}>“{e.summary}”</p>
               </blockquote>
             )}
-            <div className="row">
-              <a className="btn btn-p" href={e.url} rel={rel} target="_blank">
-                {e.source.kind === "eventbrite" ? "See it on Eventbrite" : "See it on the organizer's page"}
-              </a>
-            </div>
             <p className="small" style={{ margin: 0 }}>
               Listed from: {e.source.name}
-              {e.alsoOn?.length ? ` (also on ${e.alsoOn.join(", ")})` : ""}. Times are Michigan time. Check the organizer&apos;s page before you go.
+              {e.alsoOn?.length ? ` (also on ${e.alsoOn.join(", ")})` : ""}. Times are Michigan time. Have a look at their page before you go, in case
+              anything&apos;s changed.
               {e.ticketShare ? " Sheetah may earn a share of tickets sold through this link." : ""}
               {e.sponsored ? " The organizer paid for this spot." : ""}
               {e.source.kind === "eventbrite" ? " Sheetah isn't owned or run by Eventbrite." : ""}
@@ -118,7 +143,7 @@ export default async function EventPage({ params }: Props) {
         </div>
         {more.length > 0 && (
           <section aria-labelledby="more-h" style={{ marginTop: 56 }}>
-            <h2 id="more-h" className="ct">More {keywordLabel(e.keyword).toLowerCase()} and similar in Michigan</h2>
+            <h2 id="more-h" className="h3">If you like this, <em>try these.</em></h2>
             <ul className="ls" style={{ marginTop: 16 }}>
               {more.map((o) => (
                 <li key={o.id}>

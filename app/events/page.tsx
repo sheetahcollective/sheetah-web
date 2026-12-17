@@ -20,30 +20,32 @@ export default function EventsPage() {
       <SiteHeader current="/events" />
       <JsonLd data={breadcrumbs([["Events", "/events"]])} />
       <main id="main">
-        <section className="sand">
-          <div className="wrap section-tight">
-            <p className="eb">Michigan · updated every day</p>
-            <h1 className="h2" style={{ marginTop: 12 }}>Woobeing events in Michigan.</h1>
+        <section>
+          <div className="wrap section-tight" style={{ paddingBottom: 24 }}>
+            <p className="eb">Within Michigan · updated every morning</p>
+            <h1 className="h2" style={{ marginTop: 12 }}>
+              Happening <em>this month.</em>
+            </h1>
             <p className="lede">
-              Sound baths, reiki shares, moon circles, tarot nights and fairs, sent to us by the people who run them. Every event links to the
-              organizer&apos;s own page.
+              Sound baths, reiki shares, moon circles, tarot nights and fairs. The people who run them send them to me, and every one links
+              to their own page, so you book with them directly.
             </p>
-            <div className="row" style={{ marginTop: 24 }}>
-              <Link href="/events/archive" className="btn btn-s btn-sm">Past events</Link>
+            <div className="row" style={{ marginTop: 20 }}>
               <Link href="/events/submit" className="btn btn-p btn-sm">Add your events</Link>
+              <Link href="/events/archive" className="btn btn-t">Past events</Link>
             </div>
           </div>
         </section>
-        <div className="wrap section-tight">
+        <div className="wrap" style={{ paddingBottom: 48 }}>
           {HAS_SAMPLE_EVENTS && (
             <div className="card card-pad" role="note" style={{ background: "#FFF8DC", borderColor: "#E8D48A", marginBottom: 24 }}>
-              <strong>These are sample events.</strong> Real Michigan events load here every day once organizers start sending theirs. Nothing below is a
-              real event.
+              <strong>These are sample events I made up.</strong> Real Michigan events load here every morning once organizers start sending
+              theirs.
             </div>
           )}
           <EventsBrowser events={EVENTS} view="upcoming" builtAt={builtAt} />
           <p className="small" style={{ marginTop: 32 }}>
-            Events are listed in date order, not by who paid. Featured and sponsored events are paid spots and are always labeled.
+            I list events by date, not by who paid. Featured and sponsored events are paid spots, and I always label them.
             {HAS_EVENTBRITE_EVENTS ? " Sheetah isn't owned or run by Eventbrite." : ""}
           </p>
         </div>

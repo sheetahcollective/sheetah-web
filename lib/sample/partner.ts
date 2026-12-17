@@ -1,6 +1,6 @@
 // Sample partner data for the dashboard preview. Not a real business.
 export const PARTNER = {
-  business: "Willow & Stone",
+  business: "Hollow Oak Studio",
   first: "Ren",
   initials: "WS",
   contactName: "Ren A.",

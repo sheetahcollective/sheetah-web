@@ -10,6 +10,10 @@ import { Tbd } from "@/components/Tbd";
 import { keywordBySlug, POPULAR } from "@/lib/keywords";
 import { Faq } from "@/components/Faq";
 import { HOME_FAQ } from "@/lib/faqs";
+import { Art, GlyphIcon, type Glyph } from "@/components/Art";
+import { EventCard } from "@/components/events/EventCard";
+import { upcomingEvents } from "@/lib/events";
+import { COLLECTIONS as ALL_COLLECTIONS } from "@/lib/sample/collections";
 
 const WANDER = [
   {
@@ -17,36 +21,35 @@ const WANDER = [
     line: "Practitioners who do something for you.",
     links: ["reiki", "sound-healing", "tarot-reading", "massage", "breathwork"],
     tint: "tint-1",
+    g: "sun" as Glyph,
   },
   {
     title: "Places",
     line: "Studios, circles and somewhere to be.",
     links: ["sound-bath", "moon-circle", "yoga", "cacao-ceremony", "wellness-retreat"],
     tint: "tint-2",
+    g: "moon" as Glyph,
   },
   {
     title: "Shops",
     line: "Crystals, herbs and the people behind the counter.",
     links: ["crystal-shop", "metaphysical-shop", "herb-shop", "herbalist", "aromatherapy"],
     tint: "tint-3",
+    g: "star" as Glyph,
   },
 ];
 
-const COLLECTIONS = [
-  { count: "7 partners", title: "For when you can't sleep", line: "Sound, herbs, and one very good pillow spray." },
-  { count: "9 partners", title: "Never tried any of this", line: "Places that are kind to first-timers and say so." },
-  { count: "5 partners", title: "Worth the drive", line: "Out of town, and you'll want the whole Saturday." },
-];
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
 export default function Home() {
+  const thisWeek = upcomingEvents().filter((e) => !e.cancelled).slice(0, 4);
   return (
     <>
       <SampleNotice>
-        Preview of the first version. Search results, featured businesses and matches on this page are sample content.
+        This is a preview. The search results, collections, free things and matches on this page are samples I made up.
       </SampleNotice>
       <SiteHeader />
       <main id="main">
@@ -59,7 +62,7 @@ export default function Home() {
             </h1>
             <p className="lede">
               Sound baths, reiki, tarot, moon circles, crystals, and the people who make them. Search it like you&apos;d search
-              anything, or tell Sheetah how you feel and she&apos;ll pick for you.
+              anything, or tell me how you feel and I&apos;ll pick for you.
             </p>
             <div style={{ marginTop: 40 }}>
               <SearchForm />
@@ -77,23 +80,22 @@ export default function Home() {
             </div>
             <Link href="/ask" className="row" style={{ marginTop: 32, textDecoration: "none", color: "var(--ink)" }}>
               <Image src="/brand/eye.png" alt="" width={26} height={28} />
-              <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: 20 }}>Not sure what to type? Tell Sheetah instead</span>
-              <span aria-hidden="true" style={{ color: "var(--berry)", fontWeight: 700 }}>→</span>
+              <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: 20 }}>Not sure what to type? <em style={{ color: "var(--pink)", whiteSpace: "nowrap" }}>Just tell me.&nbsp;<span aria-hidden="true" style={{ color: "var(--berry)", fontStyle: "normal" }}>→</span></em></span>
             </Link>
           </div>
 
           <div aria-label="Sample search results" className="card" style={{ boxShadow: "0 14px 40px rgba(11,8,38,.18)", overflow: "hidden", minWidth: 0 }}>
             <div style={{ padding: "24px 24px 8px" }}>
               <p className="eb">Sample · you searched sound bath</p>
-              <p className="small" style={{ margin: "8px 0 0" }}>Ranked by fit, not by who paid.</p>
+              <p className="small" style={{ margin: "8px 0 0" }}>Ranked by fit, never by who paid.</p>
             </div>
             {[
-              { kind: "Studio · evenings", name: "The Long Exhale", line: "Sound bath for sleep · 6 mi", tint: "tint-1" },
-              { kind: "Practitioner · one-to-one", name: "Willow & Stone", line: "Sound healing · 4 mi", tint: "tint-2" },
-              { kind: "Shop · workshops", name: "The Gilded Eye", line: "Crystal bowls and readings · 6 mi", tint: "tint-3" },
+              { kind: "Studio · evenings", name: "Slow Tide Sound Room", line: "Sound bath for sleep · 6 mi", tint: "tint-1", g: "wave" as Glyph },
+              { kind: "Practitioner · one-to-one", name: "Hollow Oak Studio", line: "Sound healing · 4 mi", tint: "tint-2", g: "moon" as Glyph },
+              { kind: "Shop · workshops", name: "Lantern & Moth", line: "Crystal bowls and readings · 6 mi", tint: "tint-3", g: "eye" as Glyph },
             ].map((r) => (
               <div key={r.name} className="result" style={{ borderTop: "1px solid var(--line)" }}>
-                <div className={`photo ${r.tint}`} aria-hidden="true">Photo</div>
+                <Art g={r.g} tint={r.tint} style={{ aspectRatio: "1", borderRadius: 12 }} />
                 <div style={{ minWidth: 0 }}>
                   <p className="eb" style={{ fontSize: 9.5 }}>{r.kind}</p>
                   <p className="ct">{r.name}</p>
@@ -103,20 +105,47 @@ export default function Home() {
               </div>
             ))}
             <p className="small" style={{ margin: 0, padding: "16px 24px 24px", borderTop: "1px solid var(--line)" }}>
-              Live results arrive once the search provider is switched on.
+              Real results arrive once the search provider is switched on.
             </p>
           </div>
         </section>
 
+        {/* Free this month: the page's one lime moment */}
+        <section aria-labelledby="free-h" className="wrap" style={{ paddingBottom: 8 }}>
+          <Link href="/free" className="lime-card" style={{ textDecoration: "none" }}>
+            <p className="eb">Free this month · sample</p>
+            <h2 id="free-h" className="ct">Shops near you are giving something away.</h2>
+            <p style={{ margin: 0, fontSize: 14.5 }}>
+              A candle, a tarot pull, a cup of cacao. <Tbd k="giveaways">monthly free things</Tbd>
+            </p>
+            <span style={{ fontWeight: 600, marginTop: 4 }}>See what&apos;s on offer →</span>
+          </Link>
+        </section>
+
         {/* Have a wander */}
-        <section id="wander" aria-labelledby="wander-h" className="sand">
+        <section id="wander" aria-labelledby="wander-h">
           <div className="wrap section">
-            <p className="eb">People, places, shops</p>
-            <h2 id="wander-h" className="h2" style={{ marginTop: 12 }}>Have a wander, then.</h2>
-            <div className="grid g3" style={{ marginTop: 40 }}>
+            <p className="eb">Curated by hand, never bought</p>
+            <h2 id="wander-h" className="h2" style={{ marginTop: 12 }}>
+              Have a wander, <em>then.</em>
+            </h2>
+            {thisWeek.length > 0 && (
+              <div style={{ marginTop: 40 }}>
+                <div className="row between" style={{ alignItems: "end" }}>
+                  <h3 className="h3">This week</h3>
+                  <Link href="/events" className="btn btn-t">Everything that&apos;s on</Link>
+                </div>
+                <ul className="ls event-list" style={{ marginTop: 8 }}>
+                  {thisWeek.map((e) => (
+                    <EventCard key={e.id} e={e} />
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="grid g3" style={{ marginTop: 48 }}>
               {WANDER.map((w) => (
                 <div key={w.title} className="card card-pad stack" style={{ gap: 16 }}>
-                  <div className={`photo ${w.tint}`} style={{ borderRadius: 10, aspectRatio: "16 / 7" }} aria-hidden="true" />
+                  <Art g={w.g} tint={w.tint} style={{ borderRadius: 12, aspectRatio: "16 / 7" }} />
                   <h3 className="h3">{w.title}</h3>
                   <p className="small" style={{ margin: 0 }}>{w.line}</p>
                   <ul className="ls">
@@ -136,9 +165,9 @@ export default function Home() {
         </section>
 
         {/* Ask Sheetah */}
-        <section id="ask" aria-labelledby="ask-h" className="dark">
+        <section id="ask" aria-labelledby="ask-h" className="dark starfield">
           <div className="wrap section grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: 64, alignItems: "center" }}>
-            <figure style={{ margin: 0 }}>
+            <figure className="ask-figure" style={{ position: "static" }}>
               <Image
                 src="/brand/sheetah.jpg"
                 alt="Sheetah, a cheetah in a jewelled turban, looking straight at you"
@@ -153,56 +182,54 @@ export default function Home() {
                 Alright, babe. <em>What do you need?</em>
               </h2>
               <p className="lede">
-                You don&apos;t have to know what it&apos;s called. Answer two questions, and I&apos;ll match you with somebody nearby, with
-                the reason, every time.
+                You don&apos;t have to know what it&apos;s called. Tell me how you feel, and I&apos;ll match you with somebody nearby, and
+                tell you why. If nothing fits, I&apos;ll say so. I&apos;d rather send you nothing than send you something wrong.
               </p>
-              <div className="card card-pad" style={{ marginTop: 32, color: "var(--ink)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: 16 }}>
-                <div style={{ minWidth: 0 }}>
-                  <p className="eb">A sample match · picked for tonight</p>
-                  <p className="ct" style={{ marginTop: 8, fontSize: 25 }}>The Long Exhale</p>
-                  <p className="small" style={{ margin: "4px 0 0" }}>Restorative sound · 6 mi · Thursday 7 PM</p>
-                  <p className="quote" style={{ margin: "12px 0 0" }}>
-                    “You said you can&apos;t switch off after work. She keeps evening slots for people coming straight from the office.”
-                  </p>
+              <div className="card card-pad stack" style={{ marginTop: 32, color: "var(--ink)", gap: 6 }}>
+                <div className="row between">
+                  <p className="match-rate" style={{ margin: 0 }}>92% match rate</p>
+                  <span className="badge badge-sample">Sample</span>
                 </div>
-                <span className="badge badge-sample">Sample</span>
+                <p className="ct" style={{ fontSize: 25 }}>Slow Tide Sound Room</p>
+                <p className="small" style={{ margin: 0 }}>Restorative sound · 6 mi · Thursday 7pm</p>
+                <p className="why-quote" style={{ marginTop: 8 }}>
+                  “You said you can&apos;t switch off after work. They keep evening slots for people coming straight from the office.”
+                </p>
               </div>
               <div className="row" style={{ marginTop: 32 }}>
-                <Link href="/ask" className="btn btn-c">Ask Sheetah</Link>
+                <Link href="/ask" className="btn btn-c">Ask me</Link>
                 <span className="form-note" style={{ margin: 0 }}>Not a crisis service or a doctor. If you need one of those, I&apos;ll say so.</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Featured collections (Michigan first) */}
-        <section aria-labelledby="coll-h" className="wrap section">
-          <div className="row between" style={{ alignItems: "end" }}>
-            <div>
-              <p className="eb">Featured in Michigan · picked by hand</p>
-              <h2 id="coll-h" className="h2" style={{ marginTop: 12 }}>Picked by hand, never bought.</h2>
+        {/* Collections (Michigan first) */}
+        <section aria-labelledby="coll-h" className="sand">
+          <div className="wrap section">
+            <div className="row between" style={{ alignItems: "end" }}>
+              <div>
+                <p className="eb">All hand-built, all mine · Michigan</p>
+                <h2 id="coll-h" className="h2" style={{ marginTop: 12 }}>
+                  {ALL_COLLECTIONS.length} ways in. <em>No algorithm sorted these.</em>
+                </h2>
+              </div>
+              <Link href="/collections" className="btn btn-s">All collections</Link>
             </div>
-            <Link href="/listings" className="btn btn-s">Michigan directory</Link>
-          </div>
-          <div className="grid g3" style={{ marginTop: 40 }}>
-            {COLLECTIONS.map((c, i) => (
-              <article key={c.title} className="card" style={{ overflow: "hidden" }}>
-                <div className={`photo tint-${(i % 3) + 1}`} aria-hidden="true">Collection photo</div>
-                <div className="card-pad stack" style={{ gap: 8 }}>
-                  <div className="row between">
-                    <p className="eb">{c.count}</p>
-                    <span className="badge badge-sample">Sample</span>
-                  </div>
-                  <h3 className="ct">{c.title}</h3>
-                  <p className="small" style={{ margin: 0 }}>{c.line}</p>
-                </div>
-              </article>
-            ))}
+            <div className="tiles" style={{ marginTop: 40 }}>
+              {ALL_COLLECTIONS.map((c) => (
+                <Link key={c.slug} href={`/collections/${c.slug}`} className={`tile ${c.tile}`}>
+                  <GlyphIcon g={c.glyph} size={28} className="glyph" />
+                  <strong>{c.title}</strong>
+                  <span>{c.partners.length} partners · sample</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Membership */}
-        <section id="membership" aria-labelledby="mem-h" className="sand">
+        <section id="membership" aria-labelledby="mem-h">
           <div className="wrap section grid g2" style={{ gap: 48, alignItems: "start" }}>
             <div>
               <p className="eb">Membership</p>
@@ -210,7 +237,8 @@ export default function Home() {
                 Free for everyone. <em>Really.</em>
               </h2>
               <p className="lede">
-                Searching, asking Sheetah, saving your favorites and earning points cost nothing. Sign up to get your own dashboard.
+                Searching, asking me and saving your favorites cost nothing. Make a free account and I&apos;ll remember what you&apos;re
+                into.
               </p>
             </div>
             <div className="grid" style={{ gap: 16 }}>
@@ -221,9 +249,9 @@ export default function Home() {
                 </div>
                 <ul className="tick">
                   <li>Search everything, anywhere in the U.S.</li>
-                  <li>Ask Sheetah, with a reason for every match</li>
+                  <li>Ask me, and get a reason for every match</li>
                   <li>Save your Woobeing Warriors in one place</li>
-                  <li>Points and a free gift from a local shop each month</li>
+                  <li>Points and a free gift from a local shop each month <Tbd k="giveaways">not decided yet</Tbd></li>
                 </ul>
                 <Link href="/member/welcome" className="btn btn-p" style={{ alignSelf: "start", marginTop: 8 }}>See the dashboard</Link>
               </div>
@@ -246,8 +274,8 @@ export default function Home() {
               Made something? <em>Let the right people find you.</em>
             </h2>
             <p className="lede">
-              Your listing is free. Sheetah takes a cut only when something sells through Sheetah: <Tbd k="cutRate">cut rate</Tbd>.
-              Paid tools never buy a higher place.
+              Your listing is free. I take a cut only when something sells through me: <Tbd k="cutRate">cut rate</Tbd>. Paid tools
+              never buy a higher place in my answers.
             </p>
             <div className="grid g4" style={{ marginTop: 40 }}>
               {[
@@ -259,7 +287,7 @@ export default function Home() {
                 <div key={name} className="tier">
                   <p className="eb">{name}</p>
                   <p className="price">{price}</p>
-                  <p style={{ margin: 0, fontSize: 14, color: "var(--lilac)" }}>{line}</p>
+                  <p style={{ margin: 0, fontSize: 14, color: "rgba(250,248,242,.78)" }}>{line}</p>
                 </div>
               ))}
             </div>
@@ -274,8 +302,8 @@ export default function Home() {
         <section aria-labelledby="digest-h" className="wrap section grid g2" style={{ gap: 48, alignItems: "center" }}>
           <div>
             <p className="eb">The weekly digest</p>
-            <h2 id="digest-h" className="h2" style={{ marginTop: 12 }}>Read it, then go.</h2>
-            <p className="lede">One email a week. What&apos;s on near you, and nothing else.</p>
+            <h2 id="digest-h" className="h2" style={{ marginTop: 12 }}>Read it, <em>then go.</em></h2>
+            <p className="lede">One email from me a week. What&apos;s on near you, and nothing else.</p>
           </div>
           <PreviewForm label="Sign up for the weekly digest" done="Thanks. Sign-up isn't connected yet, so nothing was saved.">
             <div className="row" style={{ alignItems: "end" }}>

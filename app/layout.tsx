@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/JsonLd";
+import { TabBar } from "@/components/TabBar";
 import { LAUNCHED, ORGANIZATION, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -25,7 +26,8 @@ export const metadata: Metadata = {
 // Fonts are downloaded at build time and served from the site itself, so a
 // page doesn't wait on Google Fonts. This keeps pages fast on phones, which
 // search engines and voice assistants reward.
-const sans = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+// Inter body, as in the App Designs v1 (Brand Standards v8-2 uses Montserrat; Mary picked the app designs look, Dec 17).
+const sans = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 const serif = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "700", "800", "900"],
@@ -34,7 +36,7 @@ const serif = Playfair_Display({
   display: "swap",
 });
 
-export const viewport: Viewport = { themeColor: "#1E0E3B" };
+export const viewport: Viewport = { themeColor: "#1C0F39" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={[ORGANIZATION, WEBSITE]} />
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <TabBar />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { bundleFor } from "@/lib/sample/catalog";
 import { BundleCard } from "@/components/BundleCard";
@@ -20,6 +20,12 @@ export function AskSheetah() {
   const [when, setWhen] = useState("Any time");
   const [text, setText] = useState("");
   const [asked, setAsked] = useState(false);
+  const [thinking, setThinking] = useState(false);
+  useEffect(() => {
+    if (!thinking) return;
+    const t = setTimeout(() => setThinking(false), 1100);
+    return () => clearTimeout(t);
+  }, [thinking]);
 
   return (
     <div className="stack" style={{ gap: 32 }}>
@@ -37,16 +43,17 @@ export function AskSheetah() {
         onSubmit={(e) => {
           e.preventDefault();
           setAsked(true);
+          setThinking(true);
         }}
         className="stack"
         style={{ gap: 24 }}
       >
         <fieldset>
           <legend>1. How are you feeling?</legend>
-          <div className="chips">
+          <div className="chips ask-chips">
             {FEELINGS.map((f) => (
-              <label key={f} className="check" style={{ borderColor: "rgba(251,247,241,.42)" }}>
-                <input type="radio" name="feeling" value={f} checked={feeling === f} onChange={() => setFeeling(f)} />
+              <label key={f} className={`chip${feeling === f ? " on" : ""}`}>
+                <input type="radio" name="feeling" value={f} checked={feeling === f} onChange={() => setFeeling(f)} className="sr-only" />
                 {f}
               </label>
             ))}
@@ -54,10 +61,10 @@ export function AskSheetah() {
         </fieldset>
         <fieldset>
           <legend>2. When?</legend>
-          <div className="chips">
+          <div className="chips ask-chips">
             {WHEN.map((w) => (
-              <label key={w} className="check" style={{ borderColor: "rgba(251,247,241,.42)" }}>
-                <input type="radio" name="when" value={w} checked={when === w} onChange={() => setWhen(w)} />
+              <label key={w} className={`chip${when === w ? " on" : ""}`}>
+                <input type="radio" name="when" value={w} checked={when === w} onChange={() => setWhen(w)} className="sr-only" />
                 {w}
               </label>
             ))}
@@ -77,26 +84,41 @@ export function AskSheetah() {
           <button type="submit" className="btn btn-c">Match me</button>
           <span className="form-note" style={{ margin: 0 }}>Preview: matching switches on in Michigan first. Nothing you type here is sent or saved.</span>
         </div>
+        <p className="form-note" style={{ margin: 0 }}>
+          If you&apos;re in danger or thinking about ending your life, call or text 988 in the U.S., or 911 in an emergency.
+        </p>
       </form>
 
-      {asked && (
-        <div className="card card-pad" role="status" style={{ color: "var(--ink)" }}>
-          <div className="row between">
-            <p className="eb">A sample match{when !== "Any time" ? ` · ${when.toLowerCase()}` : ""}</p>
+      {asked && thinking && (
+        <p className="thinking" role="status">
+          Reading what you said… <span style={{ opacity: .7 }}>checking what&apos;s near you.</span>
+        </p>
+      )}
+
+      {asked && !thinking && (
+        <div className="card card-pad stack" role="status" style={{ color: "var(--ink)", gap: 6 }}>
+          <p className="small" style={{ margin: 0, fontStyle: "italic" }}>That&apos;s plenty. I can work with that.</p>
+          <div className="row between" style={{ marginTop: 8 }}>
+            <p className="match-rate" style={{ margin: 0 }}>92% match rate</p>
             <span className="badge badge-sample">Sample</span>
           </div>
-          <p className="ct" style={{ marginTop: 8, fontSize: 25 }}>The Long Exhale</p>
-          <p className="small" style={{ margin: "4px 0 0" }}>Restorative sound · 6 mi · evenings</p>
-          <p className="quote" style={{ margin: "12px 0 0" }}>
-            “You said {feeling ? feeling.toLowerCase() : "you need a reset"}. She keeps evening slots for people coming straight from work.”
+          <p className="ct" style={{ fontSize: 25 }}>Slow Tide Sound Room</p>
+          <p className="small" style={{ margin: 0 }}>Restorative sound · 6 mi · {when === "Any time" ? "evenings" : when.toLowerCase()}</p>
+          <p className="why-quote" style={{ marginTop: 8 }}>
+            “You said {feeling ? feeling.toLowerCase() : "you need a reset"}. They keep evening slots for people coming straight from work.”
           </p>
-          <p className="small" style={{ margin: "16px 0 0" }}>
-            Real matches come with the real reason, once Ask Sheetah is live. Meanwhile, <Link href="/search?q=Sound%20bath">search sound baths</Link>.
+          <div className="row" style={{ marginTop: 12 }}>
+            <Link href="/search?q=Sound%20bath" className="btn btn-p btn-sm">See the details</Link>
+            <Link href="/saved" className="btn btn-s btn-sm">Save</Link>
+          </div>
+          <p className="small" style={{ margin: "12px 0 0" }}>
+            Real matches come with the real reason, once I&apos;m live. If nothing nearby fits, I&apos;ll tell you, and offer to look a bit
+            further out. I&apos;d rather send you nothing than send you something wrong.
           </p>
         </div>
       )}
 
-      {asked && (
+      {asked && !thinking && (
         <BundleCard
           bundle={bundleFor("Energy and sound")}
           title="Pair it with"

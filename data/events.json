@@ -7,16 +7,16 @@
       "start": "2026-11-24T19:00:00-05:00",
       "end": "2026-11-24T20:15:00-05:00",
       "venue": {
-        "name": "The Long Exhale",
+        "name": "Slow Tide Sound Room",
         "city": "Royal Oak"
       },
       "organizer": {
-        "name": "The Long Exhale",
-        "url": "https://example.com/the-long-exhale"
+        "name": "Slow Tide Sound Room",
+        "url": "https://example.com/slow-tide-sound-room"
       },
-      "url": "https://example.com/the-long-exhale/events",
+      "url": "https://example.com/slow-tide-sound-room/events",
       "source": {
-        "id": "the-long-exhale",
+        "id": "slow-tide-sound-room",
         "kind": "form",
         "name": "Sent in by the organizer"
       },
@@ -39,12 +39,12 @@
         "city": "Grand Rapids"
       },
       "organizer": {
-        "name": "The Gilded Eye",
-        "url": "https://example.com/the-gilded-eye"
+        "name": "Lantern & Moth",
+        "url": "https://example.com/lantern-and-moth"
       },
-      "url": "https://example.com/the-gilded-eye/events",
+      "url": "https://example.com/lantern-and-moth/events",
       "source": {
-        "id": "the-gilded-eye",
+        "id": "lantern-and-moth",
         "kind": "form",
         "name": "Sent in by the organizer"
       },
@@ -65,16 +65,16 @@
       "start": "2026-12-10T18:30:00-05:00",
       "end": "2026-12-10T20:30:00-05:00",
       "venue": {
-        "name": "Willow & Stone",
+        "name": "Hollow Oak Studio",
         "city": "Ann Arbor"
       },
       "organizer": {
-        "name": "Willow & Stone",
-        "url": "https://example.com/willow-and-stone"
+        "name": "Hollow Oak Studio",
+        "url": "https://example.com/hollow-oak-studio"
       },
-      "url": "https://example.com/willow-and-stone/events",
+      "url": "https://example.com/hollow-oak-studio/events",
       "source": {
-        "id": "willow-and-stone",
+        "id": "hollow-oak-studio",
         "kind": "form",
         "name": "Sent in by the organizer"
       },
@@ -152,16 +152,16 @@
       "start": "2027-01-06T19:00:00-05:00",
       "end": "2027-01-06T21:00:00-05:00",
       "venue": {
-        "name": "Willow & Stone",
+        "name": "Hollow Oak Studio",
         "city": "Ann Arbor"
       },
       "organizer": {
-        "name": "Willow & Stone",
-        "url": "https://example.com/willow-and-stone"
+        "name": "Hollow Oak Studio",
+        "url": "https://example.com/hollow-oak-studio"
       },
-      "url": "https://example.com/willow-and-stone/events",
+      "url": "https://example.com/hollow-oak-studio/events",
       "source": {
-        "id": "willow-and-stone",
+        "id": "hollow-oak-studio",
         "kind": "form",
         "name": "Sent in by the organizer"
       },
@@ -181,16 +181,16 @@
       "start": "2027-01-09T11:00:00-05:00",
       "end": "2027-01-09T13:00:00-05:00",
       "venue": {
-        "name": "Quiet Hour",
+        "name": "Still Water Reiki",
         "city": "Kalamazoo"
       },
       "organizer": {
-        "name": "Quiet Hour",
-        "url": "https://example.com/quiet-hour"
+        "name": "Still Water Reiki",
+        "url": "https://example.com/still-water-reiki"
       },
-      "url": "https://example.com/quiet-hour/events",
+      "url": "https://example.com/still-water-reiki/events",
       "source": {
-        "id": "quiet-hour",
+        "id": "still-water-reiki",
         "kind": "form",
         "name": "Sent in by the organizer"
       },
@@ -212,12 +212,12 @@
       "end": "2027-01-13T20:00:00-05:00",
       "online": true,
       "organizer": {
-        "name": "The Long Exhale",
-        "url": "https://example.com/the-long-exhale"
+        "name": "Slow Tide Sound Room",
+        "url": "https://example.com/slow-tide-sound-room"
       },
-      "url": "https://example.com/the-long-exhale/events",
+      "url": "https://example.com/slow-tide-sound-room/events",
       "source": {
-        "id": "the-long-exhale",
+        "id": "slow-tide-sound-room",
         "kind": "form",
         "name": "Sent in by the organizer"
       },
@@ -237,16 +237,16 @@
       "start": "2027-01-16T18:00:00-05:00",
       "end": "2027-01-16T20:00:00-05:00",
       "venue": {
-        "name": "Ember & Ash",
+        "name": "Thistle & Smoke",
         "city": "Traverse City"
       },
       "organizer": {
-        "name": "Ember & Ash",
-        "url": "https://example.com/ember-and-ash"
+        "name": "Thistle & Smoke",
+        "url": "https://example.com/thistle-and-smoke"
       },
-      "url": "https://example.com/ember-and-ash/events",
+      "url": "https://example.com/thistle-and-smoke/events",
       "source": {
-        "id": "ember-and-ash",
+        "id": "thistle-and-smoke",
         "kind": "form",
         "name": "Sent in by the organizer"
       },
@@ -301,12 +301,12 @@
         "city": "Detroit"
       },
       "organizer": {
-        "name": "Ember & Ash",
-        "url": "https://example.com/ember-and-ash"
+        "name": "Thistle & Smoke",
+        "url": "https://example.com/thistle-and-smoke"
       },
-      "url": "https://example.com/ember-and-ash/events",
+      "url": "https://example.com/thistle-and-smoke/events",
       "source": {
-        "id": "ember-and-ash",
+        "id": "thistle-and-smoke",
         "kind": "form",
         "name": "Sent in by the organizer"
       },

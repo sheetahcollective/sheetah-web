@@ -4,12 +4,12 @@ import type { SearchResult } from "./types";
 // Made-up results that show how search will look. None of these businesses
 // are real; every card on the page is labeled as a sample.
 const NAMES = [
-  ["The Long Exhale", "Studio"],
-  ["Willow & Stone", "Practitioner"],
-  ["The Gilded Eye", "Shop"],
-  ["Ember & Ash", "Shop"],
+  ["Slow Tide Sound Room", "Studio"],
+  ["Hollow Oak Studio", "Practitioner"],
+  ["Lantern & Moth", "Shop"],
+  ["Thistle & Smoke", "Shop"],
   ["Still Point Studio", "Studio"],
-  ["Quiet Hour", "Practitioner"],
+  ["Still Water Reiki", "Practitioner"],
 ] as const;
 
 const BLURBS: Record<string, string> = {

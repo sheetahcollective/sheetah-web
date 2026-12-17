@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Welcome", robots: { index: false, fo
 const STEPS = [
   { n: 1, title: "Search what's near you", line: "Sound baths, reiki, tarot and more. Heart the ones you like.", href: "/search" },
   { n: 2, title: "Find your Woobeing Warriors", line: "Practitioners you'll want on speed dial, all nearby.", href: "/listings" },
-  { n: 3, title: "Ask Sheetah", line: "Tell her how you feel, and she'll match you with the reason.", href: "/ask" },
+  { n: 3, title: "Ask me", line: "Tell me how you feel, and I'll match you with somebody, and tell you why.", href: "/ask" },
 ];
 
 export default function Welcome() {
