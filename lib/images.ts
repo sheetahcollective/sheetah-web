@@ -49,6 +49,10 @@ const BY_SLUG: Record<string, Pic> = {
   qigong: "yoga", massage: "stones", reflexology: "stones", acupuncture: "stones", "craniosacral-therapy": "stones",
   cupping: "stones", herbalist: "herbs", ayurveda: "tea", aromatherapy: "oils", "holistic-nutrition": "tea", doula: "doula",
   "moon-circle": "moon-circle", "womens-circle": "moon-circle", "cacao-ceremony": "cacao", "wellness-retreat": "retreat",
+  "meditation-retreat": "retreat", "yoga-retreat": "retreat", "womens-retreat": "retreat", "day-retreat": "retreat",
+  "retreat-center": "lodging", "wellness-stay": "lodging", "wellness-resort": "lodging", "eco-lodge": "lodging",
+  "crystals-and-stones": "crystals", "tarot-decks": "tarot", candles: "candle", incense: "herbs", "singing-bowl": "sound-bath",
+  "herbal-tea": "tea", journals: "books", "meditation-cushion": "meditation",
   "crystal-shop": "crystals", "metaphysical-shop": "books", "herb-shop": "herbs",
 };
 
@@ -71,7 +75,7 @@ const BY_WORD: [RegExp, Pic][] = [
   [/herb|apothecary|botanic|lavender|sachet|palo santo|\bsage\b|smudge|incense/i, "herbs"],
   [/reiki|energy|healing touch/i, "energy"],
   [/chakra/i, "chakra"],
-  [/meditat|nidra|\bsits?\b|mindful/i, "meditation"],
+  [/meditat|cushion|zafu|nidra|\bsits?\b|mindful/i, "meditation"],
   [/yoga|qigong|tai chi|flow|movement/i, "yoga"],
   [/massage|reflexolog|acupunct|craniosacral|cupping|\bspa\b|bodywork|eye pillow/i, "stones"],
   [/doula|birth|postpartum/i, "doula"],
@@ -84,6 +88,7 @@ const BY_WORD: [RegExp, Pic][] = [
 const BY_GROUP: Record<string, Pic> = {
   "Energy and sound": "sound-bath", "Spiritual and intuitive": "tarot", "Movement and mindfulness": "yoga",
   "Body therapies": "stones", "Holistic health": "herbs", "Circles and ceremony": "moon-circle", Shops: "crystals",
+  Retreats: "retreat", Lodging: "lodging", Products: "products",
 };
 
 /** Best picture for any mix of slugs, names, lines or group names. First hit wins. */

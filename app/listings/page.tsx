@@ -1,3 +1,4 @@
+import { Pic } from "@/components/Pic";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
@@ -56,6 +57,7 @@ export default async function ListingsPage({ searchParams }: Props) {
               const k = keywordBySlug(p.practices[0]);
               return (
                 <article key={p.id} className="card card-pad stack" style={{ gap: 8 }}>
+                  <Pic hints={p.kind === "Shop" ? [p.why, p.name, p.kind] : [p.kind, p.name, p.why]} className="photo" style={{ borderRadius: 10, marginBottom: 4 }} />
                   <p className="eb">{EXTRA_LABEL(p.kind, !!p.ships?.length)}</p>
                   <h3 className="ct" style={{ margin: 0 }}>{p.name}</h3>
                   <p className="small" style={{ margin: 0 }}>{p.city}, MI · {p.why}</p>
