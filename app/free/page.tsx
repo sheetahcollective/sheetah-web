@@ -8,69 +8,75 @@ import { Art, type Glyph } from "@/components/Art";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  ...pageMeta({ title: "Free this month", description: "Things Michigan shops are giving away this month.", path: "/free" }),
+  ...pageMeta({ title: "Free this month, for members", description: "Make a free Sheetah account to see what shops near you are giving away this month.", path: "/free" }),
   robots: { index: false, follow: true },
 };
 
-// Invented shops and offers, for the preview only.
-const OFFERS: { title: string; from: string; left: string; gone?: boolean; g: Glyph; tint: string }[] = [
-  { title: "A tarot pull with your coffee", from: "Morning Star Tarot · 2 mi", left: "8 left", g: "star", tint: "tint-1" },
-  { title: "Tumbled rose quartz", from: "Fern & Flint · 9 mi", left: "12 left", g: "eye", tint: "tint-2" },
-  { title: "A cup of ceremonial cacao", from: "The Velvet Hour · 5 mi", left: "5 left", g: "sun", tint: "tint-3" },
-  { title: "Lavender sleep sachet", from: "Copper Kettle Herbs · 5 mi", left: "Gone", gone: true, g: "leaf", tint: "tint-1" },
-  { title: "Ten minutes in the sound room", from: "Slow Tide Sound Room · 6 mi", left: "3 left", g: "wave", tint: "tint-2" },
+// Blurred teaser cards. Invented, and hidden from screen readers.
+const TEASE: { g: Glyph; tint: string; w: string }[] = [
+  { g: "star", tint: "tint-1", w: "78%" },
+  { g: "eye", tint: "tint-2", w: "62%" },
+  { g: "sun", tint: "tint-3", w: "70%" },
 ];
 
-export default function FreePage() {
+const STEPS = [
+  { n: "1", t: "Make your free account.", s: "First name and email. No card, no catch." },
+  { n: "2", t: "Peek at this month's freebies.", s: "Little things shops near you set aside for new faces." },
+  { n: "3", t: "Pick one and go say hi.", s: "Collected in person, from a real human." },
+];
+
+export default function FreeGatePage() {
   return (
     <>
-      <SampleNotice>These offers, shops and the code below are samples I made up. Nothing here can be claimed yet.</SampleNotice>
+      <SampleNotice>The freebies behind this page are samples I made up, and accounts can&apos;t be saved yet.</SampleNotice>
       <SiteHeader />
       <main id="main" className="wrap section-tight" style={{ maxWidth: 820 }}>
-        <p className="eb">Free this month · by the 31st</p>
+        <p className="eb">Free this month · members only</p>
         <h1 className="h2" style={{ marginTop: 12 }}>
-          Five free <em>things.</em>
+          Ooh, babe. The good stuff is <em>for members.</em>
         </h1>
         <p className="lede">
-          Shops near you put these aside for people who&apos;ve never been in. One each, collected in person, from a real human.
+          Shops near you are giving a little something away this month. Make a free Sheetah account and it&apos;s all yours to see. Takes a
+          minute, costs nothing.
         </p>
-        <p style={{ margin: "16px 0 0" }}>
-          <Tbd k="giveaways">monthly free things and claim codes</Tbd>
+        <p style={{ margin: "12px 0 0" }}>
+          <Tbd k="giveaways">monthly free things</Tbd>
         </p>
 
-        <div className="lime-card" style={{ marginTop: 32 }} aria-label="A sample claimed offer">
-          <p className="eb">Claimed · sample</p>
-          <p className="ct">A tarot pull with your coffee</p>
-          <p style={{ margin: 0, fontSize: 14 }}>Morning Star Tarot · 2 mi · by Dec 31</p>
-          <div style={{ marginTop: 12, padding: "14px 16px", background: "rgba(255,255,255,.55)", borderRadius: 12 }}>
-            <p className="eb">Show this at the counter</p>
-            <p style={{ margin: "4px 0 0", fontFamily: "var(--serif)", fontWeight: 700, fontSize: 30, letterSpacing: ".08em" }}>SH·0000</p>
+        <div className="free-gate" style={{ marginTop: 28 }}>
+          <ul className="free-tease" aria-hidden="true">
+            {TEASE.map((t) => (
+              <li key={t.g}>
+                <Art g={t.g} tint={t.tint} className="thumb" />
+                <span className="free-bar" style={{ width: t.w }} />
+                <span className="free-bar short" />
+              </li>
+            ))}
+          </ul>
+          <div className="lime-card free-lock">
+            <p className="eb">Hush hush</p>
+            <p className="ct">Join free to unlock this month&apos;s freebies.</p>
+            <div className="row" style={{ gap: 12, flexWrap: "wrap", marginTop: 8 }}>
+              <Link href="/join?from=free" className="btn btn-p">Make my free account</Link>
+              <Link href="/member/free" className="free-signin">Already a member? Sign in</Link>
+            </div>
           </div>
-          <p style={{ margin: "8px 0 0", fontSize: 14 }}>Say hello while you&apos;re there. They chose this one themselves.</p>
         </div>
 
-        <ul className="rows" style={{ marginTop: 32 }}>
-          {OFFERS.map((o) => (
-            <li key={o.title}>
-              <div className="row-item">
-                <Art g={o.g} tint={o.tint} className="thumb" hints={[o.title]} />
-                <div style={{ minWidth: 0 }}>
-                  <p className="t" style={o.gone ? { color: "var(--muted)" } : undefined}>{o.title}</p>
-                  <p className="s">{o.from} · {o.left}</p>
-                </div>
-                {o.gone ? (
-                  <span className="small" style={{ fontWeight: 600 }}>Gone</span>
-                ) : (
-                  <button type="button" className="btn btn-sm btn-s" aria-disabled="true" title="Preview: claiming isn't switched on">
-                    Claim
-                  </button>
-                )}
+        <ol className="free-steps">
+          {STEPS.map((s) => (
+            <li key={s.n}>
+              <span className="free-n" aria-hidden="true">{s.n}</span>
+              <div>
+                <p className="t">{s.t}</p>
+                <p className="s">{s.s}</p>
               </div>
             </li>
           ))}
-        </ul>
-        <p className="small" style={{ marginTop: 16 }}>
-          Preview: claiming switches on with sign-in. Want to give something away? <Link href="/partners">Partners can add one here.</Link>
+        </ol>
+
+        <p className="small" style={{ marginTop: 24 }}>
+          Run a shop and want to give something away? <Link href="/partners">Partners can add one here.</Link>
         </p>
       </main>
       <SiteFooter />

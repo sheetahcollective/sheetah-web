@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SampleNotice } from "@/components/SampleNotice";
 import { SearchForm } from "@/components/SearchForm";
 import { LocationBar } from "@/components/LocationBar";
+import { TypingAskInput } from "@/components/TypingAskInput";
 import { PreviewForm } from "@/components/PreviewForm";
 import { Tbd } from "@/components/Tbd";
 import { keywordBySlug } from "@/lib/keywords";
@@ -72,7 +73,7 @@ export default function Home() {
               <form action="/ask" method="get" className="hero-form" aria-label="Tell Sheetah how you feel">
                 <label style={{ flex: "1 1 260px", minWidth: 0 }}>
                   <span className="sr-only">How are you feeling?</span>
-                  <input type="text" name="say" placeholder="Wired, tired, can't switch off…" autoComplete="off" />
+                  <TypingAskInput name="say" />
                 </label>
                 <button type="submit" className="btn btn-c">Match me</button>
               </form>

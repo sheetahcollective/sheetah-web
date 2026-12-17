@@ -16,7 +16,10 @@ const PERKS = [
   "Points on every booking, and monthly freebies",
 ];
 
-export default function JoinPage() {
+type Props = { searchParams: Promise<{ from?: string }> };
+
+export default async function JoinPage({ searchParams }: Props) {
+  const { from } = await searchParams;
   return (
     <>
       <SiteHeader />
@@ -25,6 +28,9 @@ export default function JoinPage() {
           <div className="stack" style={{ gap: 16 }}>
             <p className="eb">Free, no card</p>
             <h1 className="h2" style={{ margin: 0 }}>Make Sheetah yours, gorgeous soul.</h1>
+            {from === "free" && (
+              <p className="lime-note">One quick account, then this month&apos;s freebies are yours to see.</p>
+            )}
             <ul className="ls tick">
               {PERKS.map((p) => (
                 <li key={p}>{p}</li>
