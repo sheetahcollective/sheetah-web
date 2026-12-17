@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Pic } from "@/components/Pic";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
@@ -28,12 +29,15 @@ export default function LibraryIndex() {
         {TOPICS.length === 0 ? (
           <p>The first topics are on their way.</p>
         ) : (
-          <ul className="ls" style={{ marginTop: 32 }}>
+          <ul className="ls thumb-list" style={{ marginTop: 32 }}>
             {TOPICS.map((t) => (
               <li key={t.topic}>
                 <Link href={t.path}>
-                  {t.title}
-                  <span className="small">{t.reviewed ? t.description : "Draft"}</span>
+                  <Pic hints={[t.topic, t.title]} alt="" sizes="64px" />
+                  <span className="tl">
+                    {t.title}
+                    <span className="small">{t.reviewed ? t.description : "Draft"}</span>
+                  </span>
                 </Link>
               </li>
             ))}

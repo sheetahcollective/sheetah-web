@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Pic } from "@/components/Pic";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -46,6 +47,10 @@ export default async function ListingPage({ params }: Props) {
         <p className="small"><Link href="/listings">← Michigan directory</Link></p>
         <div className="grid g2" style={{ alignItems: "start", marginTop: 16 }}>
           <div className="stack">
+            <figure style={{ margin: 0 }}>
+              <Pic hints={[l.category, l.name]} alt="" eager className="photo" style={{ borderRadius: 16, aspectRatio: "16 / 9" }} />
+              <figcaption className="photo-note">A stock photo, not {l.name}. They can add their own photos once they claim this listing.</figcaption>
+            </figure>
             <p className="eb">{l.category}</p>
             <h1 className="h2">{l.name}</h1>
             <p className="lede" style={{ marginTop: 8 }}>{place(l.city)}</p>
@@ -67,11 +72,17 @@ export default async function ListingPage({ params }: Props) {
         {nearby.length > 0 && (
           <section aria-labelledby="near-h" style={{ marginTop: 56 }}>
             <h2 id="near-h" className="ct">More in {l.city}</h2>
-            <ul className="ls" style={{ marginTop: 16 }}>
+            <ul className="ls thumb-list" style={{ marginTop: 16 }}>
               {nearby.map((o) => (
-                <li key={o.id}><Link href={`/listings/${o.id}`}>{o.name}<span className="small">{o.category}</span></Link></li>
+                <li key={o.id}>
+                  <Link href={`/listings/${o.id}`}>
+                    <Pic hints={[o.category, o.name]} alt="" sizes="64px" />
+                    <span className="tl">{o.name}<span className="small">{o.category}</span></span>
+                  </Link>
+                </li>
               ))}
             </ul>
+            <p className="photo-note">Stock photos, picked by kind of place, until each one adds its own.</p>
           </section>
         )}
       </main>

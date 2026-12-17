@@ -7,6 +7,7 @@ import { BundleCard } from "@/components/BundleCard";
 import { CrystalRating } from "@/components/CrystalRating";
 import { LocationBar } from "@/components/LocationBar";
 import { Waitlist } from "@/components/Waitlist";
+import { Pic } from "@/components/Pic";
 import { addToCart, useCart } from "@/lib/cart";
 import { usePlace } from "@/lib/usePlace";
 import { inMichigan } from "@/lib/place";
@@ -227,12 +228,15 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
                 <h3 id="ask-events-h" className="ct" style={{ margin: 0 }}>Coming up in Michigan</h3>
                 {localEvents.some((e) => e.sample) && <span className="badge badge-sample">Sample</span>}
               </div>
-              <ul className="ls" style={{ marginTop: 12 }}>
+              <ul className="ls thumb-list" style={{ marginTop: 12 }}>
                 {localEvents.map((e) => (
                   <li key={e.id}>
                     <Link href={`/events/${e.id}`}>
-                      {e.title}
-                      <span className="small">{e.when} · {e.where}</span>
+                      <Pic hints={[e.title, e.group]} alt="" sizes="64px" />
+                      <span className="tl">
+                        {e.title}
+                        <span className="small">{e.when} · {e.where}</span>
+                      </span>
                     </Link>
                   </li>
                 ))}
@@ -286,7 +290,9 @@ function PartnerCard({ m, rate, said, when, keyword }: { m: PartnerMatch; rate: 
   const booked = lines.some((l) => l.id === m.experienceId);
   const p = m.partner;
   return (
-    <article className="card card-pad stack match-card" style={{ color: "var(--ink)", gap: 6 }} aria-label={p.name}>
+    <article className="card card-pad match-card has-pic" style={{ color: "var(--ink)" }} aria-label={p.name}>
+      <Pic hints={item ? [item.name, keyword, ...item.groups] : [keyword, p.name]} sizes="(max-width: 640px) 100vw, 220px" />
+      <div className="match-main">
       <div className="row between" style={{ gap: 8 }}>
         <p className="match-rate" style={{ margin: 0 }}>{rate}% match rate</p>
         <span className="row" style={{ gap: 6 }}>
@@ -315,6 +321,7 @@ function PartnerCard({ m, rate, said, when, keyword }: { m: PartnerMatch; rate: 
         )}
         <Link href="/saved" className="btn btn-s btn-sm">Save</Link>
       </div>
+      </div>
     </article>
   );
 }
@@ -323,7 +330,9 @@ function ProductCard({ item, rate, said, first }: { item: CatalogItem; rate: num
   const lines = useCart();
   const inCart = lines.some((l) => l.id === item.id);
   return (
-    <article className="card card-pad stack match-card" style={{ color: "var(--ink)", gap: 6 }} aria-label={item.name}>
+    <article className="card card-pad match-card has-pic" style={{ color: "var(--ink)" }} aria-label={item.name}>
+      <Pic hints={[item.name, item.detail, ...item.groups]} sizes="(max-width: 640px) 100vw, 220px" />
+      <div className="match-main">
       <div className="row between" style={{ gap: 8 }}>
         <p className="match-rate" style={{ margin: 0 }}>{rate}% match rate</p>
         <span className="row" style={{ gap: 6 }}>
@@ -346,6 +355,7 @@ function ProductCard({ item, rate, said, first }: { item: CatalogItem; rate: num
           {inCart ? "In your cart" : `Add to cart · ${money(item.price)}`}
         </button>
         <Link href="/saved" className="btn btn-s btn-sm">Save</Link>
+      </div>
       </div>
     </article>
   );
