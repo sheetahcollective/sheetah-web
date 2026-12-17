@@ -73,7 +73,7 @@ const px = (id: number, w: number) =>
  * address. Browsers that block or stall on other sites' images still get the photo.
  * Widths must be ones Next allows (384, 640, 828, 1200).
  */
-const viaSite = (id: number, w: number) => `/_next/image?url=${encodeURIComponent(px(id, 1200))}&w=${w}&q=70`;
+const viaSite = (id: number, w: number) => `/_next/image?url=${encodeURIComponent(px(id, 1200))}&w=${w}&q=75`;
 
 /** The photo, cropped to 4:3. */
 export function picSrc(p: Pic) {
