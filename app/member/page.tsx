@@ -215,6 +215,7 @@ export default function MemberDashboard() {
               </article>
             ))}
           </div>
+          <p style={{ marginTop: 20 }}><Link href="/member/free">See all of this month&apos;s freebies →</Link></p>
           <p className="form-note">Preview: picking a freebie switches on with sign-in.</p>
         </section>
       </main>
