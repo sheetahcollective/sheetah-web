@@ -144,3 +144,9 @@ export function picFor(...hints: (string | undefined | null)[]): Pic {
   for (const h of hs) if (BY_GROUP[h]) return BY_GROUP[h];
   return "products";
 }
+
+/** A photo for each collection tile, picked so the home page doesn't repeat the event photos. */
+export const COLLECTION_PIC: Record<string, Pic> = {
+  "cant-sleep": "tea", "never-tried": "guide", "worth-the-drive": "lodging",
+  "moon-things": "candle", "a-gift": "products", "breathe-out": "sound-bath",
+};

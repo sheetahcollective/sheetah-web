@@ -5,13 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SampleNotice } from "@/components/SampleNotice";
 import { GlyphIcon } from "@/components/Art";
 import { Pic } from "@/components/Pic";
-import type { Pic as PicName } from "@/lib/images";
-
-// A photo for each collection tile (Dec 17: every list gets pictures).
-const TILE_PIC: Record<string, PicName> = {
-  "cant-sleep": "meditation", "never-tried": "guide", "worth-the-drive": "retreat",
-  "moon-things": "moon-circle", "a-gift": "products", "breathe-out": "breathwork",
-};
+import { COLLECTION_PIC } from "@/lib/images";
 import { COLLECTIONS } from "@/lib/sample/collections";
 import { pageMeta } from "@/lib/seo";
 
@@ -34,7 +28,7 @@ export default function CollectionsPage() {
         <div className="tiles" style={{ marginTop: 32 }}>
           {COLLECTIONS.map((c) => (
             <Link key={c.slug} href={`/collections/${c.slug}`} className={`tile tile-pic ${c.tile}`}>
-              <Pic pic={TILE_PIC[c.slug]} hints={[c.title]} alt="" sizes="(max-width: 700px) 100vw, 300px" />
+              <Pic pic={COLLECTION_PIC[c.slug]} hints={[c.title]} alt="" sizes="(max-width: 700px) 100vw, 300px" />
               <span className="tile-text">
                 <strong>{c.title}</strong>
                 <span>{c.partners.length} partners</span>

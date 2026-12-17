@@ -12,7 +12,8 @@ import { keywordBySlug } from "@/lib/keywords";
 import { Faq } from "@/components/Faq";
 import { HOME_FAQ } from "@/lib/faqs";
 import { Art, GlyphIcon, type Glyph } from "@/components/Art";
-import type { Pic as PicName } from "@/lib/images";
+import { COLLECTION_PIC, type Pic as PicName } from "@/lib/images";
+import { Pic } from "@/components/Pic";
 import { EventCard } from "@/components/events/EventCard";
 import { upcomingEvents } from "@/lib/events";
 import { COLLECTIONS as ALL_COLLECTIONS } from "@/lib/sample/collections";
@@ -173,10 +174,13 @@ export default function Home() {
             </div>
             <div className="tiles" style={{ marginTop: 40 }}>
               {ALL_COLLECTIONS.map((c) => (
-                <Link key={c.slug} href={`/collections/${c.slug}`} className={`tile ${c.tile}`}>
+                <Link key={c.slug} href={`/collections/${c.slug}`} className={`tile tile-pic ${c.tile}`}>
+                  <Pic pic={COLLECTION_PIC[c.slug]} hints={[c.title]} alt="" sizes="(max-width: 700px) 100vw, 300px" />
+                  <span className="tile-text">
+                    <strong>{c.title}</strong>
+                    <span>{c.partners.length} partners · sample</span>
+                  </span>
                   <GlyphIcon g={c.glyph} size={28} className="glyph" />
-                  <strong>{c.title}</strong>
-                  <span>{c.partners.length} partners · sample</span>
                 </Link>
               ))}
             </div>
