@@ -41,15 +41,7 @@ export default function AskPage() {
               <Image src="/brand/sheetah.jpg" alt="" width={56} height={56} className="ask-avatar" />
               <p className="eb">Ask Sheetah · free, always · anywhere in the U.S.</p>
             </div>
-            <h1 className="h2">
-              Alright, babe. <em>What do you need?</em>
-            </h1>
-            <p className="lede" style={{ marginBottom: 40 }}>
-              You don&apos;t have to know what it&apos;s called. Pick a door, answer two questions, and I&apos;ll match you with somebody
-              who fits, near you or online, and tell you why. Every time. In Michigan, I&apos;ve checked them myself.
-            </p>
             <AskSheetah events={events} />
-            <p className="form-note" style={{ marginTop: 40 }}>I&apos;m not a crisis service or a doctor.</p>
           </div>
         </div>
       </main>

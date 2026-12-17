@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CareNote } from "./CareNote";
 
 export function DashFooter({ who, links }: { who: string; links: { href: string; label: string }[] }) {
   return (
@@ -11,6 +12,9 @@ export function DashFooter({ who, links }: { who: string; links: { href: string;
           ))}
         </p>
         <p className="small" style={{ margin: 0 }}>© 2026 Sheetah Collective.</p>
+      </div>
+      <div className="wrap" style={{ paddingBottom: 24 }}>
+        <CareNote tone="light" />
       </div>
     </footer>
   );

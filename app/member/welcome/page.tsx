@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MemberHeader } from "@/components/MemberHeader";
+import { DashFooter } from "@/components/DashFooter";
 import { MEMBER } from "@/lib/sample/member";
 
 // Signed-in and form pages stay out of search, even after launch.
@@ -36,6 +37,7 @@ export default function Welcome() {
         </ol>
         <p style={{ marginTop: 32 }}><Link href="/member">Skip for now</Link> <span className="small">You can do these later from your dashboard.</span></p>
       </main>
+      <DashFooter who={MEMBER.first} links={[{ href: "/member", label: "Dashboard" }, { href: "/", label: "Sign out" }]} />
     </>
   );
 }

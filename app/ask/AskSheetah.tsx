@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { bundleFor, itemById, money } from "@/lib/sample/catalog";
 import { BundleCard } from "@/components/BundleCard";
@@ -31,6 +31,16 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
   const [text, setText] = useState("");
   const [asked, setAsked] = useState(false);
   const [thinking, setThinking] = useState(false);
+  const [fromHome, setFromHome] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const wordsRef = useRef<HTMLInputElement>(null);
+  // "Change my words": open the full form and put the cursor in her words
+  useEffect(() => {
+    if (!editing) return;
+    const el = wordsRef.current;
+    el?.scrollIntoView({ block: "center" });
+    el?.focus({ preventScroll: true });
+  }, [editing]);
   const { place, ready } = usePlace();
 
   // Dec 17: the home page's ask box sends ?say=…; start the match with it
@@ -38,6 +48,7 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
     const say = new URLSearchParams(window.location.search).get("say");
     if (say) {
       setText(say.slice(0, 200));
+      setFromHome(true);
       setAsked(true);
       setThinking(true);
     }
@@ -59,8 +70,32 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
     products: bundleFor(keyword.group).products,
   };
 
-  return (
-    <div className="stack" style={{ gap: 32 }}>
+  const defaultIntro = (
+    <div>
+      <h1 className="h2">
+        Alright, babe. <em>What do you need?</em>
+      </h1>
+      <p className="lede" style={{ marginBottom: 8 }}>
+        You don&apos;t have to know what it&apos;s called. Pick a door, answer two questions, and I&apos;ll match you with somebody
+        who fits, near you or online, and tell you why. Every time. In Michigan, I&apos;ve checked them myself.
+      </p>
+    </div>
+  );
+
+  // Words that mean someone may be in danger. Then the only thing that matters is getting them to a person now.
+  const danger = /suicid|kill myself|\bend (it all|my life)|want to die|don'?t want to (live|be here)|self.?harm|hurt myself|overdose/i.test(text);
+  const dangerCard = (
+    <div className="card card-pad stack" role="alert" style={{ color: "var(--ink)", gap: 8 }}>
+      <p className="ct" style={{ fontSize: 22, margin: 0 }}>I&apos;m really glad you said something, babe.</p>
+      <p style={{ margin: 0 }}>
+        This is bigger than a match, and you deserve a real person right now. <strong>Call or text 988</strong> in the U.S. to reach the
+        Suicide and Crisis Lifeline, any time. If you&apos;re in danger right now, call <strong>911</strong>.
+      </p>
+    </div>
+  );
+
+  const askForm = (
+    <>
       <div className="grid g3" style={{ gap: 16 }} role="group" aria-label="Pick a door">
         {DOORS.map((d) => (
           <button key={d.id} type="button" className="door" aria-pressed={door === d.id} onClick={() => setDoor(d.id)}>
@@ -109,6 +144,7 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
         <label style={{ borderTop: "1px solid rgba(251,247,241,.42)", borderBottom: "1px solid rgba(251,247,241,.42)", padding: "16px 0" }}>
           <span className="sr-only">Anything else?</span>
           <input
+            ref={wordsRef}
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -124,14 +160,19 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
           If you&apos;re in danger or thinking about ending your life, call or text 988 in the U.S., or 911 in an emergency.
         </p>
       </form>
+    </>
+  );
 
+  const results = (
+    <>
       {asked && thinking && (
         <p className="thinking" role="status">
           Reading what you said… <span style={{ opacity: .7 }}>checking what&apos;s near you.</span>
         </p>
       )}
 
-      {asked && !thinking && (
+      {asked && !thinking && danger && dangerCard}
+      {asked && !thinking && !danger && (
         <div className="stack" role="status" style={{ gap: 20 }}>
           <p style={{ margin: 0, fontStyle: "italic" }}>
             That&apos;s plenty. I can work with that.{" "}
@@ -192,6 +233,39 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
           {plan.waitlist && <Waitlist where={place?.label ?? ""} />}
         </div>
       )}
+    </>
+  );
+
+  // Dec 17 (Mary): Match me on the home page lands here. Show her words and the
+  // matches first, with a plain way back home and a way to change her words.
+  if (fromHome && !editing) {
+    return (
+      <div className="stack" style={{ gap: 24 }}>
+        <Link href="/" className="back-link">← Back to home</Link>
+        <h1 className="h2" style={{ margin: 0 }}>
+          {danger ? <>I hear you.</> : <>Here&apos;s who I&apos;d send you to, <em>babe.</em></>}
+        </h1>
+        <div className="ask-return">
+          <p className="ask-said">
+            You said <em>“{text || "…"}”</em>{" "}
+            <button type="button" className="link-btn" onClick={() => setEditing(true)}>Change my words</button>
+          </p>
+          <div className="ask-where"><LocationBar tone="dark" /></div>
+        </div>
+        {results}
+        {!danger && <p className="form-note" style={{ margin: 0 }}>
+          Want more say in it? <button type="button" className="link-btn" onClick={() => setEditing(true)}>Answer a few questions</button> and I&apos;ll fine-tune your matches.
+        </p>}
+      </div>
+    );
+  }
+
+  return (
+    <div className="stack" style={{ gap: 32 }}>
+      {fromHome && <Link href="/" className="back-link">← Back to home</Link>}
+      {defaultIntro}
+      {askForm}
+      {results}
     </div>
   );
 }
