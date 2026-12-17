@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CareNote } from "./CareNote";
 
 export function SiteFooter() {
   return (
@@ -42,9 +43,8 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
-        <p className="small" style={{ marginTop: 48, color: "rgba(250,248,242,.7)" }}>
-          I suggest people, places and products. I&apos;m not a medical, mental health or crisis service. © 2026 Sheetah Collective.
-        </p>
+        <CareNote />
+        <p className="small" style={{ marginTop: 12, color: "rgba(250,248,242,.7)" }}>© 2026 Sheetah Collective.</p>
       </div>
     </footer>
   );

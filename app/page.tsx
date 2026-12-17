@@ -79,7 +79,7 @@ export default function Home() {
                 <Link href="#wander" className="chip">Just browsing</Link>
               </div>
               <p className="form-note hero-note">
-                Free, no account needed. Not a crisis service or a doctor: if you&apos;re in danger, call or text 988, or 911 in an emergency.
+                Free, no account needed.
               </p>
             </div>
             <figure className="hero-figure">
