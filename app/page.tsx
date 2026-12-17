@@ -7,7 +7,7 @@ import { SampleNotice } from "@/components/SampleNotice";
 import { SearchForm } from "@/components/SearchForm";
 import { PreviewForm } from "@/components/PreviewForm";
 import { Tbd } from "@/components/Tbd";
-import { keywordBySlug, POPULAR } from "@/lib/keywords";
+import { keywordBySlug } from "@/lib/keywords";
 import { Faq } from "@/components/Faq";
 import { HOME_FAQ } from "@/lib/faqs";
 import { Art, GlyphIcon, type Glyph } from "@/components/Art";
@@ -53,61 +53,50 @@ export default function Home() {
       </SampleNotice>
       <SiteHeader />
       <main id="main">
-        {/* Hero and search */}
-        <section aria-labelledby="hero-h" className="wrap section grid g2" style={{ gap: 64, alignItems: "center" }}>
-          <div style={{ minWidth: 0 }}>
-            <p className="eb" style={{ marginBottom: 24 }}>Search anywhere in the U.S. · free, always</p>
-            <h1 id="hero-h" className="h1">
-              Every bit of woo nearby, <em>in one search.</em>
-            </h1>
-            <p className="lede">
-              Sound baths, reiki, tarot, moon circles, crystals, and the people who make them. Search it like you&apos;d search
-              anything, or tell me how you feel and I&apos;ll pick for you.
-            </p>
-            <div style={{ marginTop: 40 }}>
-              <SearchForm />
-            </div>
-            <div className="chips" style={{ marginTop: 24 }}>
-              <span className="small" style={{ fontWeight: 600, marginRight: 4 }}>Popular</span>
-              {POPULAR.map((slug) => {
-                const k = keywordBySlug(slug)!;
-                return (
-                  <Link key={slug} href={`/search?q=${encodeURIComponent(k.label)}`} className="chip">
-                    {k.label}
-                  </Link>
-                );
-              })}
-            </div>
-            <Link href="/ask" className="row" style={{ marginTop: 32, textDecoration: "none", color: "var(--ink)" }}>
-              <Image src="/brand/eye.png" alt="" width={26} height={28} />
-              <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: 20 }}>Not sure what to type? <em style={{ color: "var(--pink)", whiteSpace: "nowrap" }}>Just tell me.&nbsp;<span aria-hidden="true" style={{ color: "var(--plum)", fontStyle: "normal" }}>→</span></em></span>
-            </Link>
-          </div>
-
-          <div aria-label="Sample search results" className="card" style={{ boxShadow: "0 14px 40px rgba(11,8,38,.18)", overflow: "hidden", minWidth: 0 }}>
-            <div style={{ padding: "24px 24px 8px" }}>
-              <p className="eb">Sample · you searched sound bath</p>
-              <p className="small" style={{ margin: "8px 0 0" }}>Ranked by fit, never by who paid.</p>
-            </div>
-            {[
-              { kind: "Studio · evenings", name: "Slow Tide Sound Room", line: "Sound bath for sleep · 6 mi", tint: "tint-1", g: "wave" as Glyph },
-              { kind: "Practitioner · one-to-one", name: "Hollow Oak Studio", line: "Sound healing · 4 mi", tint: "tint-2", g: "moon" as Glyph },
-              { kind: "Shop · workshops", name: "Lantern & Moth", line: "Crystal bowls and readings · 6 mi", tint: "tint-3", g: "eye" as Glyph },
-            ].map((r) => (
-              <div key={r.name} className="result" style={{ borderTop: "1px solid var(--line)" }}>
-                <Art g={r.g} tint={r.tint} style={{ aspectRatio: "1", borderRadius: 12 }} />
-                <div style={{ minWidth: 0 }}>
-                  <p className="eb" style={{ fontSize: 9.5 }}>{r.kind}</p>
-                  <p className="ct">{r.name}</p>
-                  <p className="small" style={{ margin: 0 }}>{r.line}</p>
-                </div>
-                <span className="badge badge-sample">Sample</span>
+        {/* Hero: Sheetah first, one ask (Dec 17: Mary asked for a calm, less wordy top like the PDF's Ask screen) */}
+        <section aria-labelledby="hero-h" className="dark starfield hero-ask">
+          <div className="wrap hero-ask-grid">
+            <div style={{ minWidth: 0 }}>
+              <Image src="/brand/sheetah.jpg" alt="" width={64} height={64} className="ask-avatar" priority />
+              <p className="eb hero-eb">Ask Sheetah · matching starts in Michigan</p>
+              <h1 id="hero-h" className="h1 hero-h">
+                I&apos;m here for you, babe. <em>How can I help?</em>
+              </h1>
+              <p className="hero-sub">Say it however it comes out. Messy counts.</p>
+              <form action="/ask" method="get" className="hero-form" aria-label="Tell Sheetah how you feel">
+                <label style={{ flex: "1 1 260px", minWidth: 0 }}>
+                  <span className="sr-only">How are you feeling?</span>
+                  <input type="text" name="say" placeholder="Wired, tired, can't switch off…" autoComplete="off" />
+                </label>
+                <button type="submit" className="btn btn-c">Match me</button>
+              </form>
+              <div className="chips hero-chips">
+                <Link href="/ask" className="chip">I have no idea</Link>
+                <Link href="/ask?say=For%20the%20stress" className="chip">For the stress</Link>
+                <Link href="/ask?say=Can%27t%20sleep" className="chip">Can&apos;t sleep</Link>
+                <Link href="#wander" className="chip">Just browsing</Link>
               </div>
-            ))}
-            <p className="small" style={{ margin: 0, padding: "16px 24px 24px", borderTop: "1px solid var(--line)" }}>
-              Real results arrive once the search provider is switched on.
-            </p>
+              <p className="form-note hero-note">
+                Free, no account needed. Not a crisis service or a doctor: if you&apos;re in danger, call or text 988, or 911 in an emergency.
+              </p>
+            </div>
+            <figure className="hero-figure">
+              <Image
+                src="/brand/sheetah.jpg"
+                alt="Sheetah, a cheetah in a jewelled turban, looking straight at you"
+                width={620}
+                height={930}
+                priority
+                sizes="(min-width: 900px) 40vw, 0px"
+              />
+            </figure>
           </div>
+        </section>
+
+        {/* Search: still nationwide, now a quiet bar under the ask */}
+        <section aria-labelledby="search-h" className="wrap" style={{ paddingTop: 40, paddingBottom: 40 }}>
+          <h2 id="search-h" className="eb" style={{ marginBottom: 14 }}>Or search anything, anywhere in the U.S.</h2>
+          <SearchForm compact />
         </section>
 
         {/* Free this month: the page's one lime moment */}
@@ -160,46 +149,6 @@ export default function Home() {
                   </ul>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Ask Sheetah */}
-        <section id="ask" aria-labelledby="ask-h" className="dark starfield">
-          <div className="wrap section grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: 64, alignItems: "center" }}>
-            <figure className="ask-figure" style={{ position: "static" }}>
-              <Image
-                src="/brand/sheetah.jpg"
-                alt="Sheetah, a cheetah in a jewelled turban, looking straight at you"
-                width={620}
-                height={930}
-                style={{ width: "100%", height: "auto", maxHeight: 640, objectFit: "cover", objectPosition: "top" }}
-              />
-            </figure>
-            <div style={{ minWidth: 0 }}>
-              <p className="eb" style={{ marginBottom: 16 }}>Ask Sheetah · starting in Michigan</p>
-              <h2 id="ask-h" className="h2">
-                Alright, babe. <em>What do you need?</em>
-              </h2>
-              <p className="lede">
-                You don&apos;t have to know what it&apos;s called. Tell me how you feel, and I&apos;ll match you with somebody nearby, and
-                tell you why. If nothing fits, I&apos;ll say so. I&apos;d rather send you nothing than send you something wrong.
-              </p>
-              <div className="card card-pad stack" style={{ marginTop: 32, color: "var(--ink)", gap: 6 }}>
-                <div className="row between">
-                  <p className="match-rate" style={{ margin: 0 }}>92% match rate</p>
-                  <span className="badge badge-sample">Sample</span>
-                </div>
-                <p className="ct" style={{ fontSize: 25 }}>Slow Tide Sound Room</p>
-                <p className="small" style={{ margin: 0 }}>Restorative sound · 6 mi · Thursday 7pm</p>
-                <p className="why-quote" style={{ marginTop: 8 }}>
-                  “You said you can&apos;t switch off after work. They keep evening slots for people coming straight from the office.”
-                </p>
-              </div>
-              <div className="row" style={{ marginTop: 32 }}>
-                <Link href="/ask" className="btn btn-c">Ask me</Link>
-                <span className="form-note" style={{ margin: 0 }}>Not a crisis service or a doctor. If you need one of those, I&apos;ll say so.</span>
-              </div>
             </div>
           </div>
         </section>

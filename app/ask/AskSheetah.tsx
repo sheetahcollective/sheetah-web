@@ -21,6 +21,15 @@ export function AskSheetah() {
   const [text, setText] = useState("");
   const [asked, setAsked] = useState(false);
   const [thinking, setThinking] = useState(false);
+  // Dec 17: the home page's ask box sends ?say=…; start the match with it
+  useEffect(() => {
+    const say = new URLSearchParams(window.location.search).get("say");
+    if (say) {
+      setText(say.slice(0, 200));
+      setAsked(true);
+      setThinking(true);
+    }
+  }, []);
   useEffect(() => {
     if (!thinking) return;
     const t = setTimeout(() => setThinking(false), 1100);
@@ -105,7 +114,7 @@ export function AskSheetah() {
           <p className="ct" style={{ fontSize: 25 }}>Slow Tide Sound Room</p>
           <p className="small" style={{ margin: 0 }}>Restorative sound · 6 mi · {when === "Any time" ? "evenings" : when.toLowerCase()}</p>
           <p className="why-quote" style={{ marginTop: 8 }}>
-            “You said {feeling ? feeling.toLowerCase() : "you need a reset"}. They keep evening slots for people coming straight from work.”
+            “You said {feeling ? feeling.toLowerCase() : text ? `‘${text.trim().slice(0, 60)}’` : "you need a reset"}. They keep evening slots for people coming straight from work.”
           </p>
           <div className="row" style={{ marginTop: 12 }}>
             <Link href="/search?q=Sound%20bath" className="btn btn-p btn-sm">See the details</Link>

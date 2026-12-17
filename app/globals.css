@@ -393,3 +393,29 @@ a.row-item:hover { color: var(--plum); }
   .event-card .badges { justify-content: start; }
   .event-card .badges .arrow { display: none; }
 }
+
+/* Dec 17: calm, Sheetah-first home top (Mary: "too wordy", back to the PDF's Ask screen) */
+.hero-ask { overflow: hidden; }
+.hero-ask-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); }
+.hero-ask .ask-avatar { display: block; margin-bottom: 18px; }
+.hero-eb { color: rgba(250,248,242,.62) !important; margin-bottom: 18px; }
+.hero-h { color: var(--cream); font-size: clamp(40px, 4.7vw, 64px); }
+.hero-h em { color: var(--blush) !important; }
+.hero-sub { margin: 18px 0 0; font-size: 17px; color: rgba(250,248,242,.82); }
+.hero-form { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; border-top: 1px solid rgba(250,248,242,.32); border-bottom: 1px solid rgba(250,248,242,.32); padding: 14px 0; max-width: 640px; }
+.hero-form input { width: 100%; border: 0; background: transparent; color: var(--cream); font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 26px); padding: 8px 0; }
+.hero-form input::placeholder { color: rgba(250,248,242,.5); }
+.hero-form input:focus-visible { outline: none; }
+.hero-form:focus-within { border-bottom-color: var(--blush); }
+.hero-chips { margin-top: 22px; }
+.hero-chips .chip { color: var(--cream); border-color: rgba(250,248,242,.4); min-height: 42px; }
+.hero-chips .chip:first-child { background: var(--blush); border-color: var(--blush); color: var(--ink); }
+.hero-chips .chip:hover { border-color: var(--cream); }
+.hero-note { margin-top: 22px !important; max-width: 560px; color: rgba(250,248,242,.7) !important; }
+.hero-figure { display: none; margin: 0; }
+@media (min-width: 900px) {
+  .hero-ask-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 64px; }
+  .hero-ask .ask-avatar { display: none; }
+  .hero-figure { display: block; }
+  .hero-figure img { width: 100%; height: auto; max-height: 560px; object-fit: cover; object-position: top; border-radius: 22px; }
+}
