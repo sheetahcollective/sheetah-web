@@ -67,13 +67,26 @@ export const PIC_ALT: Record<Pic, string> = {
 const px = (id: number, w: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${Math.round((w * 3) / 4)}`;
 
+/**
+ * Dec 17: photos come through the site's own image service (Next.js on Vercel), which
+ * fetches each Pexels photo once, caches it and sends a small modern file from our own
+ * address. Browsers that block or stall on other sites' images still get the photo.
+ * Widths must be ones Next allows (384, 640, 828, 1200).
+ */
+const viaSite = (id: number, w: number) => `/_next/image?url=${encodeURIComponent(px(id, 1200))}&w=${w}&q=75`;
+
 /** The photo, cropped to 4:3. */
 export function picSrc(p: Pic) {
-  return px(PHOTO_ID[p], 800);
+  return viaSite(PHOTO_ID[p], 828);
 }
 
 export function picSrcSet(p: Pic) {
-  return [480, 800, 1200].map((w) => `${px(PHOTO_ID[p], w)} ${w}w`).join(", ");
+  return [384, 640, 828, 1200].map((w) => `${viaSite(PHOTO_ID[p], w)} ${w}w`).join(", ");
+}
+
+/** The same photo straight from Pexels, tried if the site's image service fails. */
+export function picDirect(p: Pic) {
+  return px(PHOTO_ID[p], 800);
 }
 
 /** The original illustration, used if the photo can't load. */

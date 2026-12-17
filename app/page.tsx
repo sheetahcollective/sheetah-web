@@ -175,12 +175,12 @@ export default function Home() {
             <div className="tiles" style={{ marginTop: 40 }}>
               {ALL_COLLECTIONS.map((c) => (
                 <Link key={c.slug} href={`/collections/${c.slug}`} className={`tile tile-pic ${c.tile}`}>
-                  <Pic pic={COLLECTION_PIC[c.slug]} hints={[c.title]} alt="" sizes="(max-width: 700px) 100vw, 300px" />
+                  <Pic pic={COLLECTION_PIC[c.slug]} hints={[c.title]} alt="" sizes="(max-width: 700px) 100vw, 400px" eager />
                   <span className="tile-text">
                     <strong>{c.title}</strong>
                     <span>{c.partners.length} partners · sample</span>
                   </span>
-                  <GlyphIcon g={c.glyph} size={28} className="glyph" />
+                  <GlyphIcon g={c.glyph} size={18} className="glyph" />
                 </Link>
               ))}
             </div>

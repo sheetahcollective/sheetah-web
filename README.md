@@ -121,6 +121,14 @@ npm run update-events -- --dry-run
 npm run import-listings -- path/to/public-listings.csv
 ```
 
+## Photos and icons (decided Dec 17)
+
+- **Photos** go on anything people would visit, book or buy: events, places, products, collections. Free Pexels photos only, credited in `public/img/CREDITS.md`, chosen in `lib/images.ts` and shown with `components/Pic.tsx`.
+- **Icons** (the thin moon, sun, waves, star, eye and leaf in `components/Art.tsx`) sit as a small corner mark on top of a tile's photo, never in place of it.
+- **Icons alone** only where there is no room for a photo: category chips, the menu, empty states, and crystal icons for ratings.
+- Directory pages for real businesses say their photo is a stock photo until the business adds its own. "Found on the web" picks stay without photos because nobody has checked those businesses.
+- Photos load through the site's own image service (Next.js on Vercel), then straight from Pexels, then the matching illustration, so a spot is never blank.
+
 ## Run it
 
 ```
