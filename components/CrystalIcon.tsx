@@ -6,13 +6,17 @@
 // below and every rating on the site picks it up.
 
 export function CrystalIcon({ size = 16, filled = true }: { size?: number; filled?: boolean }) {
-  const detailed = size >= 22;
+  // Dec 17: Mary asked for more blue lines so the crystal looks dimensional,
+  // like the review screen in App Designs v1-15: crown facets running down to
+  // the girdle, pavilion facets meeting at the point, and a light blue tint
+  // on the top so it reads as cut glass, not a flat outline.
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="crystal-svg" data-filled={filled || undefined}>
-      {/* table, crown, girdle and pavilion */}
-      <path d="M7 3h10l5 6-10 13L2 9Z" fill="#fff" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M2 9h20M7 3l-2 6 7 13M17 3l2 6-7 13" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
-      {detailed && <path d="M10 3 8.5 9 12 22M14 3l1.5 6L12 22M5 9l3.5-6M19 9l-3.5-6" fill="none" stroke="currentColor" strokeWidth=".7" strokeLinejoin="round" />}
+      <path d="M7 3h10l5 6-10 13L2 9Z" fill="#fff" />
+      <path d="M7 3 9.5 9 12 3Z M12 3l2.5 6L17 3Z" fill="currentColor" fillOpacity=".18" />
+      <path d="M2 9h4l6 13Z M14.5 9H18l-6 13Z" fill="currentColor" fillOpacity=".14" />
+      <path d="M2 9h20 M7 3 9.5 9 12 3 14.5 9 17 3 M6 9l6 13 M9.5 9 12 22 M14.5 9 12 22 M18 9l-6 13" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" strokeLinecap="round" />
+      <path d="M7 3h10l5 6-10 13L2 9Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
     </svg>
   );
 }

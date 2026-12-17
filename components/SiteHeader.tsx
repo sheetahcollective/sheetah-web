@@ -27,7 +27,7 @@ export function SiteHeader({ current }: { current?: string }) {
           ))}
         </div>
         <div className="row only-wide">
-          <Link href="/partners" className="nl" style={{ color: "var(--berry)", fontWeight: 600, fontSize: 13 }}>
+          <Link href="/partners" className="nl" style={{ color: "var(--plum)", fontWeight: 700, fontSize: 13 }}>
             For partners
           </Link>
           <CartLink />
