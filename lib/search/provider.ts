@@ -1,6 +1,7 @@
 import type { Keyword } from "@/lib/keywords";
 import type { SearchResponse } from "./types";
-import { sampleResults } from "./sample";
+import { sampleResults, sampleWebPicks } from "./sample";
+import { isClinical, norm } from "@/lib/events/core";
 
 /**
  * Runs a search for one keyword from the closed list, near a place.
@@ -24,4 +25,24 @@ export async function runSearch(keyword: Keyword, place: string): Promise<Search
   }
 
   return { mode: "sample", results: sampleResults(keyword, place) };
+}
+
+/**
+ * Two or three "Found on the web" picks for Ask Sheetah (Dec 17, 2026).
+ * Taken from the same nationwide search, with clinical listings and Sheetah's
+ * own partners left out. Each result is shown as the search service returned
+ * it (name, place, its own snippet, its own link), in Sheetah's order, and is
+ * never stored. Brave's API terms (checked Dec 17) allow showing results
+ * beside your own content and don't address reordering; they forbid storing
+ * results and making derivative works of them, so Sheetah doesn't rewrite them.
+ */
+export async function webPicks(keyword: Keyword, place: string, skip: string[] = [], n = 3): Promise<SearchResponse> {
+  const live = await runSearch(keyword, place);
+  const source = live.mode === "live" ? live.results : sampleWebPicks(keyword, place);
+  const skipped = new Set(skip.map((s) => norm(s)));
+  const results = source
+    .filter((r) => !isClinical(norm(`${r.name} ${r.blurb}`)))
+    .filter((r) => !skipped.has(norm(r.name)))
+    .slice(0, Math.max(2, Math.min(3, n)));
+  return { ...live, results };
 }

@@ -3,17 +3,24 @@ import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { AskSheetah } from "./AskSheetah";
+import { AskSheetah, type AskEvent } from "./AskSheetah";
+import { upcomingEvents, placeLabel } from "@/lib/events";
+import { formatWhen } from "@/lib/events/core";
 import { Faq } from "@/components/Faq";
 import { ASK_FAQ } from "@/lib/faqs";
 
 export const metadata: Metadata = pageMeta({
   title: "Ask Sheetah",
-  description: "Tell Sheetah how you feel and when you are free, and get matched with a practitioner, class or circle near you.",
+  description: "Tell Sheetah how you feel and when you are free, and get matched with a practitioner, class or circle, near you or online, anywhere in the U.S.",
   path: "/ask",
 });
 
 export default function AskPage() {
+  // Michigan events by practice family, for "Coming up near you" on Michigan matches
+  const events: AskEvent[] = upcomingEvents()
+    .filter((e) => !e.cancelled)
+    .slice(0, 60)
+    .map((e) => ({ id: e.id, title: e.title, when: formatWhen(e), where: placeLabel(e), group: e.group, sample: e.sample }));
   return (
     <>
       <SiteHeader current="/ask" />
@@ -32,16 +39,16 @@ export default function AskPage() {
           <div style={{ minWidth: 0 }}>
             <div className="row" style={{ marginBottom: 16, gap: 12 }}>
               <Image src="/brand/sheetah.jpg" alt="" width={56} height={56} className="ask-avatar" />
-              <p className="eb">Ask Sheetah · free, always · starting in Michigan</p>
+              <p className="eb">Ask Sheetah · free, always · anywhere in the U.S.</p>
             </div>
             <h1 className="h2">
               Alright, babe. <em>What do you need?</em>
             </h1>
             <p className="lede" style={{ marginBottom: 40 }}>
               You don&apos;t have to know what it&apos;s called. Pick a door, answer two questions, and I&apos;ll match you with somebody
-              nearby, and tell you why. Every time.
+              who fits, near you or online, and tell you why. Every time. In Michigan, I&apos;ve checked them myself.
             </p>
-            <AskSheetah />
+            <AskSheetah events={events} />
             <p className="form-note" style={{ marginTop: 40 }}>I&apos;m not a crisis service or a doctor.</p>
           </div>
         </div>

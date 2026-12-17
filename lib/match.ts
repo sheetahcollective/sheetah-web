@@ -1,0 +1,79 @@
+// How Ask Sheetah builds a match (Dec 17, 2026, Mary's plan):
+//
+//   1. Michigan partners first. In Michigan, partners who see people in person
+//      plus those who meet online. Anywhere else in the U.S., only partners
+//      who meet online. Every partner match is Sheetah Verified, bookable,
+//      rated in crystals, and comes with a bundle.
+//   2. Web picks second, labeled "Found on the web": when partner matches are
+//      thin (fewer than two) or the visitor is outside Michigan. No booking,
+//      no bundle, no crystal rating, clinical listings filtered out, shown as
+//      the search service returned them, never stored.
+//   3. Outside Michigan, a "Bring Sheetah to your city" sign-up.
+
+import { KEYWORDS, keywordBySlug, matchKeyword, type Keyword } from "@/lib/keywords";
+import { PARTNERS, type Partner } from "@/lib/sample/partners";
+
+export type PartnerMatch = { partner: Partner; mode: "in person" | "online"; experienceId: string };
+
+export type MatchPlan = {
+  keyword: Keyword;
+  inMichigan: boolean;
+  partners: PartnerMatch[];
+  /** Add web picks under the partners. */
+  wantWeb: boolean;
+  /** Show the "Bring Sheetah to your city" sign-up. */
+  waitlist: boolean;
+};
+
+/** The Ask page's feeling chips, and the practice each one starts from. */
+export const FEELING_KEYWORD: Record<string, string> = {
+  "Can't switch off": "sound-bath",
+  "Can't sleep": "reiki",
+  Stuck: "tarot-reading",
+  Grieving: "moon-circle",
+  Curious: "astrology-reading",
+  "Want to celebrate": "cacao-ceremony",
+};
+
+// Everyday words people type, and the practice they most often lead to.
+const HINTS: [RegExp, string][] = [
+  [/sleep|insomnia|awake at night/, "reiki"],
+  [/stress|anxious|wired|switch off|overwhelm|tense|burn(ed|t)? ?out/, "sound-bath"],
+  [/stuck|lost|direction|decision|what next/, "tarot-reading"],
+  [/grief|grieving|loss|lonely|alone/, "moon-circle"],
+  [/breath|panic|calm down/, "breathwork"],
+  [/sore|ache|tight|back|neck|shoulder/, "massage"],
+  [/celebrat|birthday|new chapter/, "cacao-ceremony"],
+];
+
+/** The practice to match on, from the chip they picked or what they typed. */
+export function keywordFor(feeling: string, text: string): Keyword {
+  const fromChip = feeling ? keywordBySlug(FEELING_KEYWORD[feeling] ?? "") : null;
+  if (fromChip) return fromChip;
+  const t = text.toLowerCase();
+  const exact = matchKeyword(text);
+  if (exact) return exact;
+  const named = KEYWORDS.find((k) => [k.label, ...(k.aliases ?? [])].some((w) => w.length > 3 && t.includes(w.toLowerCase())));
+  if (named) return named;
+  const hint = HINTS.find(([re]) => re.test(t));
+  return keywordBySlug(hint ? hint[1] : "sound-bath")!;
+}
+
+export function planMatch(keyword: Keyword, inMichigan: boolean): MatchPlan {
+  const fits = PARTNERS.filter((p) => p.practices.includes(keyword.slug) || p.groups.includes(keyword.group))
+    // Partners who offer the exact practice come before ones in the same family.
+    .sort((a, b) => Number(b.practices.includes(keyword.slug)) - Number(a.practices.includes(keyword.slug)));
+  const partners: PartnerMatch[] = [];
+  for (const p of fits) {
+    if (inMichigan && p.inPerson) partners.push({ partner: p, mode: "in person", experienceId: p.inPerson });
+    else if (p.online) partners.push({ partner: p, mode: "online", experienceId: p.online });
+  }
+  const top = partners.slice(0, 2);
+  return {
+    keyword,
+    inMichigan,
+    partners: top,
+    wantWeb: !inMichigan || top.length < 2,
+    waitlist: !inMichigan,
+  };
+}

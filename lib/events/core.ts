@@ -267,7 +267,8 @@ function hasWord(hay: string, needle: string) {
   return ` ${hay} `.includes(` ${needle} `);
 }
 
-function isClinical(hay: string) {
+/** True when text (already normalized with `norm`) reads as clinical care, which Sheetah keeps out. */
+export function isClinical(hay: string) {
   return CLINICAL.some((w) => (w.length <= 4 ? hasWord(hay, w) : hay.includes(w)));
 }
 

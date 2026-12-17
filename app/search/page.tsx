@@ -14,6 +14,11 @@ import { JoinPrompt } from "@/components/JoinPrompt";
 import { SaveButton } from "@/components/SaveButton";
 import { eventsFor, placeLabel } from "@/lib/events";
 import { formatWhen } from "@/lib/events/core";
+import { inMichigan, parsePlace } from "@/lib/place";
+import { PARTNERS } from "@/lib/sample/partners";
+import { itemById } from "@/lib/sample/catalog";
+import { CrystalRating } from "@/components/CrystalRating";
+import { Waitlist } from "@/components/Waitlist";
 
 type Props = { searchParams: Promise<{ q?: string; where?: string }> };
 
@@ -43,6 +48,10 @@ export default async function SearchPage({ searchParams }: Props) {
   const suggestions = !keyword && q ? suggestKeywords(q) : [];
   const directory = keyword ? listingsForKeyword(keyword).slice(0, 6) : [];
   const events = keyword ? eventsFor(keyword, 3) : [];
+  // Dec 17: outside Michigan, show Michigan partners who meet online and the waitlist
+  const place = parsePlace(where);
+  const outside = !!place && !inMichigan(place);
+  const online = keyword && outside ? PARTNERS.filter((p) => p.online && p.groups.includes(keyword.group)) : [];
 
   return (
     <>
@@ -96,7 +105,34 @@ export default async function SearchPage({ searchParams }: Props) {
                 />
               </div>
 
-              {events.length > 0 && (
+              {online.length > 0 && (
+                <aside aria-labelledby="online-h" className="card card-pad" style={{ marginTop: 24 }}>
+                  <div className="row between">
+                    <h2 id="online-h" className="ct">Michigan partners who meet online</h2>
+                    <span className="badge badge-sample">Sample</span>
+                  </div>
+                  <p className="small" style={{ margin: "8px 0 12px" }}>
+                    I&apos;ve checked these myself, and they see people anywhere in the U.S. over video.
+                  </p>
+                  <ul className="ls">
+                    {online.map((p) => {
+                      const item = itemById(p.online!);
+                      return (
+                        <li key={p.id} className="row between" style={{ gap: 12, alignItems: "center" }}>
+                          <span>
+                            <strong>{p.name}</strong> <span className="badge badge-verified">Sheetah Verified</span>
+                            <span className="small" style={{ display: "block" }}>{item?.name} · {item?.detail}</span>
+                          </span>
+                          <CrystalRating value={p.rating} count={p.ratingCount} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p className="small" style={{ margin: "12px 0 0" }}><Link href={`/ask`}>Book one through Ask Sheetah</Link></p>
+                </aside>
+              )}
+
+              {events.length > 0 && !outside && (
                 <aside aria-labelledby="events-h" className="card card-pad" style={{ marginTop: 24 }}>
                   <div className="row between">
                     <h2 id="events-h" className="ct">Coming up in Michigan</h2>
@@ -120,7 +156,13 @@ export default async function SearchPage({ searchParams }: Props) {
                 <JoinPrompt reason="search" />
               </div>
 
-              <aside aria-labelledby="featured-h" className="card card-pad" style={{ marginTop: 40 }}>
+              {outside && (
+                <div style={{ marginTop: 24 }}>
+                  <Waitlist where={place!.label} />
+                </div>
+              )}
+
+              {!outside && <aside aria-labelledby="featured-h" className="card card-pad" style={{ marginTop: 40 }}>
                 <div className="row between">
                   <h2 id="featured-h" className="ct">Featured in Michigan</h2>
                   <span className="badge badge-pink">Kept apart from results</span>
@@ -139,7 +181,7 @@ export default async function SearchPage({ searchParams }: Props) {
                 ) : (
                   <p className="small" style={{ margin: 0 }}>No featured businesses for {keyword?.label.toLowerCase()} yet.</p>
                 )}
-              </aside>
+              </aside>}
 
               <p className="small" style={{ marginTop: 24 }}>
                 Can&apos;t find the right one? <Link href="/ask">Tell Sheetah what you need</Link>.
