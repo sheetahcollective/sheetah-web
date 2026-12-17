@@ -25,7 +25,7 @@ export function EventBundle({ eventTitle, eventKeyword, ticketHref, ticketRel, p
         <h2 className="ct" style={{ margin: 0 }}>Make it a ritual</h2>
         <span className="badge badge-sample">Sample products</span>
       </div>
-      <p className="small" style={{ margin: "6px 0 0" }}>Book the event with the organizer, then add a few things to bring home.</p>
+      <p className="small" style={{ margin: "6px 0 0" }}>Grab your spot with the organizer, then a few goodies to take the good vibes home.</p>
       <ul className="ls bundle-lines">
         <li className="bundle-line">
           <Pic hints={[eventKeyword, eventTitle]} className="photo" />

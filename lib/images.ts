@@ -1,42 +1,83 @@
-// Stand-in pictures (Dec 17): Mary asked for real images everywhere instead of blank boxes.
-// Each is an original celestial illustration in the App Designs palette, made by
-// scripts/make-art.py (no stock, no people, no logos). Swap any file in public/img/art/
-// for a real photo later; the names stay the same.
+// Pictures for every image spot (Dec 17). Mary asked for real people and things so the site
+// feels warm, not cold. Each spot shows a free Pexels photo (free for commercial use, no fee,
+// credit not required but listed in public/img/CREDITS.md). Pexels serves the image at the
+// size we ask for. If a photo ever fails to load, the original illustration in
+// public/img/art/<name>.svg (made by scripts/make-art.py) shows instead.
 
 export type Pic =
-  | "astrology" | "books" | "breathwork" | "cacao" | "candle" | "chakra" | "crystals" | "doorway" | "doula"
-  | "energy" | "guide" | "herbs" | "lodging" | "meditation" | "moon-circle" | "oils" | "products" | "psychic"
-  | "retreat" | "sound-bath" | "stones" | "studio" | "tarot" | "tea" | "yoga";
+  | "astrology" | "books" | "breathwork" | "cacao" | "candle" | "chakra" | "crystals" | "doorway" | "doula" | "energy" | "guide" | "herbs" | "lodging" | "meditation" | "moon-circle" | "oils" | "products" | "psychic" | "retreat" | "sound-bath" | "stones" | "studio" | "tarot" | "tea" | "yoga";
 
-export const PIC_ALT: Record<Pic, string> = {
-  astrology: "Illustration of a golden zodiac wheel with a sun at its center, in a starry purple sky",
-  books: "Illustration of a stack of books under a crescent moon, with a lit candle",
-  breathwork: "Illustration of soft breath-like waves and a white feather on a lilac sky",
-  cacao: "Illustration of a steaming cup of cacao with a heart in the steam, rose petals and a candle",
-  candle: "Illustration of a pink jar candle with lavender and a fern",
-  chakra: "Illustration of seven glowing chakra points in a line under the stars",
-  crystals: "Illustration of a cluster of amethyst and rose quartz crystals at dusk",
-  doorway: "Illustration of an arched doorway opening onto a starry night",
-  doula: "Illustration of a soft pink crescent moon cradling a star",
-  energy: "Illustration of a glowing orb of light with two small crystals",
-  guide: "Illustration of an open book with a constellation drawn on its page",
-  herbs: "Illustration of apothecary jars of dried herbs and flowers on a shelf",
-  lodging: "Illustration of a cabin with warm lit windows among pines under a crescent moon",
-  meditation: "Illustration of a lotus on a still lake under a full moon",
-  "moon-circle": "Illustration of a ring of candles on the ground under a full moon",
-  oils: "Illustration of amber essential oil bottles with mist and lavender",
-  products: "Illustration of a candle, a crystal and a gift box on a tray",
-  psychic: "Illustration of a crystal ball on a golden stand in a starry room",
-  retreat: "Illustration of a small sauna hut on a lake with pines under the moon",
-  "sound-bath": "Illustration of a brass singing bowl with sound rings under a crescent moon",
-  stones: "Illustration of smooth stacked stones between two candles",
-  studio: "Illustration of a calm studio with a round window, plants and a floor cushion",
-  tarot: "Illustration of three tarot cards showing a moon, a star and a sun",
-  tea: "Illustration of a cup of herbal tea with steam rising under a crescent moon",
-  yoga: "Illustration of a lotus in front of a golden sun rising over hills",
+/** Pexels photo id for each picture. Photo page: https://www.pexels.com/photo/<id>/ */
+export const PHOTO_ID: Record<Pic, number> = {
+  "astrology": 7222091,
+  "books": 7034299,
+  "breathwork": 5569068,
+  "cacao": 10406776,
+  "candle": 6205910,
+  "chakra": 5240700,
+  "crystals": 6766808,
+  "doorway": 3958468,
+  "doula": 7794583,
+  "energy": 6998270,
+  "guide": 5499684,
+  "herbs": 5480162,
+  "lodging": 6087207,
+  "meditation": 8032750,
+  "moon-circle": 6015068,
+  "oils": 672051,
+  "products": 1573236,
+  "psychic": 7182586,
+  "retreat": 5384530,
+  "sound-bath": 6252173,
+  "stones": 5378218,
+  "studio": 38470685,
+  "tarot": 7181711,
+  "tea": 8329246,
+  "yoga": 8436684,
 };
 
+export const PIC_ALT: Record<Pic, string> = {
+  "astrology": "An astrologer talking a young woman through her birth chart in a bright living room",
+  "books": "A stack of books, a cup of tea and a lit candle between two armchairs",
+  "breathwork": "A woman with locs, eyes closed and face tilted to the warm sun, breathing slowly",
+  "cacao": "A cup of hot cacao beside a lit candle and dried flowers on a woven mat",
+  "candle": "Lit candles and bundles of dried sage on a woven tray among plants",
+  "chakra": "A woman resting under a soft blanket while a practitioner holds hands near her head",
+  "crystals": "A woman holding a clear quartz point out toward the camera",
+  "doorway": "Two women talking warmly in a sunny living room with a pink sofa",
+  "doula": "A pregnant woman being comforted by a friend on a bright sofa",
+  "energy": "A practitioner's hands resting over a woman lying on a mat during an energy session",
+  "guide": "A smiling woman in a coral dress and headwrap relaxing on a pink sofa",
+  "herbs": "Dried lavender, rose petals and calendula spread across a wooden table",
+  "lodging": "A cozy wooden attic bed piled with blankets, with a big window onto a snowy forest",
+  "meditation": "A young woman meditating cross-legged in a warm, plant-filled living room",
+  "moon-circle": "Three women in white holding hands in a circle of tea lights on a wooden floor",
+  "oils": "Small glass bottles of oil with a green sprig and pink and purple daisies",
+  "products": "Rose quartz, clear quartz and amethyst points on wood with pink flowers behind",
+  "psychic": "A palm reading over tarot cards on a red velvet cloth",
+  "retreat": "Friends meditating together on mats in a sunny park",
+  "sound-bath": "People lying back to rest during a sound bath with gongs and singing bowls",
+  "stones": "Smooth warm stones along a woman's back with white orchids during a massage",
+  "studio": "A quiet studio with mats and folded blankets in soft light through sheer curtains",
+  "tarot": "Hands laying out colorful tarot cards on red velvet beside a rose quartz sphere",
+  "tea": "A glass teapot and cups of herbal tea with bowls of dried flowers and honey",
+  "yoga": "Women of different ages and backgrounds stretching together in a bright yoga class",
+};
+
+const px = (id: number, w: number) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${Math.round((w * 3) / 4)}`;
+
+/** The photo, cropped to 4:3. */
 export function picSrc(p: Pic) {
+  return px(PHOTO_ID[p], 800);
+}
+
+export function picSrcSet(p: Pic) {
+  return [480, 800, 1200].map((w) => `${px(PHOTO_ID[p], w)} ${w}w`).join(", ");
+}
+
+/** The original illustration, used if the photo can't load. */
+export function artSrc(p: Pic) {
   return `/img/art/${p}.svg`;
 }
 

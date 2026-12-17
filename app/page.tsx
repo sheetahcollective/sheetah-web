@@ -20,7 +20,7 @@ import { COLLECTIONS as ALL_COLLECTIONS } from "@/lib/sample/collections";
 const WANDER = [
   {
     title: "People",
-    line: "Practitioners who do something for you.",
+    line: "Healers, readers and bodyworkers who'll fuss over you a little.",
     links: ["reiki", "sound-healing", "tarot-reading", "massage", "breathwork"],
     tint: "tint-1",
     g: "sun" as Glyph,
@@ -28,7 +28,7 @@ const WANDER = [
   },
   {
     title: "Places",
-    line: "Studios, circles, retreats and somewhere to stay.",
+    line: "Studios, circles, retreats and a cozy bed when you need one.",
     links: ["sound-bath", "moon-circle", "yoga", "wellness-retreat", "retreat-center", "eco-lodge"],
     tint: "tint-2",
     g: "moon" as Glyph,
@@ -36,7 +36,7 @@ const WANDER = [
   },
   {
     title: "Shops",
-    line: "Crystals, decks, candles and the people behind the counter.",
+    line: "Crystals, decks, candles and the lovely humans behind the counter.",
     links: ["crystal-shop", "metaphysical-shop", "crystals-and-stones", "tarot-decks", "candles", "herbal-tea"],
     tint: "tint-3",
     g: "star" as Glyph,

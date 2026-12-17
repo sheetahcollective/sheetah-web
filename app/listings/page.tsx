@@ -46,11 +46,11 @@ export default async function ListingsPage({ searchParams }: Props) {
         </section>
         <section aria-labelledby="extras-h" className="wrap section-tight" style={{ paddingBottom: 0 }}>
           <div className="row between">
-            <h2 id="extras-h" className="h3" style={{ margin: 0 }}>Retreats, places to stay and shops</h2>
+            <h2 id="extras-h" className="h3" style={{ margin: 0 }}>Run away for the weekend (or just shop)</h2>
             <span className="badge badge-sample">Sample</span>
           </div>
           <p className="small" style={{ margin: "8px 0 16px" }}>
-            Ones I&apos;ve checked myself. Retreats and stays are worth the trip from anywhere, and the shops ship anywhere in the U.S.
+            Retreats worth the drive, beds that feel like a hug, and shops that ship anywhere in the U.S.
           </p>
           <div className="grid g3">
             {EXTRAS.map((p) => {
