@@ -29,6 +29,7 @@ const GLYPH: Record<string, Glyph> = {
   "Holistic health": "leaf",
   "Circles and ceremony": "moon",
   Shops: "star",
+  Retreats: "sun",
 };
 
 export const dynamicParams = false;

@@ -11,6 +11,7 @@ import { addToCart, useCart } from "@/lib/cart";
 import { usePlace } from "@/lib/usePlace";
 import { inMichigan } from "@/lib/place";
 import { keywordFor, planMatch, type PartnerMatch } from "@/lib/match";
+import type { CatalogItem } from "@/lib/sample/catalog";
 import type { SearchResponse } from "@/lib/search/types";
 
 const DOORS = [
@@ -65,6 +66,7 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
   const said = feeling ? feeling.toLowerCase() : text ? `‘${text.trim().slice(0, 60)}’` : "you need a reset";
   const localEvents = mi ? events.filter((e) => e.group === keyword.group).slice(0, 3) : [];
   const first = plan.partners[0];
+  const isTrip = plan.partners.some((m) => m.mode === "trip");
   const bundle = {
     experience: first ? itemById(first.experienceId) : undefined,
     products: bundleFor(keyword.group).products,
@@ -176,7 +178,11 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
         <div className="stack" role="status" style={{ gap: 20 }}>
           <p style={{ margin: 0, fontStyle: "italic" }}>
             That&apos;s plenty. I can work with that.{" "}
-            {mi
+            {plan.products.length > 0
+              ? "These come from Michigan shops I've checked, and they ship anywhere in the U.S."
+              : isTrip
+                ? `I'm not in ${place?.label ?? "your area"} yet, but these Michigan ones are worth the trip. I found a few closer to home on the web too.`
+                : mi
               ? "You're in Michigan, so these are partners I've checked, and you can book them here."
               : place
                 ? `I'm not in ${place.label} yet, so here's who can help you online, plus a few I found on the web.`
@@ -187,7 +193,11 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
             <PartnerCard key={m.partner.id} m={m} rate={[92, 86][i] ?? 80} said={said} when={when} keyword={keyword.label} />
           ))}
 
-          {plan.partners.length === 0 && (
+          {plan.products.map((item, i) => (
+            <ProductCard key={item.id} item={item} rate={[94, 88, 82][i] ?? 80} said={said} first={i === 0} />
+          ))}
+
+          {plan.partners.length === 0 && plan.products.length === 0 && (
             <div className="card card-pad" style={{ color: "var(--ink)" }}>
               <p className="small" style={{ margin: 0 }}>
                 None of my Michigan partners does {keyword.label.toLowerCase()} online yet. I&apos;d rather send you nothing than
@@ -196,20 +206,20 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
             </div>
           )}
 
-          {(bundle.experience || bundle.products.length > 0) && (
+          {plan.products.length === 0 && (bundle.experience || bundle.products.length > 0) && (
             <BundleCard
               bundle={bundle}
               title="Pair it with"
               intro={
                 bundle.experience
-                  ? "Book the session and take a few things home. Add one, or add all as a bundle."
+                  ? (isTrip ? "Book the stay and take a few things with you. Add one, or add all as a bundle." : "Book the session and take a few things home. Add one, or add all as a bundle.")
                   : "A few things to take home. They ship anywhere in the U.S."
               }
               bundleName="Sample match bundle"
             />
           )}
 
-          {plan.wantWeb && <WebPicks keywordSlug={keyword.slug} keywordLabel={keyword.label} where={place?.label ?? ""} ready={ready} />}
+          {plan.wantWeb && <WebPicks keywordSlug={keyword.slug} keywordLabel={keyword.label} where={place?.label ?? ""} ready={ready} closer={isTrip} />}
 
           {localEvents.length > 0 && (
             <aside aria-labelledby="ask-events-h" className="card card-pad" style={{ color: "var(--ink)" }}>
@@ -286,7 +296,7 @@ function PartnerCard({ m, rate, said, when, keyword }: { m: PartnerMatch; rate: 
       </div>
       <p className="ct" style={{ fontSize: 25 }}>{p.name}</p>
       <p className="small" style={{ margin: 0 }}>
-        {item ? item.name : keyword} · {m.mode === "online" ? <>Online, from {p.city}, MI</> : <>In person in {p.city}, MI</>}
+        {item ? item.name : keyword} · {m.mode === "online" ? <>Online, from {p.city}, MI</> : m.mode === "trip" ? <>A trip to {p.city}, MI</> : <>In person in {p.city}, MI</>}
         {item ? <> · {when === "Any time" ? item.detail.replace(/ · [\d.]+ mi$/, "").replace(/^Online · /, "") : `${when.toLowerCase()} if they have room`}</> : null}
       </p>
       <CrystalRating value={p.rating} count={p.ratingCount} />
@@ -309,7 +319,39 @@ function PartnerCard({ m, rate, said, when, keyword }: { m: PartnerMatch; rate: 
   );
 }
 
-function WebPicks({ keywordSlug, keywordLabel, where, ready }: { keywordSlug: string; keywordLabel: string; where: string; ready: boolean }) {
+function ProductCard({ item, rate, said, first }: { item: CatalogItem; rate: number; said: string; first: boolean }) {
+  const lines = useCart();
+  const inCart = lines.some((l) => l.id === item.id);
+  return (
+    <article className="card card-pad stack match-card" style={{ color: "var(--ink)", gap: 6 }} aria-label={item.name}>
+      <div className="row between" style={{ gap: 8 }}>
+        <p className="match-rate" style={{ margin: 0 }}>{rate}% match rate</p>
+        <span className="row" style={{ gap: 6 }}>
+          <span className="badge badge-verified">Sheetah Verified shop</span>
+          <span className="badge badge-sample">Sample</span>
+        </span>
+      </div>
+      <p className="ct" style={{ fontSize: 25 }}>{item.name}</p>
+      <p className="small" style={{ margin: 0 }}>{item.detail} · From {item.seller} · Ships anywhere in the U.S.</p>
+      <CrystalRating value={item.rating} count={item.ratingCount} />
+      <p className="why-quote" style={{ marginTop: 8 }}>“You said {said}. {first ? "This is the one I'd start with." : "Another good fit, if that one isn't quite you."}”</p>
+      <div className="row" style={{ marginTop: 12, gap: 8 }}>
+        <button
+          type="button"
+          className="btn btn-p btn-sm"
+          disabled={inCart}
+          onClick={() => addToCart([item.id])}
+          aria-label={inCart ? `${item.name} is in your cart` : `Add ${item.name} to cart, ${money(item.price)}`}
+        >
+          {inCart ? "In your cart" : `Add to cart · ${money(item.price)}`}
+        </button>
+        <Link href="/saved" className="btn btn-s btn-sm">Save</Link>
+      </div>
+    </article>
+  );
+}
+
+function WebPicks({ keywordSlug, keywordLabel, where, ready, closer }: { keywordSlug: string; keywordLabel: string; where: string; ready: boolean; closer?: boolean }) {
   const [res, setRes] = useState<SearchResponse | null>(null);
   useEffect(() => {
     if (!where) return;
@@ -332,7 +374,7 @@ function WebPicks({ keywordSlug, keywordLabel, where, ready }: { keywordSlug: st
   return (
     <section aria-labelledby="web-h" className="card card-pad web-picks" style={{ color: "var(--ink)" }}>
       <div className="row between">
-        <h3 id="web-h" className="ct" style={{ margin: 0 }}>Found on the web</h3>
+        <h3 id="web-h" className="ct" style={{ margin: 0 }}>{closer ? "Closer to home, found on the web" : "Found on the web"}</h3>
         {res?.mode === "sample" && <span className="badge badge-sample">Sample</span>}
       </div>
       <p className="small" style={{ margin: "6px 0 0" }}>

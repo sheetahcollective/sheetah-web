@@ -16,7 +16,7 @@ import { eventsFor, placeLabel } from "@/lib/events";
 import { formatWhen } from "@/lib/events/core";
 import { inMichigan, parsePlace } from "@/lib/place";
 import { PARTNERS } from "@/lib/sample/partners";
-import { itemById } from "@/lib/sample/catalog";
+import { itemById, productsFor } from "@/lib/sample/catalog";
 import { CrystalRating } from "@/components/CrystalRating";
 import { Waitlist } from "@/components/Waitlist";
 
@@ -52,6 +52,11 @@ export default async function SearchPage({ searchParams }: Props) {
   const place = parsePlace(where);
   const outside = !!place && !inMichigan(place);
   const online = keyword && outside ? PARTNERS.filter((p) => p.online && p.groups.includes(keyword.group)) : [];
+  // Dec 17 (Mary): retreats and stays are trips, so Michigan ones show for everyone;
+  // things to buy ship anywhere in the U.S. from shops Sheetah has checked.
+  const isTrip = !!keyword && (keyword.group === "Retreats" || keyword.group === "Lodging");
+  const trips = keyword && isTrip && outside ? PARTNERS.filter((p) => p.inPerson && p.groups.includes(keyword.group)) : [];
+  const shopItems = keyword?.group === "Products" ? productsFor(keyword.slug, keyword.group, 3) : [];
 
   return (
     <>
@@ -98,11 +103,19 @@ export default async function SearchPage({ searchParams }: Props) {
               </ol>
 
               <div style={{ marginTop: 32 }}>
-                <BundleCard
-                  bundle={bundleFor(keyword!.group)}
-                  title={`Goes with ${keyword!.label.toLowerCase()}`}
-                  intro="One experience and a few things to bring home. Add any one, or add all as a bundle."
-                />
+                {shopItems.length > 0 ? (
+                  <BundleCard
+                    bundle={{ products: shopItems }}
+                    title="From shops I've checked"
+                    intro="Michigan shops I've checked myself. They ship anywhere in the U.S. Add one, or add all as a bundle."
+                  />
+                ) : (
+                  <BundleCard
+                    bundle={bundleFor(keyword!.group)}
+                    title={`Goes with ${keyword!.label.toLowerCase()}`}
+                    intro="One experience and a few things to bring home. Add any one, or add all as a bundle."
+                  />
+                )}
               </div>
 
               {online.length > 0 && (
@@ -122,6 +135,33 @@ export default async function SearchPage({ searchParams }: Props) {
                           <span>
                             <strong>{p.name}</strong> <span className="badge badge-verified">Sheetah Verified</span>
                             <span className="small" style={{ display: "block" }}>{item?.name} · {item?.detail}</span>
+                          </span>
+                          <CrystalRating value={p.rating} count={p.ratingCount} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p className="small" style={{ margin: "12px 0 0" }}><Link href={`/ask`}>Book one through Ask Sheetah</Link></p>
+                </aside>
+              )}
+
+              {trips.length > 0 && (
+                <aside aria-labelledby="trips-h" className="card card-pad" style={{ marginTop: 24 }}>
+                  <div className="row between">
+                    <h2 id="trips-h" className="ct">Michigan ones worth the trip</h2>
+                    <span className="badge badge-sample">Sample</span>
+                  </div>
+                  <p className="small" style={{ margin: "8px 0 12px" }}>
+                    I&apos;ve checked these myself. A few nights away can be worth the drive or the flight.
+                  </p>
+                  <ul className="ls">
+                    {trips.map((p) => {
+                      const item = itemById(p.inPerson!);
+                      return (
+                        <li key={p.id} className="row between" style={{ gap: 12, alignItems: "center" }}>
+                          <span>
+                            <strong>{p.name}</strong> <span className="badge badge-verified">Sheetah Verified</span>
+                            <span className="small" style={{ display: "block" }}>{p.city}, MI · {item?.name} · {item?.detail}</span>
                           </span>
                           <CrystalRating value={p.rating} count={p.ratingCount} />
                         </li>

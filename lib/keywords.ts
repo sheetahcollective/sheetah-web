@@ -17,7 +17,10 @@ export type KeywordGroup =
   | "Body therapies"
   | "Holistic health"
   | "Circles and ceremony"
-  | "Shops";
+  | "Retreats"
+  | "Lodging"
+  | "Shops"
+  | "Products";
 
 export const KEYWORDS: Keyword[] = [
   { slug: "sound-bath", label: "Sound bath", group: "Energy and sound", aliases: ["sound baths", "gong bath", "singing bowls"] },
@@ -56,11 +59,32 @@ export const KEYWORDS: Keyword[] = [
   { slug: "moon-circle", label: "Moon circle", group: "Circles and ceremony", aliases: ["moon circles", "new moon", "full moon"] },
   { slug: "womens-circle", label: "Women's circle", group: "Circles and ceremony", aliases: ["womens circle", "women circle", "sister circle"] },
   { slug: "cacao-ceremony", label: "Cacao ceremony", group: "Circles and ceremony", aliases: ["cacao"] },
-  { slug: "wellness-retreat", label: "Wellness retreat", group: "Circles and ceremony", aliases: ["retreat", "spiritual retreat"] },
+
+  // Dec 17, 2026 (Mary): "be sure to add lodging, retreats, and products"
+  { slug: "wellness-retreat", label: "Wellness retreat", group: "Retreats", aliases: ["retreat", "retreats", "spiritual retreat", "wellness retreats"] },
+  { slug: "meditation-retreat", label: "Meditation retreat", group: "Retreats", aliases: ["silent retreat", "meditation retreats", "mindfulness retreat"] },
+  { slug: "yoga-retreat", label: "Yoga retreat", group: "Retreats", aliases: ["yoga retreats", "yoga weekend"] },
+  { slug: "womens-retreat", label: "Women's retreat", group: "Retreats", aliases: ["womens retreat", "women retreat", "girls retreat"] },
+  { slug: "day-retreat", label: "Day retreat", group: "Retreats", aliases: ["one day retreat", "mini retreat", "online retreat", "virtual retreat"] },
+
+  { slug: "retreat-center", label: "Retreat center", group: "Lodging", aliases: ["retreat centre", "retreat house", "retreat centers"] },
+  { slug: "wellness-stay", label: "Wellness stay", group: "Lodging", aliases: ["lodging", "place to stay", "overnight stay", "getaway", "wellness getaway", "wellness lodging"] },
+  { slug: "wellness-resort", label: "Wellness resort", group: "Lodging", aliases: ["spa resort", "spa hotel", "wellness hotel"] },
+  { slug: "eco-lodge", label: "Eco lodge", group: "Lodging", aliases: ["eco-lodge", "glamping", "cabin", "cabins", "cabin stay"] },
 
   { slug: "crystal-shop", label: "Crystal shop", group: "Shops", aliases: ["crystals", "crystal store"] },
   { slug: "metaphysical-shop", label: "Metaphysical shop", group: "Shops", aliases: ["metaphysical store", "spiritual shop"] },
   { slug: "herb-shop", label: "Herb shop", group: "Shops", aliases: ["apothecary"] },
+
+  // Things to buy. These ship anywhere in the U.S. from shops Sheetah has checked.
+  { slug: "crystals-and-stones", label: "Crystals and stones", group: "Products", aliases: ["healing crystals", "gemstones", "crystal set", "buy crystals", "palm stone"] },
+  { slug: "tarot-decks", label: "Tarot and oracle decks", group: "Products", aliases: ["tarot deck", "tarot cards", "oracle cards", "oracle deck"] },
+  { slug: "candles", label: "Candles", group: "Products", aliases: ["candle", "ritual candles", "intention candles"] },
+  { slug: "incense", label: "Incense", group: "Products", aliases: ["incense sticks", "resin incense"] },
+  { slug: "singing-bowl", label: "Singing bowl", group: "Products", aliases: ["crystal singing bowl", "tibetan singing bowl"] },
+  { slug: "herbal-tea", label: "Herbal tea", group: "Products", aliases: ["tea", "loose leaf tea", "tea blend", "tea blends"] },
+  { slug: "journals", label: "Journals", group: "Products", aliases: ["journal", "moon journal", "manifestation journal"] },
+  { slug: "meditation-cushion", label: "Meditation cushion", group: "Products", aliases: ["zafu", "meditation pillow"] },
 ];
 
 export const KEYWORD_GROUPS: KeywordGroup[] = [
@@ -70,7 +94,10 @@ export const KEYWORD_GROUPS: KeywordGroup[] = [
   "Body therapies",
   "Holistic health",
   "Circles and ceremony",
+  "Retreats",
+  "Lodging",
   "Shops",
+  "Products",
 ];
 
 export const POPULAR = ["sound-bath", "reiki", "tarot-reading", "breathwork", "moon-circle", "crystal-shop", "herbalist"];

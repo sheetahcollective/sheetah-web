@@ -20,6 +20,8 @@ export type CatalogItem = {
   rating: number;
   ratingCount: number;
   groups: KeywordGroup[];
+  /** Keyword slugs this item is a direct answer to (a product search or match). */
+  practices?: string[];
 };
 
 export const CATALOG: CatalogItem[] = [
@@ -33,15 +35,23 @@ export const CATALOG: CatalogItem[] = [
   // Online sessions from Michigan partners (Dec 17: they can match anyone in the U.S.)
   { id: "exp-reiki-distance", kind: "experience", name: "Distance reiki over video", seller: "Still Water Reiki", price: 50, detail: "Online · 45 min · weekday evenings, Eastern time", rating: 4.8, ratingCount: 22, groups: ["Energy and sound"] },
   { id: "exp-breath-online", kind: "experience", name: "Online breathwork circle", seller: "Still Point Studio", price: 15, detail: "Online · Sun 10:00 AM Eastern · 60 min", rating: 4.7, ratingCount: 31, groups: ["Movement and mindfulness", "Circles and ceremony"] },
+  // Retreats and stays (Dec 17: trips, so shown to anyone in the U.S.)
+  { id: "ret-weekend-lake", kind: "experience", name: "Weekend lake retreat, meals included", seller: "Lakelight Retreats", price: 495, detail: "Fri to Sun · shared or private room · yoga, quiet time, lake swims", rating: 4.9, ratingCount: 36, groups: ["Retreats", "Lodging"], practices: ["wellness-retreat", "yoga-retreat", "womens-retreat", "meditation-retreat"] },
+  { id: "ret-online-day", kind: "experience", name: "Online day retreat", seller: "Lakelight Retreats", price: 45, detail: "Online · Sat 10:00 AM to 3:00 PM Eastern · breaks built in", rating: 4.8, ratingCount: 19, groups: ["Retreats"], practices: ["day-retreat", "wellness-retreat", "meditation-retreat"] },
+  { id: "stay-cedar-2night", kind: "experience", name: "Two-night cabin stay", seller: "Cedar Hollow Retreat House", price: 340, detail: "2 nights · sleeps 2 · sauna and lake access", rating: 4.8, ratingCount: 58, groups: ["Lodging", "Retreats"], practices: ["retreat-center", "wellness-stay", "eco-lodge", "wellness-resort"] },
 
   // Products
-  { id: "prd-candle-lav", kind: "product", name: "Lavender and cedar candle", seller: "Thistle & Smoke", price: 24, detail: "Hand-poured soy, 8 oz", rating: 4.7, ratingCount: 88, groups: ["Energy and sound", "Circles and ceremony", "Movement and mindfulness"] },
-  { id: "prd-eye-mask", kind: "product", name: "Weighted silk eye pillow", seller: "Lantern & Moth", price: 28, detail: "Flax and lavender fill", rating: 4.6, ratingCount: 34, groups: ["Energy and sound", "Movement and mindfulness", "Body therapies"] },
-  { id: "prd-amethyst", kind: "product", name: "Amethyst palm stone", seller: "Lantern & Moth", price: 18, detail: "About 2 inches, polished", rating: 4.8, ratingCount: 120, groups: ["Energy and sound", "Spiritual and intuitive", "Shops"] },
-  { id: "prd-journal", kind: "product", name: "Moon cycle journal", seller: "Lantern & Moth", price: 22, detail: "Undated, 13 moons", rating: 4.5, ratingCount: 47, groups: ["Spiritual and intuitive", "Circles and ceremony", "Movement and mindfulness"] },
-  { id: "prd-deck", kind: "product", name: "Beginner tarot deck", seller: "Hollow Oak Studio", price: 32, detail: "78 cards and guidebook", rating: 4.4, ratingCount: 29, groups: ["Spiritual and intuitive"] },
-  { id: "prd-tea", kind: "product", name: "Calm evening herbal tea", seller: "Thistle & Smoke", price: 14, detail: "Chamomile, lemon balm, 20 bags", rating: 4.7, ratingCount: 76, groups: ["Holistic health", "Body therapies", "Shops"] },
+  { id: "prd-candle-lav", kind: "product", name: "Lavender and cedar candle", seller: "Thistle & Smoke", price: 24, detail: "Hand-poured soy, 8 oz", rating: 4.7, ratingCount: 88, groups: ["Energy and sound", "Circles and ceremony", "Movement and mindfulness", "Products"], practices: ["candles"] },
+  { id: "prd-eye-mask", kind: "product", name: "Weighted silk eye pillow", seller: "Lantern & Moth", price: 28, detail: "Flax and lavender fill", rating: 4.6, ratingCount: 34, groups: ["Energy and sound", "Movement and mindfulness", "Body therapies", "Products", "Lodging", "Retreats"] },
+  { id: "prd-amethyst", kind: "product", name: "Amethyst palm stone", seller: "Lantern & Moth", price: 18, detail: "About 2 inches, polished", rating: 4.8, ratingCount: 120, groups: ["Energy and sound", "Spiritual and intuitive", "Shops", "Products"], practices: ["crystals-and-stones"] },
+  { id: "prd-journal", kind: "product", name: "Moon cycle journal", seller: "Lantern & Moth", price: 22, detail: "Undated, 13 moons", rating: 4.5, ratingCount: 47, groups: ["Spiritual and intuitive", "Circles and ceremony", "Movement and mindfulness", "Products"], practices: ["journals"] },
+  { id: "prd-deck", kind: "product", name: "Beginner tarot deck", seller: "Hollow Oak Studio", price: 32, detail: "78 cards and guidebook", rating: 4.4, ratingCount: 29, groups: ["Spiritual and intuitive", "Products"], practices: ["tarot-decks"] },
+  { id: "prd-tea", kind: "product", name: "Calm evening herbal tea", seller: "Thistle & Smoke", price: 14, detail: "Chamomile, lemon balm, 20 bags", rating: 4.7, ratingCount: 76, groups: ["Holistic health", "Body therapies", "Shops", "Products"], practices: ["herbal-tea"] },
   { id: "prd-oil", kind: "product", name: "Roll-on calming oil", seller: "Thistle & Smoke", price: 16, detail: "Lavender and frankincense, 10 ml", rating: 4.3, ratingCount: 21, groups: ["Holistic health", "Body therapies", "Circles and ceremony"] },
+  { id: "prd-crystal-set", kind: "product", name: "Starter crystal set", seller: "Lantern & Moth", price: 34, detail: "Amethyst, rose quartz and clear quartz, with a card on each", rating: 4.8, ratingCount: 95, groups: ["Products", "Energy and sound", "Shops"], practices: ["crystals-and-stones"] },
+  { id: "prd-bowl", kind: "product", name: "Brass singing bowl, 5 inch", seller: "Lantern & Moth", price: 58, detail: "With cushion and striker", rating: 4.7, ratingCount: 41, groups: ["Products", "Energy and sound"], practices: ["singing-bowl"] },
+  { id: "prd-incense", kind: "product", name: "Cedar resin incense", seller: "Lantern & Moth", price: 12, detail: "30 sticks, low smoke", rating: 4.6, ratingCount: 63, groups: ["Products", "Circles and ceremony", "Retreats"], practices: ["incense"] },
+  { id: "prd-cushion", kind: "product", name: "Buckwheat meditation cushion", seller: "Lantern & Moth", price: 48, detail: "Removable cotton cover, plum", rating: 4.7, ratingCount: 52, groups: ["Products", "Movement and mindfulness", "Retreats", "Lodging"], practices: ["meditation-cushion"] },
   { id: "prd-cacao", kind: "product", name: "Ceremonial cacao", seller: "Thistle & Smoke", price: 26, detail: "8 oz, unsweetened", rating: 4.8, ratingCount: 39, groups: ["Circles and ceremony"] },
 ];
 
@@ -58,7 +68,8 @@ export type Bundle = { experience?: CatalogItem; products: CatalogItem[] };
  * best rated first. Swap for real matching once partners and shops are live.
  */
 export function bundleFor(group: KeywordGroup, maxProducts = 3): Bundle {
-  const experience = CATALOG.find((i) => i.kind === "experience" && i.groups.includes(group)) ?? CATALOG[0];
+  // A product search pairs with things to buy, not a session someone didn't ask for.
+  const experience = group === "Products" ? undefined : CATALOG.find((i) => i.kind === "experience" && i.groups.includes(group)) ?? CATALOG[0];
   const products = CATALOG.filter((i) => i.kind === "product" && i.groups.includes(group))
     .sort((a, b) => b.rating - a.rating)
     .slice(0, Math.max(1, Math.min(3, maxProducts)));
@@ -66,3 +77,10 @@ export function bundleFor(group: KeywordGroup, maxProducts = 3): Bundle {
 }
 
 export const money = (n: number) => `$${n.toFixed(n % 1 ? 2 : 0)}`;
+
+/** Products that answer a keyword directly (Dec 17: a product can be a match or search result on its own). */
+export function productsFor(slug: string, group: KeywordGroup, n = 3): CatalogItem[] {
+  const direct = CATALOG.filter((i) => i.kind === "product" && i.practices?.includes(slug));
+  const near = CATALOG.filter((i) => i.kind === "product" && !direct.includes(i) && i.groups.includes(group) && i.groups.includes("Products"));
+  return [...direct.sort((a, b) => b.rating - a.rating), ...near.sort((a, b) => b.rating - a.rating)].slice(0, n);
+}

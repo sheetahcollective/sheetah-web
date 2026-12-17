@@ -39,6 +39,9 @@ const GROUP_TO_CATEGORY: Record<string, string> = {
   "Movement and mindfulness": "yoga",
   "Body therapies": "massage",
   "Holistic health": "wellness",
+  Retreats: "wellness",
+  Products: "metaphysical",
+  // Lodging: only listings whose name says so (no directory category for stays yet).
 };
 
 /**
@@ -48,7 +51,7 @@ const GROUP_TO_CATEGORY: Record<string, string> = {
 export function listingsForKeyword(keyword: { label: string; group: string; aliases?: string[] }): Listing[] {
   const words = [keyword.label, ...(keyword.aliases ?? [])]
     .flatMap((s) => s.toLowerCase().split(/\s+/))
-    .filter((w) => w.length > 3 && !["reading", "healing", "therapy", "shop", "shops"].includes(w));
+    .filter((w) => w.length > 3 && !["reading", "healing", "therapy", "shop", "shops", "stay", "wellness"].includes(w));
   const cat = GROUP_TO_CATEGORY[keyword.group];
   const byName = LISTINGS.filter((l) => words.some((w) => l.name.toLowerCase().includes(w)));
   const byCat = cat ? LISTINGS.filter((l) => l.category.toLowerCase().includes(cat) && !byName.includes(l)) : [];
