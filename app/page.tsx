@@ -80,7 +80,7 @@ export default function Home() {
             </div>
             <Link href="/ask" className="row" style={{ marginTop: 32, textDecoration: "none", color: "var(--ink)" }}>
               <Image src="/brand/eye.png" alt="" width={26} height={28} />
-              <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: 20 }}>Not sure what to type? <em style={{ color: "var(--pink)", whiteSpace: "nowrap" }}>Just tell me.&nbsp;<span aria-hidden="true" style={{ color: "var(--berry)", fontStyle: "normal" }}>→</span></em></span>
+              <span style={{ fontFamily: "var(--serif)", fontStyle: "italic", fontSize: 20 }}>Not sure what to type? <em style={{ color: "var(--pink)", whiteSpace: "nowrap" }}>Just tell me.&nbsp;<span aria-hidden="true" style={{ color: "var(--plum)", fontStyle: "normal" }}>→</span></em></span>
             </Link>
           </div>
 

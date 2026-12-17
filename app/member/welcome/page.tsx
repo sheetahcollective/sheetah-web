@@ -29,7 +29,7 @@ export default function Welcome() {
                   <strong className="ct" style={{ display: "block" }}>{s.title}</strong>
                   <span className="small">{s.line}</span>
                 </span>
-                <span aria-hidden="true" style={{ color: "var(--berry)", fontWeight: 700 }}>→</span>
+                <span aria-hidden="true" style={{ color: "var(--plum)", fontWeight: 700 }}>→</span>
               </Link>
             </li>
           ))}
