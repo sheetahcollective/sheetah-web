@@ -36,7 +36,7 @@ export function SavedLists() {
             {items.map((s) => (
               <li key={s.id}>
                 <div className="row-item">
-                  <Art g={s.glyph} tint={s.tint} className="thumb" />
+                  <Art g={s.glyph} tint={s.tint} className="thumb" hints={[s.q, s.line]} />
                   <div style={{ minWidth: 0 }}>
                     <p className="t">
                       <Link href={`/search?q=${encodeURIComponent(s.q)}`} style={{ color: "inherit", textDecoration: "none" }}>{s.name}</Link>
@@ -92,7 +92,7 @@ export function SavedLists() {
             {VISITS.map((v) => (
               <li key={v.id}>
                 <div className="row-item">
-                  <Art g={v.glyph} tint={v.tint} className="thumb" />
+                  <Art g={v.glyph} tint={v.tint} className="thumb" hints={[v.what]} />
                   <div style={{ minWidth: 0 }}>
                     <p className="t">{v.name}</p>
                     <p className="s">{v.what} · {v.when}</p>

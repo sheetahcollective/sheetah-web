@@ -1,3 +1,4 @@
+import { Pic } from "@/components/Pic";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PartnerHeader } from "@/components/PartnerHeader";
@@ -37,7 +38,7 @@ export default function PartnerProfile() {
             </PreviewForm>
           </section>
           <section aria-labelledby="prev-h" className="card" style={{ overflow: "hidden" }}>
-            <div className="photo tint-2" aria-hidden="true">Your photo</div>
+            <Pic pic="studio" className="photo" alt="Sample picture of a calm studio, shown until you add your own photo" />
             <div className="card-pad stack">
               <p className="eb" id="prev-h">How members see you</p>
               <h2 className="ct">{PARTNER.business}</h2>

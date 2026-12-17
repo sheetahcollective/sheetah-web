@@ -94,7 +94,7 @@ export default async function EventPage({ params }: Props) {
         <p className="small"><Link href="/events">← Happening this month</Link></p>
         <div className="grid g2" style={{ alignItems: "start", marginTop: 16 }}>
           <div className="stack" style={{ gap: 16 }}>
-            <Art g={GLYPH[e.group] ?? "moon"} tint={e.group === "Circles and ceremony" ? "tint-1" : "tint-2"} style={{ borderRadius: 16, aspectRatio: "16 / 7" }} />
+            <Art g={GLYPH[e.group] ?? "moon"} tint={e.group === "Circles and ceremony" ? "tint-1" : "tint-2"} hints={[e.keyword, e.title, e.group]} eager style={{ borderRadius: 16, aspectRatio: "16 / 7" }} />
             <div className="row" style={{ gap: 8 }}>
               <EventStatus start={e.start} end={e.end} cancelled={e.cancelled} builtAt={builtAt} />
               {e.sponsored && <span className="badge badge-gold">Sponsored</span>}
@@ -140,7 +140,7 @@ export default async function EventPage({ params }: Props) {
               {e.source.kind === "eventbrite" ? " Sheetah isn't owned or run by Eventbrite." : ""}
             </p>
           </div>
-          <EventBundle eventTitle={e.title} ticketHref={e.url} ticketRel={rel} products={products} />
+          <EventBundle eventTitle={e.title} eventKeyword={e.keyword} ticketHref={e.url} ticketRel={rel} products={products} />
         </div>
         {more.length > 0 && (
           <section aria-labelledby="more-h" style={{ marginTop: 56 }}>

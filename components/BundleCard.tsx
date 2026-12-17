@@ -1,5 +1,6 @@
 "use client";
 
+import { Pic } from "@/components/Pic";
 import { useState } from "react";
 import Link from "next/link";
 import { addToCart, useCart } from "@/lib/cart";
@@ -10,9 +11,7 @@ import { JoinPrompt } from "./JoinPrompt";
 function Line({ item, inCart }: { item: CatalogItem; inCart: boolean }) {
   return (
     <li className="bundle-line">
-      <div className={`photo tint-${item.kind === "experience" ? 1 : 3}`} aria-hidden="true">
-        {item.kind === "experience" ? "Event" : "Item"}
-      </div>
+      <Pic hints={[item.name, item.detail, ...item.groups]} className="photo" />
       <div style={{ minWidth: 0 }}>
         <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>
           {item.kind === "experience" ? "Experience" : "Product"} · {item.seller}

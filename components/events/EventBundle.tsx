@@ -1,5 +1,6 @@
 "use client";
 
+import { Pic } from "@/components/Pic";
 import Link from "next/link";
 import { addToCart, useCart } from "@/lib/cart";
 import { money, type CatalogItem } from "@/lib/sample/catalog";
@@ -12,7 +13,7 @@ import { JoinPrompt } from "@/components/JoinPrompt";
  * tickets stay on the organizer's own page, so only the products go in the
  * cart. Products are sample items until shops are live.
  */
-export function EventBundle({ eventTitle, ticketHref, ticketRel, products }: { eventTitle: string; ticketHref: string; ticketRel: string; products: CatalogItem[] }) {
+export function EventBundle({ eventTitle, eventKeyword, ticketHref, ticketRel, products }: { eventTitle: string; eventKeyword?: string; ticketHref: string; ticketRel: string; products: CatalogItem[] }) {
   const lines = useCart();
   const inCart = (id: string) => lines.some((l) => l.id === id);
   const allIn = products.every((p) => inCart(p.id));
@@ -27,7 +28,7 @@ export function EventBundle({ eventTitle, ticketHref, ticketRel, products }: { e
       <p className="small" style={{ margin: "6px 0 0" }}>Book the event with the organizer, then add a few things to bring home.</p>
       <ul className="ls bundle-lines">
         <li className="bundle-line">
-          <div className="photo tint-1" aria-hidden="true">Event</div>
+          <Pic hints={[eventKeyword, eventTitle]} className="photo" />
           <div style={{ minWidth: 0 }}>
             <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>Experience</p>
             <p style={{ margin: "2px 0 0", fontWeight: 700 }}>{eventTitle}</p>
@@ -39,7 +40,7 @@ export function EventBundle({ eventTitle, ticketHref, ticketRel, products }: { e
         </li>
         {products.map((p) => (
           <li key={p.id} className="bundle-line">
-            <div className="photo tint-3" aria-hidden="true">Item</div>
+            <Pic hints={[p.name, p.detail, ...p.groups]} className="photo" />
             <div style={{ minWidth: 0 }}>
               <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>Product · {p.seller}</p>
               <p style={{ margin: "2px 0 0", fontWeight: 700 }}>{p.name}</p>

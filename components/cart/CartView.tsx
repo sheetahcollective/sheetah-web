@@ -1,5 +1,6 @@
 "use client";
 
+import { Pic } from "@/components/Pic";
 import Link from "next/link";
 import { clearCart, removeFromCart, setQty, useCart } from "@/lib/cart";
 import { itemById, money } from "@/lib/sample/catalog";
@@ -38,9 +39,7 @@ export function CartView({ checkout = false, signedIn = false }: { checkout?: bo
         <ul className="ls bundle-lines">
           {lines.map((l) => (
             <li key={l.id} className="bundle-line">
-              <div className={`photo tint-${l.item.kind === "experience" ? 1 : 3}`} aria-hidden="true">
-                {l.item.kind === "experience" ? "Event" : "Item"}
-              </div>
+              <Pic hints={[l.item.name, l.item.detail, ...l.item.groups]} className="photo" />
               <div style={{ minWidth: 0 }}>
                 <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>
                   {l.item.kind === "experience" ? "Experience" : "Product"} · {l.item.seller}

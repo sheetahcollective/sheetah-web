@@ -280,6 +280,9 @@ legend { font-weight: 700; font-size: 14px; margin-bottom: 8px; padding: 0; }
 /* Picture placeholders: a celestial mark on a tint, never a grey "Photo" box */
 .art { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .art svg { width: 38%; max-width: 72px; height: auto; opacity: .7; }
+/* Dec 17: real pictures (components/Pic) fill their box */
+.art-pic img.pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+img.pic.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--lilac); }
 
 /* Rows with a thumbnail and an arrow (collections, saved) */
 .rows { list-style: none; margin: 0; padding: 0; }
