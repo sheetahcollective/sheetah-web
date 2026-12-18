@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+
+// Preview only (Dec 18, 2026), not on the live site. Mary asked to see what
+// real web results would look like on Sheetah outside Michigan before she
+// picks a search service. These are real public pages for Austin, TX, found
+// by a general web search on Dec 18 (Brave's own search page refuses
+// automated reads, so its exact order may differ). Titles and links are the
+// pages' own; the one-line notes are ours. A web search API like Brave's
+// returns a title, a link and the page's short description, not an address,
+// hours or photos.
+
+export const metadata: Metadata = {
+  title: "Preview: real web results for Austin",
+  robots: { index: false, follow: false },
+};
+
+type Pick = { kind: string; site: string; name: string; url: string; note: string };
+type Ask = { asked: string; picks: Pick[] };
+
+const ASKS: Ask[] = [
+  {
+    asked: "sound bath near me",
+    picks: [
+      { kind: "Event", site: "luma.com", name: "Restorative Sound Bath at Gevity", url: "https://luma.com/gevity-fhds", note: "A restorative sound bath hosted at Gevity, with its own event page." },
+      { kind: "Event", site: "eventbrite.com", name: "Sound 101 in the Salt Cave", url: "https://www.eventbrite.com/e/sound-101-in-the-salt-cave-tickets-1553299924889", note: "An intro to sound healing, held in a salt cave." },
+      { kind: "Event", site: "eventbrite.com", name: "Nervous System Balancing Sound Bath", url: "https://www.eventbrite.com/e/nervous-system-balancing-sound-bath-tickets-1357430945499", note: "A sound bath built around settling your nervous system." },
+      { kind: "Event", site: "austin.culturemap.com", name: "Tom Montagliano's Immersive Sound Bath", url: "https://austin.culturemap.com/eventdetail/tom-montaglianos-immersive-sound-bath", note: "An immersive sound bath listed on a local Austin events calendar." },
+      { kind: "Group", site: "meetup.com", name: "Sound Bath Meditation ATX", url: "https://www.meetup.com/sound-bath-meditation-atx/events/308018168", note: "A local meetup group that holds regular sound bath meditations." },
+    ],
+  },
+  {
+    asked: "holistic fairs in my area",
+    picks: [
+      { kind: "Event", site: "eventbrite.com", name: "Metaphysical and Holistic Life Expo, Austin", url: "https://www.eventbrite.com/e/metaphysical-and-holistic-life-expo-austin-tickets-1977154051993", note: "A metaphysical and holistic expo in Austin, with tickets on its page." },
+      { kind: "Event listing", site: "cantonfair.net", name: "Body Mind Spirit Expo Austin 2027", url: "https://www.cantonfair.net/event/21468-body-mind-spirit-expo-austin", note: "A fair directory's page for the 2027 Body Mind Spirit Expo in Austin." },
+      { kind: "Event listing", site: "cantonfair.net", name: "Austin Metaphysical & Holistic Life Expo 2027", url: "https://www.cantonfair.net/event/23148-austin-metaphysical-holistic-life-expo", note: "The same fair directory's page for next year's Austin expo." },
+      { kind: "Event", site: "communityimpact.com", name: "Holistic Wellness Market", url: "https://communityimpact.com/austin/calendar/holistic-wellness-market-cmx3jp03h0mmk01mhhhijwnm7/", note: "A holistic wellness market on a local Austin news calendar." },
+    ],
+  },
+  {
+    asked: "silent retreats",
+    picks: [
+      { kind: "Retreat list", site: "bookretreats.com", name: "Silent retreats near Austin", url: "https://www.bookretreats.com/s/yoga-retreats/silent-retreats/austin", note: "A booking site's list of silent retreats around Austin." },
+      { kind: "Retreat", site: "retreat.guru", name: "One Day Silent Retreat", url: "https://retreat.guru/events/12657-254/one-day-silent-retreat-january-30", note: "A one-day silent retreat on a retreat booking site." },
+      { kind: "Retreat", site: "retreat.guru", name: "3-Day Silent Retreat", url: "https://retreat.guru/events/12657-315/3-day-silent-retreat-february-5", note: "A three-day silent retreat from the same host." },
+      { kind: "Retreat list", site: "bookretreats.com", name: "Stillness retreats near Austin", url: "https://www.bookretreats.com/s/meditation-retreats/stillness-retreats/austin", note: "A booking site's list of meditation and stillness retreats near Austin." },
+    ],
+  },
+];
+
+export default function BravePreview() {
+  return (
+    <>
+      <SiteHeader current="/ask" />
+      <main id="main" className="dark starfield">
+        <div className="wrap section" style={{ maxWidth: 760 }}>
+          <span className="badge badge-sample">Preview</span>
+          <h1 style={{ marginTop: 12 }}>Real web results for Austin, TX</h1>
+          <p>
+            This is what Ask Sheetah&apos;s &ldquo;Found on the web&rdquo; picks would look like with a web search service
+            like Brave, for someone in Austin. The pages are real. Each one comes with a title, a link and a short
+            description, but no address, hours, map or photo.
+          </p>
+          {ASKS.map((a, i) => (
+            <section key={a.asked} aria-labelledby={`ask-${i}`} style={{ marginTop: 36 }}>
+              <p className="eb" style={{ margin: 0 }}>You asked</p>
+              <h2 id={`ask-${i}`} style={{ margin: "4px 0 14px" }}>&ldquo;{a.asked}&rdquo; in Austin, TX</h2>
+              <div className="card card-pad web-picks" style={{ color: "var(--ink)" }}>
+                <div className="row between">
+                  <h3 className="ct" style={{ margin: 0 }}>Found on the web</h3>
+                  <span className="badge badge-sample">Preview</span>
+                </div>
+                <p className="small" style={{ margin: "6px 0 0" }}>
+                  Near Austin, TX. I haven&apos;t checked these myself, so there&apos;s no booking or crystal rating here. Go by their own site.
+                </p>
+                <ul className="ls" style={{ marginTop: 12 }}>
+                  {a.picks.map((p) => (
+                    <li key={p.url} className="web-pick">
+                      <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{p.kind} · {p.site}</p>
+                      <a href={p.url} target="_blank" rel="noopener nofollow" style={{ fontWeight: 700 }}>{p.name}</a>
+                      <p className="small" style={{ margin: "2px 0 0" }}>{p.note}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
