@@ -3,7 +3,7 @@
 import { Pic } from "@/components/Pic";
 import Link from "next/link";
 import { clearCart, removeFromCart, setQty, useCart } from "@/lib/cart";
-import { itemById, money } from "@/lib/sample/catalog";
+import { KIND_LABEL, itemById, money } from "@/lib/sample/catalog";
 import { Tbd } from "@/components/Tbd";
 import { JoinPrompt } from "@/components/JoinPrompt";
 
@@ -42,7 +42,7 @@ export function CartView({ checkout = false, signedIn = false }: { checkout?: bo
               <Pic hints={[l.item.name, l.item.detail, ...l.item.groups]} className="photo" />
               <div style={{ minWidth: 0 }}>
                 <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>
-                  {l.item.kind === "experience" ? "Experience" : "Product"} · {l.item.seller}
+                  {KIND_LABEL[l.item.kind]} · {l.item.seller}
                 </p>
                 <p style={{ margin: "2px 0 0", fontWeight: 700 }}>{l.item.name}</p>
                 <p className="small" style={{ margin: "2px 0 0" }}>

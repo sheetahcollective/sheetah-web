@@ -22,7 +22,7 @@ export default async function OgImage() {
             <img src={eyeSrc} width={56} height={61} alt="" />
             <span style={{ fontSize: 56, fontStyle: "italic", fontWeight: 700 }}>sheetah</span>
           </div>
-          <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.1, marginTop: 32, maxWidth: 680 }}>Every bit of woo nearby, in one search.</div>
+          <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.1, marginTop: 32, maxWidth: 680 }}>Crystals, cortisol, and everything in between.</div>
           <div style={{ fontSize: 26, color: "#C2A14D", marginTop: 28, letterSpacing: 4, textTransform: "uppercase" }}>Free for everyone</div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}

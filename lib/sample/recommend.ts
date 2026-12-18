@@ -70,7 +70,7 @@ export function recommend(signals: Signal[]): { bundle: Bundle | null; topGroup:
 
   const mightLike: Pick[] = [];
   for (const [g] of ranked) {
-    for (const item of CATALOG) {
+    for (const item of CATALOG.filter((i) => i.kind === "experience" || i.kind === "product")) {
       if (mightLike.length >= 3) break;
       if (!item.groups.includes(g) || owned.has(item.id) || inBundle.has(item.id) || mightLike.some((p) => p.item.id === item.id)) continue;
       mightLike.push({ item, why: reasonFor(g) });
@@ -80,7 +80,7 @@ export function recommend(signals: Signal[]): { bundle: Bundle | null; topGroup:
   // Wildcard: the best-rated thing from an area the member hasn't touched.
   const seen = new Set(ranked.map(([g]) => g));
   const fresh = KEYWORD_GROUPS.filter((g) => !seen.has(g));
-  const wildItem = CATALOG.filter((i) => i.groups.some((g) => fresh.includes(g)) && !owned.has(i.id) && !inBundle.has(i.id) && !mightLike.some((p) => p.item.id === i.id))
+  const wildItem = CATALOG.filter((i) => (i.kind === "experience" || i.kind === "product") && i.groups.some((g) => fresh.includes(g)) && !owned.has(i.id) && !inBundle.has(i.id) && !mightLike.some((p) => p.item.id === i.id))
     .sort((a, b) => b.rating - a.rating)[0];
   const wildcard = wildItem ? { item: wildItem, why: "Something you haven't tried yet. Members who love sound baths often like it too." } : null;
 

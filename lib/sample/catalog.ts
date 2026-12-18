@@ -5,7 +5,10 @@
 
 import type { KeywordGroup } from "@/lib/keywords";
 
-export type ItemKind = "experience" | "product";
+// Dec 18 (Mary's call): "Take it home" bundles also carry a book and a
+// playlist (layer two: books, music, art, travel). Books are bought; a
+// playlist is free and never goes in the cart.
+export type ItemKind = "experience" | "product" | "book" | "playlist";
 
 export type CatalogItem = {
   id: string;
@@ -52,15 +55,44 @@ export const CATALOG: CatalogItem[] = [
   { id: "prd-bowl", kind: "product", name: "Brass singing bowl, 5 inch", seller: "Lantern & Moth", price: 58, detail: "With cushion and striker", rating: 4.7, ratingCount: 41, groups: ["Products", "Energy and sound"], practices: ["singing-bowl"] },
   { id: "prd-incense", kind: "product", name: "Cedar resin incense", seller: "Lantern & Moth", price: 12, detail: "30 sticks, low smoke", rating: 4.6, ratingCount: 63, groups: ["Products", "Circles and ceremony", "Retreats"], practices: ["incense"] },
   { id: "prd-cushion", kind: "product", name: "Buckwheat meditation cushion", seller: "Lantern & Moth", price: 48, detail: "Removable cotton cover, plum", rating: 4.7, ratingCount: 52, groups: ["Products", "Movement and mindfulness", "Retreats", "Lodging"], practices: ["meditation-cushion"] },
+  // Dec 18: tools for the practice and culture-led merch (her list: biomats, sage kits, frequency devices, art prints)
+  { id: "prd-tuning", kind: "product", name: "Tuning fork set with striker", seller: "Lantern & Moth", price: 42, detail: "Three forks in a cloth roll", rating: 4.6, ratingCount: 28, groups: ["Products", "Energy and sound", "Body therapies"], practices: ["singing-bowl"] },
+  { id: "prd-mat", kind: "product", name: "Infrared crystal mat", seller: "Lantern & Moth", price: 389, detail: "Amethyst and tourmaline, full length, with carry bag", rating: 4.7, ratingCount: 17, groups: ["Products", "Body therapies", "Holistic health"], practices: ["crystals-and-stones"] },
+  { id: "prd-sage-kit", kind: "product", name: "Cedar and lavender bundle kit", seller: "Thistle & Smoke", price: 22, detail: "Two bundles, a shell and a feather", rating: 4.7, ratingCount: 44, groups: ["Products", "Circles and ceremony", "Spiritual and intuitive"], practices: ["incense"] },
+  { id: "prd-print", kind: "product", name: "Moon phases art print", seller: "Plum Line Print Studio", price: 30, detail: "11 by 14 inches, signed by the artist", rating: 4.9, ratingCount: 23, groups: ["Products", "Spiritual and intuitive", "Circles and ceremony"] },
   { id: "prd-cacao", kind: "product", name: "Ceremonial cacao", seller: "Thistle & Smoke", price: 26, detail: "8 oz, unsweetened", rating: 4.8, ratingCount: 39, groups: ["Circles and ceremony"] },
+
+  // Books (Dec 18: layer two). Made-up titles from a made-up bookshop.
+  { id: "bk-sound", kind: "book", name: "Listening In: a pocket guide to sound baths", seller: "Moon & Margin Books", price: 18, detail: "Paperback · 160 pages", rating: 4.7, ratingCount: 31, groups: ["Energy and sound", "Body therapies"] },
+  { id: "bk-saturn", kind: "book", name: "Your Saturn Return, Gently", seller: "Moon & Margin Books", price: 21, detail: "Paperback · for the late-twenties wobble", rating: 4.8, ratingCount: 57, groups: ["Spiritual and intuitive"] },
+  { id: "bk-evenings", kind: "book", name: "Lights Low: rituals for slower evenings", seller: "Moon & Margin Books", price: 19, detail: "Hardback · small enough for a bedside table", rating: 4.6, ratingCount: 40, groups: ["Holistic health", "Movement and mindfulness", "Shops"] },
+  { id: "bk-moons", kind: "book", name: "Thirteen Moons: a circle keeper's notebook", seller: "Moon & Margin Books", price: 24, detail: "Paperback · prompts for each moon", rating: 4.8, ratingCount: 26, groups: ["Circles and ceremony"] },
+  { id: "bk-retreat", kind: "book", name: "Go Quiet: how to pick a retreat", seller: "Moon & Margin Books", price: 17, detail: "Paperback · what to ask before you book", rating: 4.5, ratingCount: 14, groups: ["Retreats", "Lodging"] },
+
+  // Playlists (Dec 18: layer two). Free, made up, never in the cart.
+  { id: "pl-hum", kind: "playlist", name: "Low hum", seller: "Sheetah playlists", price: 0, detail: "Bowls, drones and long notes · 52 min", rating: 4.8, ratingCount: 112, groups: ["Energy and sound", "Body therapies", "Holistic health"] },
+  { id: "pl-saturn", kind: "playlist", name: "Saturn return soundtrack", seller: "Sheetah playlists", price: 0, detail: "For the big feelings and the long drives · 1 hr 10 min", rating: 4.7, ratingCount: 64, groups: ["Spiritual and intuitive"] },
+  { id: "pl-wind", kind: "playlist", name: "Wind down", seller: "Sheetah playlists", price: 0, detail: "Soft piano and rain · 45 min", rating: 4.9, ratingCount: 140, groups: ["Movement and mindfulness", "Shops"] },
+  { id: "pl-moon", kind: "playlist", name: "Moon circle", seller: "Sheetah playlists", price: 0, detail: "Frame drums and voices · 38 min", rating: 4.7, ratingCount: 47, groups: ["Circles and ceremony"] },
+  { id: "pl-road", kind: "playlist", name: "Road to the retreat", seller: "Sheetah playlists", price: 0, detail: "Windows-down songs · 1 hr 20 min", rating: 4.6, ratingCount: 33, groups: ["Retreats", "Lodging"] },
 ];
+
+/** Things that can go in the cart: experiences, products and books, never a free playlist. */
+export const isBuyable = (i: CatalogItem) => i.kind !== "playlist";
+
+export const KIND_LABEL: Record<ItemKind, string> = {
+  experience: "Experience",
+  product: "Product",
+  book: "Book",
+  playlist: "Playlist",
+};
 
 export function itemById(id: string): CatalogItem | undefined {
   return CATALOG.find((i) => i.id === id);
 }
 
 /** experience is left out when there's no partner to book (Dec 17: products ship anywhere). */
-export type Bundle = { experience?: CatalogItem; products: CatalogItem[] };
+export type Bundle = { experience?: CatalogItem; products: CatalogItem[]; book?: CatalogItem; playlist?: CatalogItem };
 
 /**
  * One related experience and 1 to 3 related products for a keyword group.
@@ -73,7 +105,10 @@ export function bundleFor(group: KeywordGroup, maxProducts = 3): Bundle {
   const products = CATALOG.filter((i) => i.kind === "product" && i.groups.includes(group))
     .sort((a, b) => b.rating - a.rating)
     .slice(0, Math.max(1, Math.min(3, maxProducts)));
-  return { experience, products: products.length ? products : [CATALOG.find((i) => i.kind === "product")!] };
+  // Dec 18: "Take it home" adds something to read and something to listen to.
+  const book = CATALOG.find((i) => i.kind === "book" && i.groups.includes(group)) ?? CATALOG.find((i) => i.id === "bk-evenings");
+  const playlist = CATALOG.find((i) => i.kind === "playlist" && i.groups.includes(group)) ?? CATALOG.find((i) => i.id === "pl-hum");
+  return { experience, products: products.length ? products : [CATALOG.find((i) => i.kind === "product")!], book, playlist };
 }
 
 export const money = (n: number) => `$${n.toFixed(n % 1 ? 2 : 0)}`;

@@ -7,7 +7,7 @@ import { LAUNCHED, ORGANIZATION, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Sheetah · Every bit of woo nearby, in one search", template: "%s · Sheetah" },
+  title: { default: "Sheetah · Crystals, cortisol, and everything in between", template: "%s · Sheetah" },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   // Search engines are kept out until launch. See lib/site.ts.
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE_NAME,
     locale: "en_US",
-    title: "Sheetah · Every bit of woo nearby, in one search",
+    title: "Sheetah · Crystals, cortisol, and everything in between",
     description: SITE_DESCRIPTION,
   },
   twitter: { card: "summary_large_image" },

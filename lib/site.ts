@@ -34,7 +34,7 @@ export const BRAND = {
   oneLine: "Free woobeing search for the U.S.: sound baths, reiki, tarot, breathwork, moon circles and the people who offer them.",
   description:
     "Sheetah is a free search for woobeing anywhere in the U.S. Find sound baths, reiki, tarot, breathwork, moon circles, retreats, places to stay, crystal shops and things to buy, and the people who offer them. Featured businesses and Ask Sheetah matching start in Michigan.",
-  slogan: "Every bit of woo nearby, in one search.",
+  slogan: "Crystals, cortisol, and everything in between.",
   /**
    * Social and outside profiles. Add each full address once it's final
    * (Instagram, TikTok, Facebook, ChatGPT Business Hub profile, later Wikidata).

@@ -31,6 +31,7 @@ export default function MemberDashboard() {
             <h1 className="h2" style={{ marginTop: 12 }}>
               Welcome back, {MEMBER.first}. <em>Here&apos;s what&apos;s yours.</em>
             </h1>
+            <p style={{ margin: "12px 0 0", color: "rgba(250,248,242,.8)" }}>Your concierge for the seeker in you.</p>
             <div className="grid g4" style={{ marginTop: 32, gap: 16 }}>
               <div className="stat"><strong>{MEMBER.points}</strong><span>points</span></div>
               <div className="stat"><strong>{WARRIORS.length}</strong><span>Woobeing Warriors saved</span></div>
@@ -52,7 +53,7 @@ export default function MemberDashboard() {
             {picks.bundle && (
               <BundleCard
                 bundle={picks.bundle}
-                title="A bundle for you"
+                title="Take it home"
                 intro={`Because you keep coming back to ${picks.topGroup?.toLowerCase()}.`}
                 bundleName="Your picked bundle"
                 signedIn
@@ -92,6 +93,19 @@ export default function MemberDashboard() {
                 </section>
               )}
             </div>
+          </div>
+        </section>
+
+        {/* Dec 18 (Mary's call): layer three, shown as coming later, no health claims */}
+        <section aria-labelledby="watch-h" className="wrap section-tight" style={{ paddingTop: 0 }}>
+          <div className="layer-card layer-later">
+            <p className="layer-tag"><span className="badge">Coming later</span></p>
+            <h2 id="watch-h" className="h3">See what&apos;s working for you</h2>
+            <p className="small">
+              One day you&apos;ll be able to connect an Apple Watch, Garmin or Oura, if you want to, and see how your sleep and heart rate
+              line up with what you book. Nothing connects yet, and nothing is read from your devices.{" "}
+              <Tbd k="memberPlan">whether this becomes a paid plan</Tbd>
+            </p>
           </div>
         </section>
 
