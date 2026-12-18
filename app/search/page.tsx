@@ -52,7 +52,7 @@ export default async function SearchPage({ searchParams }: Props) {
   // Dec 17: outside Michigan, show Michigan partners who meet online and the waitlist
   const place = parsePlace(where);
   const outside = !!place && !inMichigan(place);
-  const online = keyword && outside ? PARTNERS.filter((p) => p.online && p.groups.includes(keyword.group)) : [];
+  const online = keyword && outside ? PARTNERS.filter((p) => p.online && p.practices.includes(keyword.slug)) : [];
   // Dec 17 (Mary): retreats and stays are trips, so Michigan ones show for everyone;
   // things to buy ship anywhere in the U.S. from shops Sheetah has checked.
   const isTrip = !!keyword && (keyword.group === "Retreats" || keyword.group === "Lodging");
@@ -112,9 +112,13 @@ export default async function SearchPage({ searchParams }: Props) {
                   />
                 ) : (
                   <BundleCard
-                    bundle={bundleFor(keyword!.group)}
+                    bundle={outside ? { products: bundleFor(keyword!.group).products } : bundleFor(keyword!.group)}
                     title={`Goes with ${keyword!.label.toLowerCase()}`}
-                    intro="One experience and a few things to bring home. Add any one, or add all as a bundle."
+                    intro={
+                      outside
+                        ? "A few things to bring home, from Michigan shops I've checked. They ship anywhere in the U.S."
+                        : "One experience and a few things to bring home. Add any one, or add all as a bundle."
+                    }
                   />
                 )}
               </div>

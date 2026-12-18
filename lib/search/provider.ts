@@ -1,6 +1,7 @@
 import type { Keyword } from "@/lib/keywords";
 import type { SearchResponse } from "./types";
 import { sampleResults, sampleWebPicks } from "./sample";
+import { inMichigan, parsePlace } from "@/lib/place";
 import { isClinical, norm } from "@/lib/events/core";
 
 /**
@@ -24,7 +25,8 @@ export async function runSearch(keyword: Keyword, place: string): Promise<Search
     // Example: if (provider === "google-places") return googlePlaces(keyword, place, key);
   }
 
-  return { mode: "sample", results: sampleResults(keyword, place) };
+  const parsed = parsePlace(place);
+  return { mode: "sample", results: sampleResults(keyword, parsed?.label ?? place, !!parsed && !inMichigan(parsed)) };
 }
 
 /**
