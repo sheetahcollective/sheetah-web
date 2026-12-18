@@ -53,7 +53,7 @@ const ASKS: Ask[] = [
   },
 ];
 
-type Place = { name: string; category: string; address: string; about: string };
+type Place = { name: string; category: string; address: string; about: string; website?: string };
 
 // Real Austin places, checked on Dec 18 against public listings and local news,
 // shown the way Foursquare's free (Pro) fields come back: name, category,
@@ -62,17 +62,27 @@ type Place = { name: string; category: string; address: string; about: string };
 // distances here are our rough stand-ins; Foursquare supplies its own.
 const PLACES: Record<string, Place[]> = {
   "sound bath near me": [
-    { name: "Bathe", category: "Bathhouse and spa", address: "2922 E Cesar Chavez St, Austin, TX", about: "about 2 mi" },
-    { name: "Gevity", category: "Gym and coworking", address: "104 E Highland Mall Blvd, Ste 125, Austin, TX", about: "about 5 mi" },
+    { name: "Bathe", category: "Bathhouse and spa", address: "2922 E Cesar Chavez St, Austin, TX", about: "about 2 mi" /* website not confirmed, so it is left out */ },
+    { name: "Gevity", category: "Gym and coworking", address: "104 E Highland Mall Blvd, Ste 125, Austin, TX", about: "about 5 mi", website: "https://www.livegevity.co/" },
   ],
   "holistic fairs in my area": [
-    { name: "Crystal Works", category: "Metaphysical shop", address: "908 W 12th St, Ste A, Austin, TX", about: "about 1 mi" },
+    { name: "Crystal Works", category: "Metaphysical shop", address: "908 W 12th St, Ste A, Austin, TX", about: "about 1 mi" /* website not confirmed, so it is left out */ },
   ],
   "silent retreats": [
-    { name: "Austin Zen Center", category: "Meditation center", address: "3014 Washington Square, Austin, TX", about: "about 3 mi" },
-    { name: "Appamada Zen Center", category: "Meditation center", address: "913 E 38th St, Austin, TX", about: "about 3 mi" },
+    { name: "Austin Zen Center", category: "Meditation center", address: "3014 Washington Square, Austin, TX", about: "about 3 mi", website: "https://austinzencenter.org/" },
+    { name: "Appamada Zen Center", category: "Meditation center", address: "913 E 38th St, Austin, TX", about: "about 3 mi", website: "https://appamada.org/" },
   ],
 };
+
+// Mary, Dec 18: show the website only (no phone, no directions), so the
+// clicks come through Sheetah. Places with no website are left out. Each link
+// carries utm_source=sheetah so the business can see Sheetah sent the visit.
+function tagged(url: string) {
+  const u = new URL(url);
+  u.searchParams.set("utm_source", "sheetah");
+  u.searchParams.set("utm_medium", "referral");
+  return u.toString();
+}
 
 const PLACE_NOTE: Record<string, string> = {
   "holistic fairs in my area": "Foursquare lists places, not events, so a fair search brings back shops and venues instead of the fair itself.",
@@ -108,8 +118,9 @@ export default function AustinPreview() {
                     {a.picks.map((p) => (
                       <li key={p.url} className="web-pick">
                         <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{p.kind} · {p.site}</p>
-                        <a href={p.url} target="_blank" rel="noopener nofollow" style={{ fontWeight: 700 }}>{p.name}</a>
+                        <strong>{p.name}</strong>
                         <p className="small" style={{ margin: "2px 0 0" }}>{p.note}</p>
+                        <a href={tagged(p.url)} target="_blank" rel="noopener nofollow" className="visit">Visit their site</a>
                       </li>
                     ))}
                   </ul>
@@ -124,15 +135,20 @@ export default function AustinPreview() {
                     Near Austin, TX. I haven&apos;t checked these myself, so there&apos;s no booking or crystal rating here. Go by their own site.
                   </p>
                   {PLACE_NOTE[a.asked] && <p className="small" style={{ margin: "8px 0 0", fontStyle: "italic" }}>{PLACE_NOTE[a.asked]}</p>}
+                  {(PLACES[a.asked] ?? []).filter((p) => p.website).length === 0 ? (
+                    <p className="small" style={{ margin: "12px 0 0" }}>Nothing nearby with its own website turned up. I&apos;d rather tell you that than guess.</p>
+                  ) : (
                   <ul className="ls" style={{ marginTop: 12 }}>
-                    {(PLACES[a.asked] ?? []).map((p) => (
+                    {(PLACES[a.asked] ?? []).filter((p) => p.website).map((p) => (
                       <li key={p.name} className="web-pick">
                         <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{p.category} · {p.about}</p>
                         <strong>{p.name}</strong>
                         <p className="small" style={{ margin: "2px 0 0" }}>{p.address}</p>
+                        <a href={tagged(p.website!)} target="_blank" rel="noopener nofollow" className="visit">Visit their site</a>
                       </li>
                     ))}
                   </ul>
+                  )}
                   <p className="small" style={{ margin: "14px 0 0", opacity: 0.75 }}>
                     Hours, photos and ratings cost extra on Foursquare, so they&apos;re left off.
                   </p>
@@ -142,7 +158,7 @@ export default function AustinPreview() {
             </section>
           ))}
           <p className="small" style={{ marginTop: 36, maxWidth: 720 }}>
-            Distances are rough, from downtown Austin. The live version works them out from where you are.
+            Distances are rough, from downtown Austin. The live version works them out from where you are. Each place shows its website only, with no phone number or directions, and places without a website are left out.
           </p>
         </div>
       </main>
