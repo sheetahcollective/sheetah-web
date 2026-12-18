@@ -548,3 +548,7 @@ a.offer-link:hover { color: var(--plum); text-decoration: underline; }
 .ls a.visit { display: inline-flex; align-items: center; padding: 0 16px; min-height: 38px; margin-top: 8px; color: var(--ink); background: transparent; border: 1.5px solid var(--line-strong); border-radius: 10px; font-size: 14px; font-weight: 600; }
 .ls a.visit::after { content: '→'; margin-left: 8px; }
 .ls a.visit:hover { border-color: var(--ink); text-decoration: none; }
+/* Thumbnails on web picks (preview, Dec 18): Sheetah's own Pexels photo by kind of place */
+.web-pick.with-thumb { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: start; }
+.web-pick.with-thumb .thumb { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; display: block; }
+@media (min-width: 700px) { .web-pick.with-thumb { grid-template-columns: 96px 1fr; } .web-pick.with-thumb .thumb { width: 96px; height: 96px; } }
