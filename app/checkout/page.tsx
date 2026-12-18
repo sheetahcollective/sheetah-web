@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CartView } from "@/components/cart/CartView";
+import { GuestCheckout } from "@/components/cart/GuestCheckout";
 
 export const metadata: Metadata = { title: "Checkout", robots: { index: false, follow: false } };
 
@@ -22,6 +23,7 @@ export default function CheckoutPage() {
             payment company once Sheetah&apos;s business setup is done. Nothing is charged and no card details are asked for here.
           </p>
         </div>
+        <GuestCheckout />
         <CartView checkout />
       </main>
       <SiteFooter />

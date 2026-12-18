@@ -543,3 +543,12 @@ a.offer-link:hover { color: var(--plum); text-decoration: underline; }
   .free-lock { position: relative; left: auto; top: auto; transform: none; width: auto; margin-top: -120px; }
 }
 .lime-note { margin: 0; background: var(--lime); color: var(--ink); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
+
+/* Results (Dec 18): "Visit their site" is the main button, Save sits beside it */
+.result-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.visit-btn.is-sample { opacity: .45; cursor: not-allowed; }
+.result-sections { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.result-section { margin-top: 40px; }
+.result-section:first-of-type { margin-top: 0; }
+.result-section > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.result-section > header h2 { margin: 0; }

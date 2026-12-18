@@ -3,7 +3,7 @@
 // no reading, changing or deleting (row-level security, see the Supabase migration
 // "forms_waitlist_and_event_submissions"). Sign-ups are read in the Supabase dashboard.
 
-export type FormKind = "waitlist" | "event";
+export type FormKind = "waitlist" | "event" | "click";
 
 /** Which wording of the organizer OK each submission agreed to. Change when the wording changes. */
 export const EVENT_CONSENT_VERSION = "2026-12-17-draft";
@@ -40,7 +40,7 @@ const clock = (v: FormDataEntryValue | null) => {
 };
 
 /** Turns a submitted form into a row, or an error message the visitor can act on. */
-export function toRow(kind: FormKind, f: FormData): { row: Record<string, unknown> } | { error: string } {
+export function toRow(kind: Exclude<FormKind, "click">, f: FormData): { row: Record<string, unknown> } | { error: string } {
   const email = text(f.get("email"), 254);
   if (!email || !EMAIL.test(email)) return { error: "Please check your email address." };
   if (kind === "waitlist") {
@@ -77,7 +77,7 @@ export function toRow(kind: FormKind, f: FormData): { row: Record<string, unknow
   };
 }
 
-const TABLE: Record<FormKind, string> = { waitlist: "waitlist_signups", event: "event_submissions" };
+const TABLE: Record<FormKind, string> = { waitlist: "waitlist_signups", event: "event_submissions", click: "link_clicks" };
 
 /** Adds one row. Returns true when Supabase saved it. */
 export async function saveRow(kind: FormKind, row: Record<string, unknown>): Promise<boolean> {

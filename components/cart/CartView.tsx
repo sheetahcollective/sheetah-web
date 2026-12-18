@@ -88,11 +88,14 @@ export function CartView({ checkout = false, signedIn = false }: { checkout?: bo
           <div className="row between"><span>Booking fee</span><span><Tbd k="bookingFee">amount</Tbd></span></div>
           <div className="row between small"><span>Tax and shipping</span><span>shown at payment</span></div>
           {!checkout && (
-            <Link href="/checkout" className="btn btn-p">Continue to checkout</Link>
+            <>
+              <Link href="/checkout" className="btn btn-p">Continue to checkout</Link>
+              <p className="small" style={{ margin: 0 }}>No account needed. You can check out as a guest.</p>
+            </>
           )}
           <p className="small" style={{ margin: 0 }}>Sample items and prices. Your cart is kept only in this browser.</p>
         </div>
-        {!signedIn && <JoinPrompt reason="cart" />}
+        {!signedIn && !checkout && <JoinPrompt reason="cart" />}
       </aside>
     </div>
   );

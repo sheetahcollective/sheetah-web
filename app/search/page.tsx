@@ -20,6 +20,7 @@ import { PARTNERS } from "@/lib/sample/partners";
 import { itemById, productsFor } from "@/lib/sample/catalog";
 import { CrystalRating } from "@/components/CrystalRating";
 import { Waitlist } from "@/components/Waitlist";
+import { VisitLink } from "@/components/VisitLink";
 
 type Props = { searchParams: Promise<{ q?: string; where?: string }> };
 
@@ -57,7 +58,12 @@ export default async function SearchPage({ searchParams }: Props) {
   // things to buy ship anywhere in the U.S. from shops Sheetah has checked.
   const isTrip = !!keyword && (keyword.group === "Retreats" || keyword.group === "Lodging");
   const trips = keyword && isTrip && outside ? PARTNERS.filter((p) => p.inPerson && p.groups.includes(keyword.group)) : [];
-  const shopItems = keyword?.group === "Products" ? productsFor(keyword.slug, keyword.group, 3) : [];
+  // Things to buy: products made for this practice first, then ones from the same family
+  const direct = keyword ? productsFor(keyword.slug, keyword.group, 3) : [];
+  const buy = keyword ? (direct.length ? direct : bundleFor(keyword.group).products) : [];
+  // Outside Michigan, Michigan's in-person events aren't things to do nearby
+  const localEvents = outside ? [] : events;
+  const todoCount = localEvents.length + online.length;
 
   return (
     <>
@@ -81,110 +87,77 @@ export default async function SearchPage({ searchParams }: Props) {
                   is a real business.
                 </div>
               )}
-              <div className="row between" style={{ marginBottom: 16 }}>
-                <p className="eb">{response.results.length} results · ranked by fit, not by who paid</p>
-              </div>
-              <ol className="ls" style={{ listStyle: "none" }} aria-label="Results">
-                {response.results.map((r, i) => (
-                  <li key={r.id} style={{ borderTop: "1px solid var(--line)" }}>
-                    <div className="result" style={{ paddingLeft: 0, paddingRight: 0 }}>
-                      <Pic hints={[r.name, r.kind, r.blurb, r.keyword]} className="photo" style={{ borderRadius: 8 }} />
-                      <div style={{ minWidth: 0 }}>
-                        <p className="eb" style={{ fontSize: 9.5 }}>{r.kind} · {r.keyword}</p>
-                        <h2 className="ct">{r.name}</h2>
-                        <p className="small" style={{ margin: 0 }}>{r.blurb} {r.distance ? `· ${r.distance}` : ""}</p>
+
+              {/* Mary, Dec 18: one search shows places to go, things to do and things to buy */}
+              <nav aria-label="Jump to" className="result-sections">
+                <a className="chip" href="#places">Places to go ({response.results.length + trips.length})</a>
+                <a className="chip" href="#todo">Things to do ({todoCount})</a>
+                <a className="chip" href="#buy">Things to buy ({buy.length})</a>
+              </nav>
+
+              <section id="places" aria-labelledby="places-h" className="result-section">
+                <header>
+                  <h2 id="places-h" className="h3">Places to go</h2>
+                  <p className="eb" style={{ margin: 0 }}>Ranked by fit, not by who paid</p>
+                </header>
+                <ol className="ls" style={{ listStyle: "none" }} aria-label="Places to go">
+                  {response.results.map((r) => (
+                    <li key={r.id} style={{ borderTop: "1px solid var(--line)" }}>
+                      <div className="result" style={{ paddingLeft: 0, paddingRight: 0, gridTemplateColumns: "96px minmax(0, 1fr)" }}>
+                        <Pic hints={[r.name, r.kind, r.blurb, r.keyword]} className="photo" style={{ borderRadius: 8 }} />
+                        <div style={{ minWidth: 0 }}>
+                          <p className="eb" style={{ fontSize: 9.5 }}>
+                            {r.kind} · {r.keyword}
+                            {response.mode === "sample" ? <> · <span className="badge badge-sample">Sample</span></> : null}
+                          </p>
+                          <h3 className="ct">{r.name}</h3>
+                          <p className="small" style={{ margin: 0 }}>{r.blurb} {r.distance ? `· ${r.distance}` : ""}</p>
+                          <div className="result-actions">
+                            <VisitLink url={r.website} name={r.name} keyword={keyword?.label} place={where} source="search" small />
+                            <SaveButton name={r.name} />
+                          </div>
+                        </div>
                       </div>
-                      <div className="stack" style={{ gap: 8, alignItems: "end" }}>
-                        {response.mode === "sample" ? <span className="badge badge-sample">Sample</span> : null}
-                        <SaveButton name={r.name} />
-                      </div>
+                    </li>
+                  ))}
+                </ol>
+
+                {trips.length > 0 && (
+                  <aside aria-labelledby="trips-h" className="card card-pad" style={{ marginTop: 24 }}>
+                    <div className="row between">
+                      <h3 id="trips-h" className="ct">Michigan ones worth the trip</h3>
+                      <span className="badge badge-sample">Sample</span>
                     </div>
-                  </li>
-                ))}
-              </ol>
-
-              <div style={{ marginTop: 32 }}>
-                {shopItems.length > 0 ? (
-                  <BundleCard
-                    bundle={{ products: shopItems }}
-                    title="From shops I've checked"
-                    intro="Michigan shops I've checked myself. They ship anywhere in the U.S. Add one, or add all as a bundle."
-                  />
-                ) : (
-                  <BundleCard
-                    bundle={outside ? { products: bundleFor(keyword!.group).products } : bundleFor(keyword!.group)}
-                    title={`Goes with ${keyword!.label.toLowerCase()}`}
-                    intro={
-                      outside
-                        ? "A few things to bring home, from Michigan shops I've checked. They ship anywhere in the U.S."
-                        : "One experience and a few things to bring home. Add any one, or add all as a bundle."
-                    }
-                  />
+                    <p className="small" style={{ margin: "8px 0 12px" }}>
+                      I&apos;ve checked these myself. A few nights away can be worth the drive or the flight.
+                    </p>
+                    <ul className="ls">
+                      {trips.map((p) => {
+                        const item = itemById(p.inPerson!);
+                        return (
+                          <li key={p.id} className="row between" style={{ gap: 12, alignItems: "center" }}>
+                            <span>
+                              <strong>{p.name}</strong> <span className="badge badge-verified">Sheetah Verified</span>
+                              <span className="small" style={{ display: "block" }}>{p.city}, MI · {item?.name} · {item?.detail}</span>
+                            </span>
+                            <CrystalRating value={p.rating} count={p.ratingCount} />
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <p className="small" style={{ margin: "12px 0 0" }}><Link href={`/ask`}>Book one through Ask Sheetah</Link></p>
+                  </aside>
                 )}
-              </div>
+              </section>
 
-              {online.length > 0 && (
-                <aside aria-labelledby="online-h" className="card card-pad" style={{ marginTop: 24 }}>
-                  <div className="row between">
-                    <h2 id="online-h" className="ct">Michigan partners who meet online</h2>
-                    <span className="badge badge-sample">Sample</span>
-                  </div>
-                  <p className="small" style={{ margin: "8px 0 12px" }}>
-                    I&apos;ve checked these myself, and they see people anywhere in the U.S. over video.
-                  </p>
-                  <ul className="ls">
-                    {online.map((p) => {
-                      const item = itemById(p.online!);
-                      return (
-                        <li key={p.id} className="row between" style={{ gap: 12, alignItems: "center" }}>
-                          <span>
-                            <strong>{p.name}</strong> <span className="badge badge-verified">Sheetah Verified</span>
-                            <span className="small" style={{ display: "block" }}>{item?.name} · {item?.detail}</span>
-                          </span>
-                          <CrystalRating value={p.rating} count={p.ratingCount} />
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <p className="small" style={{ margin: "12px 0 0" }}><Link href={`/ask`}>Book one through Ask Sheetah</Link></p>
-                </aside>
-              )}
-
-              {trips.length > 0 && (
-                <aside aria-labelledby="trips-h" className="card card-pad" style={{ marginTop: 24 }}>
-                  <div className="row between">
-                    <h2 id="trips-h" className="ct">Michigan ones worth the trip</h2>
-                    <span className="badge badge-sample">Sample</span>
-                  </div>
-                  <p className="small" style={{ margin: "8px 0 12px" }}>
-                    I&apos;ve checked these myself. A few nights away can be worth the drive or the flight.
-                  </p>
-                  <ul className="ls">
-                    {trips.map((p) => {
-                      const item = itemById(p.inPerson!);
-                      return (
-                        <li key={p.id} className="row between" style={{ gap: 12, alignItems: "center" }}>
-                          <span>
-                            <strong>{p.name}</strong> <span className="badge badge-verified">Sheetah Verified</span>
-                            <span className="small" style={{ display: "block" }}>{p.city}, MI · {item?.name} · {item?.detail}</span>
-                          </span>
-                          <CrystalRating value={p.rating} count={p.ratingCount} />
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <p className="small" style={{ margin: "12px 0 0" }}><Link href={`/ask`}>Book one through Ask Sheetah</Link></p>
-                </aside>
-              )}
-
-              {events.length > 0 && !outside && (
-                <aside aria-labelledby="events-h" className="card card-pad" style={{ marginTop: 24 }}>
-                  <div className="row between">
-                    <h2 id="events-h" className="ct">Coming up in Michigan</h2>
-                    {events.some((e) => e.sample) && <span className="badge badge-sample">Sample</span>}
-                  </div>
-                  <ul className="ls" style={{ marginTop: 12 }}>
-                    {events.map((e) => (
+              <section id="todo" aria-labelledby="todo-h" className="result-section">
+                <header>
+                  <h2 id="todo-h" className="h3">Things to do</h2>
+                  {localEvents.some((e) => e.sample) && <span className="badge badge-sample">Sample</span>}
+                </header>
+                {localEvents.length > 0 && (
+                  <ul className="ls card card-pad">
+                    {localEvents.map((e) => (
                       <li key={e.id}>
                         <Link href={`/events/${e.id}`}>
                           {e.title}
@@ -193,10 +166,47 @@ export default async function SearchPage({ searchParams }: Props) {
                       </li>
                     ))}
                   </ul>
-                  <p className="small" style={{ margin: "12px 0 0" }}><Link href="/events">All Michigan events</Link></p>
-                </aside>
-              )}
+                )}
+                {outside && (
+                  <p className="small" style={{ margin: localEvents.length ? "12px 0 0" : 0 }}>
+                    Events near {place!.label} show up here once organizers there send theirs.{online.length > 0 ? " Until then, these Michigan partners meet online." : ""}
+                  </p>
+                )}
+                {online.length > 0 && (
+                  <ul className="ls card card-pad" style={{ marginTop: 12 }}>
+                    {online.map((p) => {
+                      const item = itemById(p.online!);
+                      return (
+                        <li key={p.id} className="row between" style={{ gap: 12, alignItems: "center" }}>
+                          <span>
+                            <strong>{p.name}</strong> <span className="badge badge-verified">Sheetah Verified</span>
+                            <span className="small" style={{ display: "block" }}>Online · {item?.name} · {item?.detail}</span>
+                          </span>
+                          <CrystalRating value={p.rating} count={p.ratingCount} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+                {todoCount === 0 && !outside && (
+                  <p className="small" style={{ margin: 0 }}>Nothing coming up for {keyword!.label.toLowerCase()} yet.</p>
+                )}
+                <p className="small" style={{ margin: "12px 0 0" }}>
+                  {online.length > 0 && <><Link href="/ask">Book a session through Ask Sheetah</Link> · </>}
+                  <Link href="/events">All Michigan events</Link>
+                </p>
+              </section>
 
+              <section id="buy" aria-labelledby="buy-h" className="result-section">
+                <header>
+                  <h2 id="buy-h" className="h3">Things to buy</h2>
+                </header>
+                <BundleCard
+                  bundle={{ products: buy }}
+                  title={`For your ${keyword!.label.toLowerCase()} practice`}
+                  intro="From Michigan shops I've checked. They ship anywhere in the U.S. Add one, or add all as a bundle."
+                />
+              </section>
               <div style={{ marginTop: 24 }}>
                 <JoinPrompt reason="search" />
               </div>

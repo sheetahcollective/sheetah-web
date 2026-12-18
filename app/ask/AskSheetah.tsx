@@ -14,6 +14,7 @@ import { inMichigan } from "@/lib/place";
 import { keywordFor, planMatch, type PartnerMatch } from "@/lib/match";
 import type { CatalogItem } from "@/lib/sample/catalog";
 import type { SearchResponse } from "@/lib/search/types";
+import { VisitLink } from "@/components/VisitLink";
 
 const DOORS = [
   { id: "know", title: "I know what I want", line: "You've got a thing in mind. I'll find you the right one." },
@@ -407,12 +408,11 @@ function WebPicks({ keywordSlug, keywordLabel, where, ready, closer }: { keyword
           {res.results.map((r) => (
             <li key={r.id} className="web-pick">
               <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{r.kind} · {r.place}</p>
-              {r.website ? (
-                <a href={r.website} target="_blank" rel="noopener nofollow" style={{ fontWeight: 700 }}>{r.name}</a>
-              ) : (
-                <strong>{r.name}</strong>
-              )}
+              <strong>{r.name}</strong>
               <p className="small" style={{ margin: "2px 0 0" }}>{r.blurb}</p>
+              <div className="result-actions">
+                <VisitLink url={r.website} name={r.name} keyword={keywordLabel} place={where} source="ask" small />
+              </div>
             </li>
           ))}
         </ul>
