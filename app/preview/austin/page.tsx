@@ -118,7 +118,7 @@ export default function AustinPreview() {
                     {a.picks.map((p) => (
                       <li key={p.url} className="web-pick">
                         <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{p.kind} · {p.site}</p>
-                        <strong>{p.name}</strong>
+                        <strong style={{ display: "block" }}>{p.name}</strong>
                         <p className="small" style={{ margin: "2px 0 0" }}>{p.note}</p>
                         <a href={tagged(p.url)} target="_blank" rel="noopener nofollow" className="visit">Visit their site</a>
                       </li>
@@ -142,7 +142,7 @@ export default function AustinPreview() {
                     {(PLACES[a.asked] ?? []).filter((p) => p.website).map((p) => (
                       <li key={p.name} className="web-pick">
                         <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{p.category} · {p.about}</p>
-                        <strong>{p.name}</strong>
+                        <strong style={{ display: "block" }}>{p.name}</strong>
                         <a href={tagged(p.website!)} target="_blank" rel="noopener nofollow" className="visit">Visit their site</a>
                       </li>
                     ))}
