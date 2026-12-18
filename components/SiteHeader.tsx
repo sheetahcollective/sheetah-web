@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { CartLink } from "./CartLink";
+import { PhoneMenu } from "./PhoneMenu";
 
 const LINKS = [
   { href: "/search", label: "Search" },
@@ -35,20 +36,16 @@ export function SiteHeader({ current }: { current?: string }) {
           <Link href="/join" className="btn btn-p btn-sm">Join free</Link>
         </div>
         <div className="row only-narrow" style={{ gap: 10 }}>
-          <details className="menu">
-            <summary>Menu</summary>
-            <div className="menu-panel">
-              {LINKS.map((l) => (
-                <Link key={l.href} href={l.href} aria-current={current === l.href ? "page" : undefined}>
-                  {l.label}
-                </Link>
-              ))}
-              <Link href="/cart">Cart</Link>
-              <Link href="/partners">For partners</Link>
-              <Link href="/member">Sign in</Link>
-              <Link href="/join">Join free</Link>
-            </div>
-          </details>
+          <PhoneMenu
+            current={current}
+            links={[
+              ...LINKS,
+              { href: "/cart", label: "Cart" },
+              { href: "/partners", label: "For partners" },
+              { href: "/member", label: "Sign in" },
+              { href: "/join", label: "Join free" },
+            ]}
+          />
           <Link href="/join" className="avatar sm" aria-label="Join free or sign in">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
               <circle cx="12" cy="8.5" r="3.8" />
