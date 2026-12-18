@@ -14,6 +14,16 @@ const ENDPOINT = "https://api.search.brave.com/res/v1/web/search";
 // Social networks and encyclopedias aren't places to go, so they're left out.
 const SKIP_HOST = /(^|\.)(facebook|instagram|tiktok|pinterest|twitter|x|youtube|reddit|linkedin|quora|wikipedia|wikihow)\.(com|org)$/i;
 
+// Review sites, directories and listing sites send the click to someone else's list, not to
+// the business, so they're left out too (Mary, Dec 18: clicks should reach the business).
+const DIRECTORY_HOST = /(^|\.)(yelp|tripadvisor|lessons|thumbtack|atly|yellowpages|mapquest|groupon|classpass|mindbodyonline|bookretreats|retreat|eventbrite|meetup|allevents|nextdoor|angi|bbb|foursquare|zocdoc|psychologytoday)\.(com|org|guru|in)$/i;
+
+// "Top 10 ..." and "The best ... in Austin" pages are round-ups, not a place to go
+const ROUNDUP = /\b(top|best)\s+\d+\b|\b\d+\s+best\b|^\s*the\s+best\b/i;
+
+// A phone number in the page's description isn't shown (Mary, Dec 18: website only, no phone)
+const PHONE = /(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}/;
+
 function clean(s: unknown): string {
   return String(s ?? "")
     .replace(/<[^>]*>/g, "")
@@ -70,14 +80,15 @@ export async function braveSearch(keyword: Keyword, place: string, key: string):
     }
     if (link.protocol !== "https:" && link.protocol !== "http:") continue;
     const site = link.hostname.replace(/^www\./, "").toLowerCase();
-    if (SKIP_HOST.test(site)) continue;
+    if (SKIP_HOST.test(site) || DIRECTORY_HOST.test(site)) continue;
     // At most two from any one site, so one directory can't fill the list
     const n = perSite.get(site) ?? 0;
     if (n >= 2) continue;
     perSite.set(site, n + 1);
 
     const name = clean(r.title).slice(0, 120);
-    if (!name) continue;
+    if (!name || ROUNDUP.test(name)) continue;
+    const description = clean(r.description);
     let photo: string | undefined;
     try {
       const t = new URL(String(r.thumbnail?.src ?? ""));
@@ -92,7 +103,8 @@ export async function braveSearch(keyword: Keyword, place: string, key: string):
       kind: kindFor(keyword),
       keyword: keyword.label,
       place: place || "U.S.",
-      blurb: clean(r.description).slice(0, 240),
+      // Shown as Brave sent it, or left out when it holds a phone number
+      blurb: PHONE.test(description) ? "" : description.slice(0, 240),
       website: link.toString(),
       site,
       photo,
