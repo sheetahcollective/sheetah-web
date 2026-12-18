@@ -4,7 +4,7 @@ import { Pic } from "@/components/Pic";
 import { useState } from "react";
 import Link from "next/link";
 import { addToCart, useCart } from "@/lib/cart";
-import { money, type Bundle, type CatalogItem } from "@/lib/sample/catalog";
+import { KIND_LABEL, isBuyable, money, type Bundle, type CatalogItem } from "@/lib/sample/catalog";
 import { CrystalRating } from "./CrystalRating";
 import { JoinPrompt } from "./JoinPrompt";
 
@@ -14,12 +14,18 @@ function Line({ item, inCart }: { item: CatalogItem; inCart: boolean }) {
       <Pic hints={[item.name, item.detail, ...item.groups]} className="photo" />
       <div style={{ minWidth: 0 }}>
         <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>
-          {item.kind === "experience" ? "Experience" : "Product"} · {item.seller}
+          {KIND_LABEL[item.kind]} · {item.seller}
         </p>
         <p style={{ margin: "2px 0 0", fontWeight: 700 }}>{item.name}</p>
         <p className="small" style={{ margin: "2px 0 4px" }}>{item.detail}</p>
         <CrystalRating value={item.rating} count={item.ratingCount} />
       </div>
+      {!isBuyable(item) ? (
+        <div className="stack" style={{ gap: 6, alignItems: "end" }}>
+          <strong>Free</strong>
+          <span className="small" style={{ textAlign: "right" }}>Listen link at launch</span>
+        </div>
+      ) : (
       <div className="stack" style={{ gap: 6, alignItems: "end" }}>
         <strong>{money(item.price)}</strong>
         <button
@@ -32,17 +38,20 @@ function Line({ item, inCart }: { item: CatalogItem; inCart: boolean }) {
           {inCart ? "In cart" : "Add"}
         </button>
       </div>
+      )}
     </li>
   );
 }
 
 /**
- * One related experience plus 1 to 3 related products, each addable on its
- * own, plus "Add all as a bundle". Shown with every match (decided Dec 16).
+ * "Take it home" (Dec 18, Mary's call): one related experience, 1 to 3
+ * related products, and where there is one, a book and a free playlist.
+ * Each buyable thing is addable on its own, plus "Add all as a bundle".
+ * Shown with every match (decided Dec 16).
  */
 export function BundleCard({
   bundle,
-  title = "Make it a ritual",
+  title = "Take it home",
   intro,
   signedIn = false,
   bundleName,
@@ -55,7 +64,8 @@ export function BundleCard({
 }) {
   const lines = useCart();
   const [added, setAdded] = useState(false);
-  const items = [bundle.experience, ...bundle.products].filter((i): i is CatalogItem => Boolean(i));
+  const shown = [bundle.experience, ...bundle.products, bundle.book, bundle.playlist].filter((i): i is CatalogItem => Boolean(i));
+  const items = shown.filter(isBuyable);
   const inCart = (id: string) => lines.some((l) => l.id === id);
   const allIn = items.every((i) => inCart(i.id));
   const total = items.reduce((n, i) => n + i.price, 0);
@@ -69,13 +79,13 @@ export function BundleCard({
       </div>
       {intro && <p className="small" style={{ margin: "6px 0 0" }}>{intro}</p>}
       <ul className="ls bundle-lines">
-        {items.map((i) => (
+        {shown.map((i) => (
           <Line key={i.id} item={i} inCart={inCart(i.id)} />
         ))}
       </ul>
       <div className="row between" style={{ marginTop: 16 }}>
         <p className="small" style={{ margin: 0 }}>
-          {items.length} items · {money(total)} together
+          {items.length} to buy · {money(total)} together{shown.length > items.length ? " · playlist free" : ""}
         </p>
         <div className="row" style={{ gap: 8 }}>
           {allIn ? (

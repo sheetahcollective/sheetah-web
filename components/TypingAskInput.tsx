@@ -2,14 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Phrases the Ask box types out, backspaces and swaps (Mary's wording, Dec 17).
+// Phrases the Ask box types out, backspaces and swaps (Mary's wording, Dec 17;
+// "help me sleep better" and "a book for my Saturn return" added from her Dec 18 call).
 const PHRASES = [
-  "wired, tired, can't switch off…",
   "sound bath near me",
+  "help me sleep better",
+  "a book for my Saturn return",
   "holistic fairs in my area",
   "silent retreats",
   "just want to feel like me again",
   "I don't know surprise me!",
+  "wired, tired, can't switch off…",
 ];
 
 const TYPE_MS = 45;

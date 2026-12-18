@@ -8,6 +8,9 @@ export function SiteFooter() {
         <div className="foot-cols">
           <div>
             <p className="h3" style={{ maxWidth: 300 }}>I&apos;m the friend <em style={{ color: "var(--blush)" }}>who actually went to the shop.</em></p>
+            <p className="small" style={{ marginTop: 16, maxWidth: 300, color: "rgba(250,248,242,.78)" }}>
+              Who&apos;s behind Sheetah: two lifelong seekers, and one who&apos;s just getting started.
+            </p>
           </div>
           <nav aria-label="Look around">
             <p className="eb">Look around</p>

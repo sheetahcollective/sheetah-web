@@ -46,6 +46,7 @@ export const FEELING_KEYWORD: Record<string, string> = {
 
 // Everyday words people type, and the practice they most often lead to.
 const HINTS: [RegExp, string][] = [
+  [/saturn|retrograde|birth chart|my chart|horoscope/, "astrology-reading"],
   [/sleep|insomnia|awake at night/, "reiki"],
   [/stress|anxious|wired|switch off|overwhelm|tense|burn(ed|t)? ?out/, "sound-bath"],
   [/stuck|lost|direction|decision|what next/, "tarot-reading"],

@@ -552,3 +552,38 @@ a.offer-link:hover { color: var(--plum); text-decoration: underline; }
 .result-section:first-of-type { margin-top: 0; }
 .result-section > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .result-section > header h2 { margin: 0; }
+
+/* Dec 18 (Mary's call): headline on top, Sheetah the concierge in the Ask box */
+.concierge { margin-top: 28px; max-width: 660px; background: rgba(250,248,242,.06); border: 1px solid rgba(250,248,242,.2); border-radius: 20px; padding: 18px 20px 20px; }
+.concierge-who { display: flex; align-items: center; gap: 12px; }
+.concierge-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--blush); flex: none; }
+.concierge-says { margin: 0; font-family: var(--serif); font-size: 19px; color: var(--cream); line-height: 1.3; }
+.concierge-says em { color: var(--blush); }
+.concierge .hero-form { margin-top: 12px; max-width: none; }
+.concierge .hero-chips { margin-top: 16px; }
+.concierge .hero-chips .chip { min-height: 40px; }
+.badge-now { background: var(--ink); color: var(--cream); }
+
+/* Dec 18: the three layers and the products that run through them */
+.layers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 900px) { .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.layer-card { border-radius: var(--radius); padding: 24px; display: grid; gap: 10px; align-content: start; }
+.layer-card .small { margin: 0; }
+.layer-tag { margin: 0; }
+.layer-now { background: var(--cream); border: 1px solid var(--line-strong); }
+.layer-next { background: var(--blush); color: var(--ink); }
+.layer-next .small { color: var(--ink); }
+.layer-later { background: var(--plum); color: var(--cream); }
+.layer-later .h3 { color: var(--cream); }
+.layer-later .small { color: rgba(250,248,242,.82); }
+.layer-later .badge { border: 1px solid rgba(250,248,242,.5); color: var(--cream); }
+.layer-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; }
+.layer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-top: 4px; font-size: 14.5px; font-weight: 600; }
+.layer-grid li, .layer-grid a { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.layer-ribbon { margin-top: 16px; border-radius: var(--radius); background: var(--magenta); color: #fff; padding: 18px 24px; display: grid; gap: 6px; }
+.layer-ribbon .eb { color: #fff !important; }
+.layer-links li, .layer-grid li { border-top: 0; }
+.layer-links a { display: inline; padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.layer-links a::after, .layer-grid a::after { content: none; }
+.layer-grid a { padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.layer-grid li { padding: 6px 0; }

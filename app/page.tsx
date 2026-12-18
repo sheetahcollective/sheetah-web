@@ -18,6 +18,17 @@ import { Pic } from "@/components/Pic";
 import { EventCard } from "@/components/events/EventCard";
 import { upcomingEvents } from "@/lib/events";
 import { COLLECTIONS as ALL_COLLECTIONS } from "@/lib/sample/collections";
+import { BundleCard } from "@/components/BundleCard";
+import { itemById, type CatalogItem } from "@/lib/sample/catalog";
+
+// Her example from the Dec 18 call: a sound bath, a singing bowl or a
+// frequency device, a book and a playlist.
+const EXAMPLE_BUNDLE = {
+  experience: itemById("exp-sound-evening"),
+  products: ["prd-bowl", "prd-tuning"].map((id) => itemById(id)).filter((i): i is CatalogItem => Boolean(i)),
+  book: itemById("bk-sound"),
+  playlist: itemById("pl-hum"),
+};
 
 const WANDER = [
   {
@@ -60,32 +71,39 @@ export default function Home() {
       </SampleNotice>
       <SiteHeader />
       <main id="main">
-        {/* Hero: Sheetah first, one ask (Dec 17: Mary asked for a calm, less wordy top like the PDF's Ask screen) */}
+        {/* Hero (Dec 18, Mary's call): her headline on top, Sheetah the concierge in the box */}
         <section aria-labelledby="hero-h" className="dark starfield hero-ask">
           <div className="wrap hero-ask-grid">
             <div style={{ minWidth: 0 }}>
-              <Image src="/brand/sheetah.jpg" alt="" width={64} height={64} className="ask-avatar" priority />
-              <p className="eb hero-eb">Ask Sheetah · anywhere in the U.S.</p>
+              <p className="eb hero-eb">Sheetah · concierge for the seeker in you</p>
               <h1 id="hero-h" className="h1 hero-h">
-                I&apos;m here for you, babe. <em>How can I help?</em>
+                Crystals, cortisol, <em>and everything in between.</em>
               </h1>
-              <p className="hero-sub">Say it however it comes out. Messy counts.</p>
-              <form action="/ask" method="get" className="hero-form" aria-label="Tell Sheetah how you feel">
-                <label style={{ flex: "1 1 260px", minWidth: 0 }}>
-                  <span className="sr-only">How are you feeling?</span>
-                  <TypingAskInput name="say" />
-                </label>
-                <button type="submit" className="btn btn-c">Match me</button>
-              </form>
-              <LocationBar tone="dark" className="hero-loc" />
-              <div className="chips hero-chips">
-                <Link href="/ask" className="chip">I have no idea</Link>
-                <Link href="/ask?say=For%20the%20stress" className="chip">For the stress</Link>
-                <Link href="/ask?say=Can%27t%20sleep" className="chip">Can&apos;t sleep</Link>
-                <Link href="#wander" className="chip">Just browsing</Link>
+              <p className="hero-sub">Finally, all in one place.</p>
+              <div className="concierge">
+                <div className="concierge-who">
+                  <Image src="/brand/sheetah.jpg" alt="" width={44} height={44} className="concierge-avatar" priority />
+                  <p className="concierge-says">
+                    I&apos;m here for you, babe. <em>How can I help?</em>
+                  </p>
+                </div>
+                <form action="/ask" method="get" className="hero-form" aria-label="Ask Sheetah">
+                  <label style={{ flex: "1 1 260px", minWidth: 0 }}>
+                    <span className="sr-only">Ask Sheetah anything</span>
+                    <TypingAskInput name="say" />
+                  </label>
+                  <button type="submit" className="btn btn-c">Match me</button>
+                </form>
+                <LocationBar tone="dark" className="hero-loc" />
+                <div className="chips hero-chips">
+                  <Link href="/ask?say=sound%20bath%20near%20me" className="chip">Sound bath near me</Link>
+                  <Link href="/ask?say=help%20me%20sleep%20better" className="chip">Help me sleep better</Link>
+                  <Link href="/ask?say=a%20book%20for%20my%20Saturn%20return" className="chip">A book for my Saturn return</Link>
+                  <Link href="/ask" className="chip">Surprise me</Link>
+                </div>
               </div>
               <p className="form-note hero-note">
-                Free, no account needed.
+                Free, no account needed. For the seeker who reads their birth chart and the one who reads their sleep score.
               </p>
             </div>
             <figure className="hero-figure">
@@ -98,6 +116,73 @@ export default function Home() {
                 sizes="(min-width: 900px) 40vw, 0px"
               />
             </figure>
+          </div>
+        </section>
+
+        {/* Dec 18 (Mary's call): the dimensions, from what we find now to what comes later */}
+        <section aria-labelledby="between-h" className="wrap section">
+          <p className="eb">What &ldquo;everything in between&rdquo; means</p>
+          <h2 id="between-h" className="h2" style={{ marginTop: 12, maxWidth: 820 }}>
+            One ask, <em>and the whole of you gets looked after.</em>
+          </h2>
+          <div className="layers" style={{ marginTop: 40 }}>
+            <article className="layer-card layer-now">
+              <p className="layer-tag"><span className="badge badge-now">Here now</span></p>
+              <h3 className="h3">Find your people and places</h3>
+              <p className="small">Practitioners, sound baths, circles, classes, fairs and shops, anywhere in the U.S. Matching starts in Michigan.</p>
+              <ul className="ls layer-links">
+                <li><Link href="/search?q=Sound%20bath">Sound baths</Link></li>
+                <li><Link href="/search?q=Reiki">Reiki</Link></li>
+                <li><Link href="/events">Fairs and events</Link></li>
+                <li><Link href="/listings">Michigan directory</Link></li>
+              </ul>
+            </article>
+            <article className="layer-card layer-next">
+              <p className="layer-tag"><span className="badge badge-pink">Coming next</span></p>
+              <h3 className="h3">Feed the whole you</h3>
+              <p className="small">Books to read, music to sink into, art to look at, and places worth the trip, matched to your vibe.</p>
+              <ul className="ls layer-grid">
+                <li><GlyphIcon g="moon" size={16} /> Books</li>
+                <li><GlyphIcon g="star" size={16} /> Music and playlists</li>
+                <li><GlyphIcon g="sun" size={16} /> Art</li>
+                <li><Link href="/search?q=Wellness%20retreat"><GlyphIcon g="moon" size={16} /> Retreats and stays</Link></li>
+              </ul>
+            </article>
+            <article className="layer-card layer-later">
+              <p className="layer-tag"><span className="badge">Coming later</span></p>
+              <h3 className="h3">See what&apos;s working for you</h3>
+              <p className="small">
+                Connect an Apple Watch, Garmin or Oura, if you want to, and see how your sleep and heart rate line up with your sound
+                baths, breathwork and early nights. Nothing connects yet.
+              </p>
+            </article>
+          </div>
+          <div className="layer-ribbon">
+            <p className="eb" style={{ margin: 0 }}>Things to take home, all the way through</p>
+            <p style={{ margin: 0 }}>
+              Crystals, sage bundle kits, singing bowls and tuning forks, crystal mats, plus art prints, book drops and playlist collabs.
+            </p>
+          </div>
+        </section>
+
+        {/* Dec 18: an example of a result with its "Take it home" bundle */}
+        <section aria-labelledby="home-h" className="sand">
+          <div className="wrap section grid g2" style={{ gap: 48, alignItems: "start" }}>
+            <div>
+              <p className="eb">How a match comes back · sample</p>
+              <h2 id="home-h" className="h2" style={{ marginTop: 12 }}>
+                Ask for a sound bath. <em>Take the whole ritual home.</em>
+              </h2>
+              <p className="lede">
+                Every match comes with a little bundle: something to use, something to read and something to listen to. Add one thing,
+                or the lot.
+              </p>
+              <p className="small">
+                Books and products come through shops and brands I work with, and I earn a small share when you buy. It never changes who
+                I match you with.
+              </p>
+            </div>
+            <BundleCard bundle={EXAMPLE_BUNDLE} intro="You asked for a sound bath near you." bundleName="Sound bath bundle" />
           </div>
         </section>
 
@@ -194,11 +279,11 @@ export default function Home() {
             <div>
               <p className="eb">Membership</p>
               <h2 id="mem-h" className="h2" style={{ marginTop: 12 }}>
-                Free for everyone. <em>Really.</em>
+                Free for seekers. <em>Really.</em>
               </h2>
               <p className="lede">
                 Searching, asking me and saving your favorites cost nothing. Make a free account and I&apos;ll remember what you&apos;re
-                into.
+                into. If a paid plan ever comes, it&apos;ll be for the watch and ring part, later on.
               </p>
             </div>
             <div className="grid" style={{ gap: 16 }}>
@@ -216,9 +301,9 @@ export default function Home() {
                 <Link href="/member/welcome" className="btn btn-p" style={{ alignSelf: "start", marginTop: 8 }}>See the dashboard</Link>
               </div>
               <div className="card card-pad stack" style={{ borderStyle: "dashed" }}>
-                <h3 className="ct">A paid member plan?</h3>
+                <h3 className="ct">A paid plan, later?</h3>
                 <p className="small" style={{ margin: 0 }}>
-                  <Tbd k="memberPlan">whether there is a paid plan, and its price</Tbd>. Member prices on events:{" "}
+                  Only once you can connect a watch or ring: <Tbd k="memberPlan">whether there is a paid plan, and its price</Tbd>. Member prices on events:{" "}
                   <Tbd k="memberDiscount">member discount</Tbd>.
                 </p>
               </div>

@@ -74,6 +74,8 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
   const bundle = {
     experience: first ? itemById(first.experienceId) : undefined,
     products: bundleFor(keyword.group).products,
+    book: bundleFor(keyword.group).book,
+    playlist: bundleFor(keyword.group).playlist,
   };
 
   const defaultIntro = (
@@ -219,11 +221,13 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
           {plan.products.length === 0 && (bundle.experience || bundle.products.length > 0) && (
             <BundleCard
               bundle={bundle}
-              title="Pair it with"
+              title="Take it home"
               intro={
                 bundle.experience
-                  ? (isTrip ? "Book the stay and take a few things with you. Add one, or add all as a bundle." : "Book the session and take a few things home. Add one, or add all as a bundle.")
-                  : "A few things to take home. They ship anywhere in the U.S."
+                  ? (isTrip
+                    ? "Book the stay, then bring the rest with you: a few things to pack, something to read and something for the drive. Add one, or add all as a bundle."
+                    : "Book the session, then keep the feeling going: a few things to use, something to read and something to listen to. Add one, or add all as a bundle.")
+                  : "A few things to use, something to read and something to listen to. Things ship anywhere in the U.S."
               }
               bundleName="Sample match bundle"
             />
