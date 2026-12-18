@@ -543,3 +543,13 @@ a.offer-link:hover { color: var(--plum); text-decoration: underline; }
   .free-lock { position: relative; left: auto; top: auto; transform: none; width: auto; margin-top: -120px; }
 }
 .lime-note { margin: 0; background: var(--lime); color: var(--ink); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
+
+/* Web picks (Dec 18): the business's own photo first, a Sheetah photo when none, and only a
+   "Visit their site" link (no phone or directions). */
+.ls a.visit { display: inline-flex; align-items: center; padding: 0 16px; min-height: 38px; margin-top: 8px; color: var(--ink); background: transparent; border: 1.5px solid var(--line-strong); border-radius: 10px; font-size: 14px; font-weight: 600; }
+.ls a.visit::after { content: '→'; margin-left: 8px; }
+.ls a.visit:hover { border-color: var(--ink); text-decoration: none; }
+.web-pick.with-thumb { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: start; }
+.web-pick.with-thumb .thumb { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; display: block; }
+@media (min-width: 700px) { .web-pick.with-thumb { grid-template-columns: 96px 1fr; } .web-pick.with-thumb .thumb { width: 96px; height: 96px; } }
+.result .photo > img.pic { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--lilac); }

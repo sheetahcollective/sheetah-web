@@ -14,6 +14,8 @@ import { inMichigan } from "@/lib/place";
 import { keywordFor, planMatch, type PartnerMatch } from "@/lib/match";
 import type { CatalogItem } from "@/lib/sample/catalog";
 import type { SearchResponse } from "@/lib/search/types";
+import { thumbsFor, tagged } from "@/lib/search/thumbs";
+import { WebThumb } from "@/components/WebThumb";
 
 const DOORS = [
   { id: "know", title: "I know what I want", line: "You've got a thing in mind. I'll find you the right one." },
@@ -384,6 +386,8 @@ function WebPicks({ keywordSlug, keywordLabel, where, ready, closer }: { keyword
     };
   }, [keywordSlug, where]);
 
+  const thumbs = res ? thumbsFor(res.results, keywordSlug) : [];
+
   if (!where) {
     return ready ? (
       <p className="small" style={{ margin: 0 }}>Add a city or ZIP above and I&apos;ll add a few picks from the web near you.</p>
@@ -404,18 +408,23 @@ function WebPicks({ keywordSlug, keywordLabel, where, ready, closer }: { keyword
         <p className="small" style={{ margin: "12px 0 0" }}>Nothing good turned up nearby. I&apos;d rather tell you that than guess.</p>
       ) : (
         <ul className="ls" style={{ marginTop: 12 }}>
-          {res.results.map((r) => (
-            <li key={r.id} className="web-pick">
-              <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{r.kind} · {r.place}</p>
-              {r.website ? (
-                <a href={r.website} target="_blank" rel="noopener nofollow" style={{ fontWeight: 700 }}>{r.name}</a>
-              ) : (
+          {res.results.map((r, i) => (
+            <li key={r.id} className="web-pick with-thumb">
+              <WebThumb t={thumbs[i]} />
+              <div style={{ minWidth: 0 }}>
+                <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{r.site ?? r.kind} · {r.place}</p>
                 <strong>{r.name}</strong>
-              )}
-              <p className="small" style={{ margin: "2px 0 0" }}>{r.blurb}</p>
+                <p className="small" style={{ margin: "2px 0 0" }}>{r.blurb}</p>
+                {r.website && (
+                  <a className="visit" href={tagged(r.website)} target="_blank" rel="noopener nofollow">Visit their site</a>
+                )}
+              </div>
             </li>
           ))}
         </ul>
+      )}
+      {res?.provider === "brave" && res.results.length > 0 && (
+        <p className="small" style={{ margin: "12px 0 0", opacity: 0.8 }}>Found with Brave Search.</p>
       )}
     </section>
   );

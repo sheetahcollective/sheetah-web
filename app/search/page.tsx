@@ -20,6 +20,8 @@ import { PARTNERS } from "@/lib/sample/partners";
 import { itemById, productsFor } from "@/lib/sample/catalog";
 import { CrystalRating } from "@/components/CrystalRating";
 import { Waitlist } from "@/components/Waitlist";
+import { WebThumb } from "@/components/WebThumb";
+import { thumbsFor, tagged } from "@/lib/search/thumbs";
 
 type Props = { searchParams: Promise<{ q?: string; where?: string }> };
 
@@ -58,6 +60,9 @@ export default async function SearchPage({ searchParams }: Props) {
   const isTrip = !!keyword && (keyword.group === "Retreats" || keyword.group === "Lodging");
   const trips = keyword && isTrip && outside ? PARTNERS.filter((p) => p.inPerson && p.groups.includes(keyword.group)) : [];
   const shopItems = keyword?.group === "Products" ? productsFor(keyword.slug, keyword.group, 3) : [];
+  const live = response?.mode === "live";
+  // Live web results: the business's own photo first, a Sheetah photo (never repeated) when none
+  const thumbs = live && response ? thumbsFor(response.results, keyword?.slug) : [];
 
   return (
     <>
@@ -83,16 +88,24 @@ export default async function SearchPage({ searchParams }: Props) {
               )}
               <div className="row between" style={{ marginBottom: 16 }}>
                 <p className="eb">{response.results.length} results · ranked by fit, not by who paid</p>
+                {live && response.provider === "brave" && <p className="small" style={{ margin: 0 }}>Found with Brave Search</p>}
               </div>
               <ol className="ls" style={{ listStyle: "none" }} aria-label="Results">
                 {response.results.map((r, i) => (
                   <li key={r.id} style={{ borderTop: "1px solid var(--line)" }}>
                     <div className="result" style={{ paddingLeft: 0, paddingRight: 0 }}>
-                      <Pic hints={[r.name, r.kind, r.blurb, r.keyword]} className="photo" style={{ borderRadius: 8 }} />
+                      {live ? (
+                        <span className="photo" style={{ borderRadius: 8, overflow: "hidden", display: "block" }}><WebThumb t={thumbs[i]} /></span>
+                      ) : (
+                        <Pic hints={[r.name, r.kind, r.blurb, r.keyword]} className="photo" style={{ borderRadius: 8 }} />
+                      )}
                       <div style={{ minWidth: 0 }}>
-                        <p className="eb" style={{ fontSize: 9.5 }}>{r.kind} · {r.keyword}</p>
+                        <p className="eb" style={{ fontSize: 9.5 }}>{r.site ?? r.kind} · {r.keyword}</p>
                         <h2 className="ct">{r.name}</h2>
                         <p className="small" style={{ margin: 0 }}>{r.blurb} {r.distance ? `· ${r.distance}` : ""}</p>
+                        {r.website && (
+                          <a className="visit" href={tagged(r.website)} target="_blank" rel="noopener nofollow">Visit their site</a>
+                        )}
                       </div>
                       <div className="stack" style={{ gap: 8, alignItems: "end" }}>
                         {response.mode === "sample" ? <span className="badge badge-sample">Sample</span> : null}

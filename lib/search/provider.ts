@@ -3,29 +3,31 @@ import type { SearchResponse } from "./types";
 import { sampleResults, sampleWebPicks } from "./sample";
 import { inMichigan, parsePlace } from "@/lib/place";
 import { isClinical, norm } from "@/lib/events/core";
+import { braveSearch } from "./brave";
 
 /**
  * Runs a search for one keyword from the closed list, near a place.
  *
- * Until a search provider is chosen and its billing is on, this returns
- * sample results. To go live:
- *   1. Add an adapter in lib/search/ for the chosen provider (for example
- *      Google Places text search, or Gemini with Google Search grounding).
- *   2. Set SEARCH_PROVIDER and SEARCH_PROVIDER_API_KEY in Vercel's
- *      environment variables (never in the code).
- *   3. Call the adapter below when SEARCH_PROVIDER matches it.
- * The key is only read here, on the server, so it never reaches the browser.
+ * Live when SEARCH_PROVIDER is "brave" and SEARCH_PROVIDER_API_KEY holds a Brave Search
+ * key (both set in Vercel's environment variables, never in the code). The key is only
+ * read here, on the server, so it never reaches the browser. With no key, or if Brave
+ * can't answer (for example the month's free credit has run out), this returns sample
+ * results, which the site labels as samples.
  */
 export async function runSearch(keyword: Keyword, place: string): Promise<SearchResponse> {
-  const provider = process.env.SEARCH_PROVIDER?.trim();
+  const provider = process.env.SEARCH_PROVIDER?.trim().toLowerCase();
   const key = process.env.SEARCH_PROVIDER_API_KEY?.trim();
+  const parsed = parsePlace(place);
 
-  if (provider && key) {
-    // No adapter is wired in yet, so fall through to samples.
-    // Example: if (provider === "google-places") return googlePlaces(keyword, place, key);
+  if (provider === "brave" && key) {
+    try {
+      const results = await braveSearch(keyword, parsed?.label ?? place, key);
+      return { mode: "live", provider: "brave", results };
+    } catch (err) {
+      console.error("Brave search didn't answer, showing samples:", err instanceof Error ? err.message : err);
+    }
   }
 
-  const parsed = parsePlace(place);
   return { mode: "sample", results: sampleResults(keyword, parsed?.label ?? place, !!parsed && !inMichigan(parsed)) };
 }
 
@@ -45,6 +47,8 @@ export async function webPicks(keyword: Keyword, place: string, skip: string[] =
   const results = source
     .filter((r) => !isClinical(norm(`${r.name} ${r.blurb}`)))
     .filter((r) => !skipped.has(norm(r.name)))
+    // Mary, Dec 18: website only, so live picks with no website are left out
+    .filter((r) => live.mode !== "live" || !!r.website)
     .slice(0, Math.max(2, Math.min(3, n)));
   return { ...live, results };
 }
