@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PreviewForm } from "@/components/PreviewForm";
+import { SaveForm } from "@/components/SaveForm";
 import { KEYWORDS } from "@/lib/keywords";
 import { eventbriteOrganizerLink } from "@/lib/affiliate";
 
@@ -22,11 +22,12 @@ export default function SubmitEventsPage() {
           Featured and sponsored spots are paid and always labeled.
         </p>
 
-        <PreviewForm
+        <SaveForm
+          kind="event"
           label="Add your events"
           className="card card-pad stack"
           style={{ gap: 16, marginTop: 32 }}
-          done="Thanks. This form is a preview for now, so nothing was sent or saved."
+          done="Thanks. We've got it, and we'll email you once your events are checked."
         >
           <fieldset className="stack" style={{ gap: 12, border: 0, padding: 0, margin: 0 }}>
             <legend className="ct" style={{ marginBottom: 8 }}>About you</legend>
@@ -95,8 +96,7 @@ export default function SubmitEventsPage() {
           </fieldset>
 
           <button type="submit" className="btn btn-p" style={{ alignSelf: "start" }}>Send my events</button>
-          <p className="form-note" style={{ margin: 0 }}>Preview: this form doesn&apos;t send anything yet.</p>
-        </PreviewForm>
+        </SaveForm>
 
         <section className="card card-pad stack" style={{ marginTop: 32 }} aria-labelledby="what-h">
           <h2 id="what-h" className="ct">What gets listed</h2>

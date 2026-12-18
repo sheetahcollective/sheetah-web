@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PreviewForm } from "./PreviewForm";
+import { SaveForm } from "./SaveForm";
 
 /**
  * "Bring Sheetah to your city": a sign-up for people outside Michigan, which
- * also shows where to grow next (Dec 17, 2026). Preview only: it saves nothing
- * until the free Supabase project is set up and a sign-ups table is added.
+ * also shows where to grow next (Dec 17, 2026). Saves to Supabase (table
+ * waitlist_signups) since Dec 18.
  */
 export function Waitlist({ where = "" }: { where?: string }) {
   const [city, setCity] = useState(where);
@@ -20,10 +20,11 @@ export function Waitlist({ where = "" }: { where?: string }) {
         Partners I&apos;ve checked, that you can book here, are in Michigan for now. Tell me where you are and I&apos;ll let you know when I
         get there. The more of you in one place, the sooner I come.
       </p>
-      <PreviewForm
+      <SaveForm
+        kind="waitlist"
         label="Bring Sheetah to your city"
         className="waitlist-form"
-        done="Thanks, babe. This sign-up is a preview, so nothing was sent or saved yet."
+        done="Got it, babe. I'll email you when Sheetah reaches you."
       >
         <label style={{ flex: "1 1 180px" }}>
           <span className="eb">City or ZIP</span>
@@ -37,7 +38,7 @@ export function Waitlist({ where = "" }: { where?: string }) {
         <p className="form-note" style={{ flexBasis: "100%", margin: 0 }}>
           I&apos;ll only use your email to tell you when Sheetah reaches you.
         </p>
-      </PreviewForm>
+      </SaveForm>
     </section>
   );
 }
