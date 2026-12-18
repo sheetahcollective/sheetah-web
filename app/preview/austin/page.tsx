@@ -74,7 +74,7 @@ const PLACES: Record<string, Place[]> = {
   ],
 };
 
-// Mary, Dec 18: show the website only (no phone, no directions), so the
+// Mary, Dec 18: show the website only (no address, phone, map or directions), so the
 // clicks come through Sheetah. Places with no website are left out. Each link
 // carries utm_source=sheetah so the business can see Sheetah sent the visit.
 function tagged(url: string) {
@@ -143,7 +143,6 @@ export default function AustinPreview() {
                       <li key={p.name} className="web-pick">
                         <p className="eb" style={{ fontSize: 9.5, margin: 0 }}>{p.category} · {p.about}</p>
                         <strong>{p.name}</strong>
-                        <p className="small" style={{ margin: "2px 0 0" }}>{p.address}</p>
                         <a href={tagged(p.website!)} target="_blank" rel="noopener nofollow" className="visit">Visit their site</a>
                       </li>
                     ))}
@@ -158,7 +157,7 @@ export default function AustinPreview() {
             </section>
           ))}
           <p className="small" style={{ marginTop: 36, maxWidth: 720 }}>
-            Distances are rough, from downtown Austin. The live version works them out from where you are. Each place shows its website only, with no phone number or directions, and places without a website are left out.
+            Distances are rough, from downtown Austin. The live version works them out from where you are. Each place shows its website only, with no address, phone number, map or directions, and places without a website are left out.
           </p>
         </div>
       </main>
