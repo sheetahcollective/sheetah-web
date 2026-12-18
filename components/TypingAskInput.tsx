@@ -6,10 +6,10 @@ import { useEffect, useRef, useState } from "react";
 const PHRASES = [
   "wired, tired, can't switch off…",
   "sound bath near me",
-  "holistic fairs",
+  "holistic fairs in my area",
   "silent retreats",
   "just want to feel like me again",
-  "I don't know, surprise me",
+  "I don't know surprise me!",
 ];
 
 const TYPE_MS = 45;
