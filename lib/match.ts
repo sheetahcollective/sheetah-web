@@ -94,7 +94,10 @@ export function planMatch(keyword: Keyword, inMichigan: boolean): MatchPlan {
     if (p.online && keyword.slug === "day-retreat") partners.push({ partner: p, mode: "online", experienceId: p.online });
     else if (inMichigan && p.inPerson) partners.push({ partner: p, mode: "in person", experienceId: p.inPerson });
     else if (!inMichigan && trip && p.inPerson) partners.push({ partner: p, mode: "trip", experienceId: p.inPerson });
-    else if (p.online) partners.push({ partner: p, mode: "online", experienceId: p.online });
+    // Dec 18 (Mary): outside Michigan, an online partner only shows when they
+    // offer the exact practice asked for, so a sound bath search never turns
+    // into a Michigan reiki session. Web picks near them come first on the page.
+    else if (p.online && (inMichigan || p.practices.includes(keyword.slug))) partners.push({ partner: p, mode: "online", experienceId: p.online });
   }
   const top = partners.slice(0, 2);
   return {

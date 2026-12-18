@@ -51,9 +51,48 @@ const BLURBS: Record<string, string> = {
 
 const PRODUCT_BLURB = "Ships anywhere in the U.S. Gift wrap on request.";
 
-export function sampleResults(keyword: Keyword, place: string): SearchResult[] {
+// Dec 18 (Mary): outside Michigan, sample results stand in for what the search
+// service would find in their city, so they never reuse Michigan partner names.
+const ELSEWHERE_NAMES_BY_GROUP: Record<string, readonly (readonly [string, SearchResult["kind"]])[]> = {
+  Retreats: [
+    ["Sunwell Retreat Weekends", "Retreat"],
+    ["The Gathering Barn", "Retreat"],
+    ["Little Lantern Retreats", "Retreat"],
+    ["Clearwater Rest Retreats", "Retreat"],
+    ["Pine Hush Cabins", "Lodging"],
+    ["Wren House Studio", "Studio"],
+  ],
+  Lodging: [
+    ["Pine Hush Cabins", "Lodging"],
+    ["The Linden Guesthouse", "Lodging"],
+    ["Starwater Eco Lodge", "Lodging"],
+    ["Sunwell Retreat Weekends", "Retreat"],
+    ["Quiet Acre Inn", "Lodging"],
+    ["Cloudberry Cabins", "Lodging"],
+  ],
+  Products: [
+    ["Copper Moon Mercantile", "Shop"],
+    ["Wildroot Apothecary Goods", "Shop"],
+    ["Opal & Ash", "Shop"],
+    ["Silver Fern Supply", "Shop"],
+    ["The Moon Jar", "Shop"],
+    ["Wren House Studio", "Studio"],
+  ],
+};
+const ELSEWHERE_NAMES = [
+  ["Juniper Hollow Wellness", "Studio"],
+  ["Blue Heron Healing Arts", "Practitioner"],
+  ["The Quiet Fern", "Studio"],
+  ["Driftwood Moon Collective", "Practitioner"],
+  ["Copper Moon Mercantile", "Shop"],
+  ["Wren House Studio", "Studio"],
+] as const;
+
+export function sampleResults(keyword: Keyword, place: string, outsideMichigan = false): SearchResult[] {
   const where = place || "near you";
-  const names = NAMES_BY_GROUP[keyword.group] ?? NAMES;
+  const names = outsideMichigan
+    ? ELSEWHERE_NAMES_BY_GROUP[keyword.group] ?? ELSEWHERE_NAMES
+    : NAMES_BY_GROUP[keyword.group] ?? NAMES;
   return names.map(([name, kind], i) => ({
     id: `sample-${keyword.slug}-${i}`,
     name,
@@ -61,7 +100,7 @@ export function sampleResults(keyword: Keyword, place: string): SearchResult[] {
     keyword: keyword.label,
     place: where,
     distance: `${[3, 4, 6, 8, 11, 14][i]} mi`,
-    blurb: `${keyword.label}. ${keyword.group === "Products" && kind === "Shop" ? PRODUCT_BLURB : BLURBS[kind]}`,
+    blurb: `${keyword.label}${outsideMichigan && place ? ` in ${place}` : ""}. ${keyword.group === "Products" && kind === "Shop" ? PRODUCT_BLURB : BLURBS[kind]}`,
   }));
 }
 

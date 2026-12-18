@@ -68,6 +68,8 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
   const localEvents = mi ? events.filter((e) => e.group === keyword.group).slice(0, 3) : [];
   const first = plan.partners[0];
   const isTrip = plan.partners.some((m) => m.mode === "trip");
+  // Dec 18 (Mary): outside Michigan, show what's near them first.
+  const webFirst = !mi && !!place && !isTrip && plan.products.length === 0 && plan.wantWeb;
   const bundle = {
     experience: first ? itemById(first.experienceId) : undefined,
     products: bundleFor(keyword.group).products,
@@ -186,9 +188,15 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
                 : mi
               ? "You're in Michigan, so these are partners I've checked, and you can book them here."
               : place
-                ? `I'm not in ${place.label} yet, so here's who can help you online, plus a few I found on the web.`
+                ? `Here's what I found near ${place.label} on the web. The partners I've checked myself are in Michigan for now${plan.partners.length > 0 ? ", so the ones who meet online are below." : "."}`
                 : "Tell me where you are and I'll look nearby too. Meanwhile, here's who can help you online."}
           </p>
+
+          {webFirst && <WebPicks keywordSlug={keyword.slug} keywordLabel={keyword.label} where={place?.label ?? ""} ready={ready} />}
+
+          {webFirst && plan.partners.length > 0 && (
+            <h3 className="ct" style={{ margin: "8px 0 0" }}>Or meet a Michigan partner online</h3>
+          )}
 
           {plan.partners.map((m, i) => (
             <PartnerCard key={m.partner.id} m={m} rate={[92, 86][i] ?? 80} said={said} when={when} keyword={keyword.label} />
@@ -202,7 +210,7 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
             <div className="card card-pad" style={{ color: "var(--ink)" }}>
               <p className="small" style={{ margin: 0 }}>
                 None of my Michigan partners does {keyword.label.toLowerCase()} online yet. I&apos;d rather send you nothing than
-                send you something wrong, so the picks below are from the web.
+                send you something wrong, so the picks {webFirst ? "above" : "below"} are from the web.
               </p>
             </div>
           )}
@@ -220,7 +228,7 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
             />
           )}
 
-          {plan.wantWeb && <WebPicks keywordSlug={keyword.slug} keywordLabel={keyword.label} where={place?.label ?? ""} ready={ready} closer={isTrip} />}
+          {plan.wantWeb && !webFirst && <WebPicks keywordSlug={keyword.slug} keywordLabel={keyword.label} where={place?.label ?? ""} ready={ready} closer={isTrip} />}
 
           {localEvents.length > 0 && (
             <aside aria-labelledby="ask-events-h" className="card card-pad" style={{ color: "var(--ink)" }}>
