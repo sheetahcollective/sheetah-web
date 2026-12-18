@@ -587,3 +587,10 @@ a.offer-link:hover { color: var(--plum); text-decoration: underline; }
 .layer-links a::after, .layer-grid a::after { content: none; }
 .layer-grid a { padding: 0; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .layer-grid li { padding: 6px 0; }
+
+/* Dec 18 (Mary): soft real-care card under health-adjacent results */
+.care-card { display: grid; gap: 10px; background: #F4F0FB; border-color: var(--lilac); margin-top: 32px; color: var(--ink); }
+.care-card .care-h { margin: 0; font-size: 24px; }
+.care-card .care-h em { color: var(--pink); }
+.care-card .care-btn { background: var(--cream); color: var(--plum); border: 1.5px solid var(--plum); }
+.care-card .care-btn:hover { background: var(--plum); color: var(--cream); }

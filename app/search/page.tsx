@@ -5,6 +5,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SearchForm } from "@/components/SearchForm";
 import { KEYWORDS, KEYWORD_GROUPS, matchKeyword, suggestKeywords } from "@/lib/keywords";
+import { careTopicFor, isCrisis, practiceFor } from "@/lib/care";
+import { CareCard, CrisisCard } from "@/components/CareCard";
 import { runSearch } from "@/lib/search/provider";
 import { listingsForKeyword } from "@/lib/listings";
 import { Faq } from "@/components/Faq";
@@ -45,9 +47,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function SearchPage({ searchParams }: Props) {
   const { q = "", where = "" } = await searchParams;
-  const keyword = matchKeyword(q);
+  // Dec 18 (Mary): crisis words get only the 988 / 911 card. Health-adjacent words
+  // ("trouble sleeping", "anxiety") show the woo as usual, then a real-care card.
+  const crisis = isCrisis(q);
+  const care = crisis ? null : careTopicFor(q);
+  const exact = crisis ? null : matchKeyword(q);
+  const keyword = exact ?? (care ? practiceFor(care) ?? null : null);
   const response = keyword ? await runSearch(keyword, where.trim()) : null;
-  const suggestions = !keyword && q ? suggestKeywords(q) : [];
+  const suggestions = !keyword && q && !crisis ? suggestKeywords(q) : [];
   const directory = keyword ? listingsForKeyword(keyword).slice(0, 6) : [];
   const events = keyword ? eventsFor(keyword, 3) : [];
   // Dec 17: outside Michigan, show Michigan partners who meet online and the waitlist
@@ -74,7 +81,10 @@ export default async function SearchPage({ searchParams }: Props) {
             <h1 className="h2" style={{ marginBottom: 24 }}>
               {keyword ? <>{keyword.label}{where ? <> near {where}</> : null}</> : "Search woobeing anywhere in the U.S."}
             </h1>
-            <SearchForm q={keyword ? keyword.label : q} where={where} compact />
+            {!exact && keyword && care && (
+              <p className="small" style={{ margin: "-12px 0 20px" }}>For “{q}”, here&apos;s where I&apos;d start.</p>
+            )}
+            <SearchForm q={exact ? exact.label : q} where={where} compact />
           </div>
         </section>
 
@@ -207,6 +217,8 @@ export default async function SearchPage({ searchParams }: Props) {
                   intro="From Michigan shops I've checked. They ship anywhere in the U.S. Add one, or add all as a bundle."
                 />
               </section>
+              {care && <CareCard topic={care} place={where} />}
+
               <div style={{ marginTop: 24 }}>
                 <JoinPrompt reason="search" />
               </div>
@@ -244,7 +256,9 @@ export default async function SearchPage({ searchParams }: Props) {
             </>
           )}
 
-          {!response && q && (
+          {crisis && <CrisisCard />}
+
+          {!response && q && !crisis && (
             <div className="stack" style={{ gap: 16 }}>
               <h2 className="h3">Sheetah searches a set list of woobeing words, and “{q}” isn&apos;t on it yet.</h2>
               {suggestions.length > 0 && (

@@ -15,6 +15,8 @@ import { keywordFor, planMatch, type PartnerMatch } from "@/lib/match";
 import type { CatalogItem } from "@/lib/sample/catalog";
 import type { SearchResponse } from "@/lib/search/types";
 import { VisitLink } from "@/components/VisitLink";
+import { CareCard, CrisisCard } from "@/components/CareCard";
+import { careTopicFor, isCrisis } from "@/lib/care";
 
 const DOORS = [
   { id: "know", title: "I know what I want", line: "You've got a thing in mind. I'll find you the right one." },
@@ -91,16 +93,10 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
   );
 
   // Words that mean someone may be in danger. Then the only thing that matters is getting them to a person now.
-  const danger = /suicid|kill myself|\bend (it all|my life)|want to die|don'?t want to (live|be here)|self.?harm|hurt myself|overdose/i.test(text);
-  const dangerCard = (
-    <div className="card card-pad stack" role="alert" style={{ color: "var(--ink)", gap: 8 }}>
-      <p className="ct" style={{ fontSize: 22, margin: 0 }}>I&apos;m really glad you said something, babe.</p>
-      <p style={{ margin: 0 }}>
-        This is bigger than a match, and you deserve a real person right now. <strong>Call or text 988</strong> in the U.S. to reach the
-        Suicide and Crisis Lifeline, any time. If you&apos;re in danger right now, call <strong>911</strong>.
-      </p>
-    </div>
-  );
+  const danger = isCrisis(text);
+  const dangerCard = <CrisisCard />;
+  // Dec 18 (Mary): health-adjacent words get a soft real-care card under the matches
+  const care = danger ? null : careTopicFor(`${feeling} ${text}`);
 
   const askForm = (
     <>
@@ -258,6 +254,8 @@ export function AskSheetah({ events = [] }: { events?: AskEvent[] }) {
           )}
 
           {plan.waitlist && <Waitlist where={place?.label ?? ""} />}
+
+          {care && <CareCard topic={care} place={place?.label} />}
         </div>
       )}
     </>
