@@ -23,13 +23,13 @@ export const PARTNER = {
 };
 
 export const ADD_ONS = [
-  { name: "Story share", line: "We share one of your posts to our Instagram and Facebook stories.", price: "$20" },
-  { name: "Social post, made for you", line: "A custom post for your own Instagram and Facebook.", price: "$30" },
-  { name: "Reel or carousel", line: "A reel about your services, posted on our channels.", price: "$50" },
-  { name: "Photo shoot", line: "One hour on location, plus 4 designed social posts.", price: "$299" },
-  { name: "Website build or refresh", line: "Up to 5 pages, accessible, with a Google Business Profile.", price: "$699" },
-  { name: "Website upkeep", line: "A bank of hours for updates.", price: "$65 an hour" },
-  { name: "Grow your followers", line: "A year of advertising and campaign management.", price: "$1,800 a year" },
+  { name: "Story share", line: "We share one of your posts to our Instagram and Facebook stories." },
+  { name: "Social post, made for you", line: "A custom post for your own Instagram and Facebook." },
+  { name: "Reel or carousel", line: "A reel about your services, posted on our channels." },
+  { name: "Photo shoot", line: "One hour on location, plus 4 designed social posts." },
+  { name: "Website build or refresh", line: "Up to 5 pages, accessible, with a Google Business Profile." },
+  { name: "Website upkeep", line: "A bank of hours for updates." },
+  { name: "Grow your followers", line: "A year of advertising and campaign management." },
 ];
 
 export const GUIDES = [

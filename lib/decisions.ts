@@ -1,6 +1,7 @@
 // Open decisions. Every page shows these as yellow "[to decide]" marks until
 // they are settled. To settle one, set `value` and the mark is replaced by the
-// value everywhere it appears.
+// value everywhere it appears. `options` is an internal note and is never
+// shown on the site.
 
 export type DecisionKey =
   | "cutRate"
@@ -20,7 +21,7 @@ export const DECISIONS: Record<DecisionKey, Decision> = {
   cutRate: {
     label: "Sheetah's cut on sales",
     value: null,
-    options: "15% is proposed in the strategic plan",
+    options: "a share of each sale; rate still to set",
   },
   eventLimit: {
     label: "Event limit on the free listing",
@@ -30,7 +31,7 @@ export const DECISIONS: Record<DecisionKey, Decision> = {
   memberPlan: {
     label: "Paid member plan",
     value: null,
-    options: "none, $29 a year, or Sheetah+ at $9.99 a month",
+    options: "none, a yearly plan or a monthly plan; prices still to set",
   },
   tierNames: {
     label: "Reward tier names",
@@ -40,7 +41,7 @@ export const DECISIONS: Record<DecisionKey, Decision> = {
   memberDiscount: {
     label: "Member discount",
     value: null,
-    options: "the prototype offers up to 45% off events",
+    options: "a discount on events, or none; amount still to set",
   },
   addOnMenu: {
     label: "Add-on services menu for partners",

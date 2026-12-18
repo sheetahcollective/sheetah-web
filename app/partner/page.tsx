@@ -116,11 +116,10 @@ export default function PartnerDashboard() {
                       <strong style={{ fontSize: 14 }}>{a.name}</strong>
                       <span className="small" style={{ display: "block" }}>{a.line}</span>
                     </span>
-                    <span className="small" style={{ fontWeight: 700, color: "var(--ink)" }}>{a.price}</span>
                   </li>
                 ))}
               </ul>
-              <p className="form-note">Not for sale yet. Prices from your prototype.</p>
+              <p className="form-note">Not for sale yet. Prices come once this menu is settled.</p>
             </div>
           </div>
         </section>

@@ -552,3 +552,14 @@ a.offer-link:hover { color: var(--plum); text-decoration: underline; }
 .result-section:first-of-type { margin-top: 0; }
 .result-section > header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .result-section > header h2 { margin: 0; }
+
+/* Dec 18: one Menu button on phones and tablets for every header (review item 1) */
+.menu > summary svg { flex: none; }
+.menu-dark > summary { color: var(--cream); border-color: rgba(250,248,242,.45); }
+.menu-dark .menu-panel a[aria-current="page"] { color: var(--plum); }
+.menu-dark .menu-panel a { color: var(--ink); }
+@media (max-width: 1099px) {
+  .site-nav { flex-wrap: nowrap; gap: 10px; }
+  .site-nav > .brand { min-width: 0; }
+  .site-nav .avatar { width: 36px; height: 36px; font-size: 12px; }
+}
